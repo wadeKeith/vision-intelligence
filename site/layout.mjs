@@ -101,6 +101,7 @@ export function article(ctx, post, sections, body, next) {
         ${post.demo ? `<a class="quick" href="#${post.demo.id}">${icon('play')}${post.demo.label}</a>` : ''}
         ${post.topic ? `<a class="pill" href="${home + post.topic.path}">${post.topic.label} ${icon('arrow')}</a>` : ''}
       </div>
+      ${post.idea ? `<noscript><p class="small">${t('You can read the essay and the reported results here. Enable JavaScript to try the interactive figures.', '正文和论文数据可以直接阅读。启用 JavaScript 即可操作互动图。')}</p></noscript>` : ''}
     </header>
     <figure data-cover="${post.image}" class="article-cover shell${post.masked ? ' masked-cover' : ''}">
       <img src="${root}assets/${post.image}.webp" alt="${post.alt}" fetchpriority="high">

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync} from 'node:fs'
-import {base} from './site/layout.mjs'
+import {base, locale} from './site/layout.mjs'
+import {collection, edition} from './site/series/index.mjs'
 import {suites} from './site/eta-rl.mjs'
 
 const text = file => readFileSync('dist/' + file, 'utf8')
 const pages = [...text('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
+assert.equal(new Set(pages).size, pages.length, 'Duplicate page in sitemap')
 
 for (const page of pages) {
   const html = text(page.slice(base.length) + 'index.html')
@@ -34,6 +36,34 @@ for (const page of pages.filter(url => url.startsWith(base + 'blog/'))) {
   const path = page.slice(base.length) + 'index.html'
   const anchors = file => [...text(file).matchAll(/<(?:section|figure) [^>]*?id="([^"]+)"/g)].map(m => m[1])
   assert.deepEqual(anchors(path), anchors('zh/' + path), `Bilingual figure mismatch on ${page}`)
+}
+
+assert.equal(edition.length, 50, 'Incomplete collection')
+for (const zh of [false, true]) {
+  const {t, dir} = locale(zh, '')
+  const stories = edition.map(item => item.meta(t))
+  const guide = text(dir + collection + 'index.html')
+  const home = text(dir + 'index.html')
+  assert.equal(guide.match(/<li class="digest"/g)?.length, stories.length)
+  assert.equal(new Set(stories.map(p => p.title)).size, stories.length, 'Duplicate title')
+  assert.equal(new Set(stories.map(p => p.script)).size, stories.length, 'Duplicate experiment')
+  for (const post of stories) {
+    const path = dir + post.path
+    const page = text(path + 'index.html')
+    const body = page.split('<div class="prose">')[1].split('</article>')[0]
+    assert(home.includes(`href="${post.path}"`), path)
+    for (const id of [post.demo.id,'insight','takeaway']) {
+      assert(guide.includes(`href="../../${post.path}#${id}"`), `Missing guide link to ${path}#${id}`)
+    }
+    assert(body.includes('id="insight"') && body.includes('id="takeaway"'), path)
+    assert(body.includes('<a href="https://'), `Missing reference on ${path}`)
+    const figures = body.match(/<figure\b.*?<\/figure>/gs) || []
+    assert(figures.length >= 2, `Missing illustration on ${path}`)
+    const interactive = figures.find(fig => fig.includes(`id="${post.demo.id}"`))
+    assert(interactive && /<(?:button|select|input)\b/.test(interactive), `Missing control on ${path}`)
+    assert(post.alt && post.idea && page.includes(`assets/${post.script}.js`), path)
+    assert(page.includes(`assets/${post.cover}${zh ? '-zh' : ''}.jpg`), `Missing localized preview on ${path}`)
+  }
 }
 
 const hits = suites.reduce((sum, row) => sum + row[1], 0)

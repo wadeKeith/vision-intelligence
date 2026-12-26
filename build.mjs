@@ -11,8 +11,10 @@ import * as video from './site/live-video.mjs'
 import * as leaderboard from './site/leaderboard.mjs'
 import * as worlds from './site/persistent-worlds.mjs'
 import * as moe from './site/nested-moe.mjs'
+import { collection, edition } from './site/series/index.mjs'
+import { experiments } from './site/series/guide.mjs'
 
-const posts = [eta, kimi, loop, video, leaderboard, worlds, moe, sampling, jepa]
+const posts = [...edition, eta, kimi, loop, video, leaderboard, worlds, moe, sampling, jepa]
 const urls = []
 rmSync('dist', { recursive: true, force: true })
 for (const dir of ['assets', 'papers']) cpSync(dir, 'dist/' + dir, {recursive: true})
@@ -28,7 +30,10 @@ function publish(ctx, page) {
 for (const zh of [false, true]) {
   const home = locale(zh, '')
   const entries = posts.map(post => post.meta(home.t))
-  publish(home, homepage(home, entries))
+  const other = locale(!zh, '')
+  publish(home, homepage(home, entries, posts.map(post => post.meta(other.t))))
+  const shelf = locale(zh, collection)
+  publish(shelf, experiments(shelf, entries.filter(entry => entry.topic?.path === collection)))
   const topic = locale(zh, 'topics/jepa/')
   publish(topic, guide(topic))
   for (const [i, post] of posts.entries()) {

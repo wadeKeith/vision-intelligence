@@ -23,25 +23,89 @@ document.addEventListener('focusin', event => {
   if (!nav.contains(event.target) && event.target !== menu) closeNav()
 })
 
+const language = document.querySelector('.language')
 const filters = document.querySelector('.filters')
 if (filters) {
-  filters.hidden = false
-  for (const button of filters.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      const current = button.dataset.filter
-      for (const tab of filters.children) tab.setAttribute('aria-pressed', String(tab === button))
-      const entries = document.querySelector('.entries')
-      for (const entry of entries.children) {
-        entry.hidden = current !== 'all' && current !== entry.dataset.group
-      }
-      const visible = entries.querySelectorAll('.entry:not([hidden])').length
-      entries.classList.toggle('single', visible === 1)
-      entries.classList.toggle('pair-list', visible === 2)
-    })
+  const cn = document.documentElement.lang === 'zh-CN'
+  const t = (en, zh) => cn ? zh : en
+  const search = document.querySelector('.search input')
+  const all = document.querySelector('.entries')
+  const tabs = [...filters.children]
+  const pages = document.querySelector('.pages')
+  const empty = document.querySelector('.no-results')
+  const size = 12
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s‐‑–—.-]+/g, '')
+  const stories = [...all.children].map(card => ({
+    card, group: card.dataset.group, text: normalize(card.textContent + card.dataset.aliases)
+  }))
+  let group = 'all'
+  document.querySelector('.browse').hidden = false
+  search.parentElement.hidden = false
+  function render(pageNumber, navigation) {
+    const words = search.value.trim().split(/\s+/).map(normalize)
+    const hits = stories.filter(story => (group === 'all' || story.group === group) &&
+      words.every(word => story.text.includes(word)))
+    const count = Math.ceil(hits.length / size)
+    const page = Math.min(count || 1, Math.max(1, Math.floor(pageNumber) || 1))
+    const start = (page - 1) * size
+    const visible = hits.slice(start, start + size)
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.filter === group))
+    for (const story of stories) story.card.hidden = !visible.includes(story)
+    all.classList.toggle('single', visible.length === 1)
+    all.classList.toggle('pair-list', visible.length === 2)
+    empty.hidden = !!hits.length
+    document.getElementById('results').textContent = hits.length
+      ? t(`${start + 1}–${start + visible.length} of ${hits.length}`, `第 ${start + 1}–${start + visible.length} 篇，共 ${hits.length} 篇`)
+      : t('0 results', '0 篇')
+    pages.hidden = count < 2
+    pages.replaceChildren()
+    for (let i = 1; i <= count; i++) {
+      const button = document.createElement('button')
+      button.textContent = i
+      button.setAttribute('aria-label', t(`Page ${i}`, `第 ${i} 页`))
+      if (page === i) button.setAttribute('aria-current', 'page')
+      button.addEventListener('click', () => {
+        if (page === i) return
+        render(i, 'pushState')
+        document.getElementById('recent').focus({preventScroll:true})
+        document.getElementById('blog').scrollIntoView({behavior:'instant'})
+      })
+      pages.append(button)
+    }
+    const query = new URLSearchParams()
+    if (group !== 'all') query.set('topic', group)
+    if (search.value.trim()) query.set('q', search.value.trim())
+    if (page > 1) query.set('page', page)
+    if (navigation) {
+      const url = new URL(location.href)
+      url.search = query
+      url.hash = 'blog'
+      if (url.href !== location.href) history[navigation](null, '', url)
+    }
+    language.search = query.toString()
+    language.hash = location.hash
   }
+  function restore() {
+    const params = new URLSearchParams(location.search)
+    group = tabs.find(t => t.dataset.filter === params.get('topic'))?.dataset.filter || 'all'
+    search.value = (params.get('q') || '').slice(0,100)
+    render(Number(params.get('page')))
+  }
+  restore()
+  window.addEventListener('popstate', restore)
+  search.addEventListener('input', () => render(1, 'replaceState'))
+  for (const tab of tabs) tab.addEventListener('click', () => {
+    group = tab.dataset.filter
+    render(1, 'pushState')
+  })
+  empty.querySelector('button').addEventListener('click', () => {
+    group = 'all'
+    search.value = ''
+    render(1, 'pushState')
+    search.focus()
+  })
 }
 
-const language = document.querySelector('.language')
 const header = document.querySelector('.site-header')
 const sections = [...document.querySelectorAll('.prose > section, .guide > section')]
 const figures = [...document.querySelectorAll('.experiment[id], .thread li[id], details[id]')]

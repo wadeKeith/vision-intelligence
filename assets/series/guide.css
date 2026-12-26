@@ -1,0 +1,61 @@
+.collection { max-width: 1280px; padding-top: clamp(24px, 3vw, 54px); }
+.collection-head { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: min(5vw,90px); margin: 45px 0 62px; }
+.collection-head .meta { margin-bottom: 22px; }
+.collection-head h1 { font-size: clamp(48px,5.5vw,85px); max-width: 12ch; }
+.collection-head h1:lang(zh-CN) { max-width: 8.5em; }
+.collection-head .lead { font-size: clamp(18px,1.46vw,24px); }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-radius: 20px; overflow: hidden; }
+.gallery a { overflow: hidden; aspect-ratio: 1.28; }
+.gallery img, .digest img { width: 100%; height: 100%; object-fit: cover; }
+.gallery img { transition: transform .35s; }
+.gallery a:hover img { transform: scale(1.045); }
+.gallery a:focus-visible { outline-offset: -5px; }
+.routes { display: flex; align-items: center; justify-content: center; gap: clamp(10px,4vw,70px); border-block: 1px solid var(--line); background: #fff; position: sticky; top: 72px; z-index: 2; }
+.routes a { display: inline-flex; align-items: baseline; gap: 7px; border-bottom: 2px solid transparent; padding: 18px 0 16px; font-size: clamp(15px,1.26vw,20px); font-weight: 650; }
+.routes span { font-weight: 500; font-size: 13px; color: var(--muted); }
+.routes a:hover, .routes a[aria-current] { border-color: var(--blue); color: var(--blue); }
+.collection :is(section,li)[id] { scroll-margin-top: 158px; }
+.shelf-heading { display: flex; align-items: baseline; gap: 30px; margin: clamp(40px,5vw,90px) 0 24px; }
+.shelf-heading p { font-size: clamp(16px,1.25vw,20px); color: var(--muted); text-wrap: balance; }
+.shelves ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.digest { border-top: 1px solid var(--line); display: grid; grid-template-columns: min(21%,216px) 1fr min(32%,360px); grid-template-rows: 1fr auto; align-items: center; gap: 8px clamp(16px,2.2vw,46px); padding-block: 24px; }
+.digest-title { grid-row: 1/3; grid-column: 1/3; display: grid; grid-template-columns: subgrid; align-items: center; }
+.digest img { height: auto; aspect-ratio: 1.6; border-radius: 10px; }
+.digest-title span { display: block; color: var(--muted); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.digest h3 { font-size: clamp(21px,1.87vw,32px); }
+.digest-title:hover h3 { color: var(--blue); }
+.digest-title .icon { display: inline; vertical-align: baseline; width: .72em; height: .72em; }
+.digest p { color: #38485c; font-size: clamp(15px,1.12vw,18px); line-height: 1.6; text-wrap: pretty; align-self: end; }
+.digest-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.digest-links a { font-weight: 630; font-size: 14px; padding: 7px 0; }
+.digest-links a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+.collection .small { margin-top: 30px; }
+@media(max-width: 1060px) {
+  .collection-head { grid-template-columns: 1fr .9fr; }
+  .gallery a { aspect-ratio: 1.02; }
+  .digest { grid-template-columns: 20% 1fr; gap: 6px 24px; }
+  .digest-title { grid-column: 1/-1; grid-row: 1; }
+  .digest img { aspect-ratio: 1.5; }
+  .digest p, .digest-links { grid-column: 2; }
+  .digest-title span { margin-bottom: 4px; font-size: 13px; }
+}
+@media(max-width:760px) {
+  .collection-head { grid-template-columns: 1fr; margin: 28px 0 40px; gap: 26px; }
+  .collection-head h1 { font-size: clamp(40px,10vw,60px); max-width: 15ch; }
+  .collection-head .meta { margin-bottom: 14px; }
+  .collection-head .lead { margin: 18px 0; }
+  .gallery { grid-template-columns: repeat(4,1fr); gap: 4px; border-radius: 12px; }
+  .gallery a { aspect-ratio: .92; }
+  .routes { justify-content: space-between; gap: 4px; }
+  .routes a { font-size: clamp(12px,3.42vw,16px); padding: 13px 0; }
+  .routes span { display: none; }
+  .collection :is(section,li)[id] { scroll-margin-top: 137px; }
+  .shelf-heading { display: block; }
+  .shelf-heading p { margin-top: 9px; }
+  .digest { grid-template-columns: 24% minmax(0,1fr); gap: 10px 14px; padding-block: 20px; }
+  .digest img { grid-row: 1; aspect-ratio: .97; align-self: center; }
+  .digest h3 { font-size: clamp(18px,4.6vw,22px); }
+  .digest p, .digest-links { grid-column: 1/-1; }
+  .digest-links { gap: 0 14px; }
+  .digest-links a { padding-block: 5px; font-size: 13px; }
+}

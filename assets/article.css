@@ -40,6 +40,13 @@ figcaption, .small { font-size: 14px; color: var(--muted); line-height: 1.65; fo
 figcaption { margin-top: 20px; }
 .viewpoint { border-left: 3px solid var(--blue); padding-left: 25px; }
 .viewpoint h3 { font-size: 1.15em; color: var(--blue); margin-bottom: 12px; }
+.prose :is(#insight, #takeaway)::before { display: block; margin-bottom: 10px; color: var(--blue); font-size: 14px; font-weight: 710; letter-spacing: .015em; }
+#insight::before { content: "VI-Lab insight"; }
+#takeaway::before { content: "Takeaway"; }
+#insight:lang(zh-CN)::before { content: "VI-Lab 的判断"; }
+#takeaway:lang(zh-CN)::before { content: "实践建议"; }
+.viewpoint#takeaway :is(h2,h3) { font-size: clamp(21px,1.72vw,28px); color: var(--ink); line-height: 1.32; }
+.viewpoint#takeaway p { margin-top: .8em; }
 details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 summary { display: flex; align-items: center; gap: 12px; justify-content: space-between; font-weight: 650; padding-block: 20px; list-style: none; line-height: 1.4; }
 summary::-webkit-details-marker { display: none; }

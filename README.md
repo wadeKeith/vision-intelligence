@@ -4,6 +4,23 @@
 
 Interactive essays and experiments on how machines see, learn, and act. Every story is available in English and Chinese.
 
+## 50 AI experiments to try · 50 个 AI 互动实验
+
+[English collection](https://yincheng429.cn/vision-intelligence/topics/ai-50/) / [中文专题目录](https://yincheng429.cn/vision-intelligence/zh/topics/ai-50/)
+
+| 方向 | 篇数 | English | 中文 |
+| --- | ---: | --- | --- |
+| 模型架构 | 12 | [Models](https://yincheng429.cn/vision-intelligence/topics/ai-50/#models) | [在手机上分配 DFlash2 的猜测预算](https://yincheng429.cn/vision-intelligence/zh/blog/dflash-tree/#draft-tree) |
+| 智能体 | 12 | [Agents](https://yincheng429.cn/vision-intelligence/topics/ai-50/#agents) | [从模拟星图找移动的暗点](https://yincheng429.cn/vision-intelligence/zh/blog/moving-dot/#stack) |
+| 多模态 | 12 | [Multimodal](https://yincheng429.cn/vision-intelligence/topics/ai-50/#vision) | [追踪十个镜头里的行李箱](https://yincheng429.cn/vision-intelligence/zh/blog/clip-contract/#cuts) |
+| 机器人 | 14 | [Robotics](https://yincheng429.cn/vision-intelligence/topics/ai-50/#robotics) | [重排 WAM 与 VLA 的真机任务](https://yincheng429.cn/vision-intelligence/zh/blog/wam-score/#try) |
+
+专题收录 50 篇中英双语文章。目录中每篇都有一句判断和三个锚点，分别通往可操作的图解、分析和实践建议。首页可跨语言搜索，分类、关键词和页码保存在网址中。切换语言时，当前实验的设置通过同一标签页的会话存储传递一次。搜索和计算都在本地浏览器内完成。
+
+论文或团队报告的数据在文内链接到原始来源。读者操作的是公开数字的重算、机制示意和自制练习，无需在线模型服务。封面为 AI 生成的概念插画。每篇的图注解释数据范围，站内发布日期按北京时间计算。
+
+## 创刊研究、其他文章与专题
+
 | 内容 | English | 中文 |
 | --- | --- | --- |
 | 机器人智能体 | [Why did OpenETA‑RL lose 11 points?](https://yincheng429.cn/vision-intelligence/blog/eta-rl/) | [OpenETA‑RL 为何相差 11 个百分点？](https://yincheng429.cn/vision-intelligence/zh/blog/eta-rl/) |
@@ -34,6 +51,12 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 1. 参照 [观点文章](site/jepa.mjs) 或 [研究文章](site/balanced-sampling.mjs)，在 `site/` 新建模块。`meta(t)` 提供文章信息，`render(ctx, post, next)` 返回正文。各段用 `t(英文, 中文)` 并列编写。两版共用相同的章节 ID，切换语言可定位到对应章节。
 2. 路径采用 `blog/<slug>/`。封面、分享图、交互脚本和公开实验数据放在 `assets/`。专题样式由 `style` 指定，列表缩略图位于 `assets/thumbs/`。如有中文分享图，使用 `<cover>-zh.jpg`。用 `ctx.root` 引用资源，用 `ctx.home` 引用当前语言下的其他页面。研究文章可附 `pdf` 和 `citation`，观点文章可独立发布或关联 `topic`。
 3. 在 [build.mjs](build.mjs) 导入模块并加入 `posts` 数组。数组顺序即首页顺序。`group` 从 `models`、`agents`、`vision`、`robotics` 中选择。构建并执行检查后，分别预览桌面和手机页面。
+
+## 维护互动专题
+
+[目录数据](site/series/index.mjs) 记录 50 篇的编辑顺序、检索词、双语图片描述和目录短评。四组正文位于 [site/series](site/series)，同名的实验脚本和分组样式位于 [assets/series](assets/series)。专题内的文章沿用普通文章模板，保留独立的 `#insight` 与 `#takeaway`。`meta(t).demo.id` 必须与正文可交互图的锚点一致，文章与专题目录需要同步更新。
+
+运行 `node checks.mjs` 会核对两种语言的页面路径与章节锚点、引用资源、交互控件、目录入口及各语言的分享图。更新实验时，另用浏览器检查边界输入、键盘操作、切语后的读数与小屏布局。
 
 ## 2026 年 12 月 27 日双语专栏
 
