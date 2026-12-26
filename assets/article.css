@@ -1,8 +1,12 @@
 /* Editorial layout */
+html { scroll-padding-top: 96px; }
+.site-header { position: sticky; top: 0; background: #ffffffef; backdrop-filter: blur(12px); }
+.nav-wrap { height: 72px; }
+.site-header::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--blue); transform-origin: left; transform: scaleX(var(--read, 0)); }
 .article-head { max-width: 1040px; padding: clamp(24px, 3vw, 60px) 0 clamp(36px, 4vw, 76px); }
 .back { gap: 9px; color: var(--muted); font-size: 15px; font-weight: 600; }
 .article-head .meta { margin: clamp(30px, 3.6vw, 72px) 0 20px; }
-.article-head h1, .topic h1 { font-size: clamp(44px, 5vw, 84px); letter-spacing: -.049em; line-height: 1.1; margin-left: -.035em; }
+.article-head h1, .topic h1 { font-size: clamp(44px, 5vw, 84px); letter-spacing: -.045em; word-spacing: .035em; line-height: 1.1; margin-left: -.035em; }
 .lead { color: #455262; font-size: clamp(20px, 1.65vw, 30px); line-height: 1.53; letter-spacing: -.02em; margin-block: 25px 32px; max-width: 62ch; text-wrap: pretty; }
 .byline, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; font-weight: 600; }
 .byline .pill, .actions .pill { font-size: 15px; padding: 11px 20px; }
@@ -14,7 +18,7 @@
   gap: 3vw;
   margin-top: clamp(50px, 5.5vw, 110px);
 }
-.contents { position: sticky; top: 52px; display: flex; align-self: start; flex-direction: column; font-size: 14px; color: var(--muted); font-weight: 600; }
+.contents { position: sticky; top: 108px; display: flex; align-self: start; flex-direction: column; font-size: 14px; color: var(--muted); font-weight: 600; }
 .contents a { padding: 10px 0 10px 16px; border-left: 2px solid var(--line); }
 .contents a[aria-current], .contents a:hover { border-color: var(--blue); color: var(--blue); }
 .prose { min-width: 0; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.8; letter-spacing: -.01em; font-weight: 450; }

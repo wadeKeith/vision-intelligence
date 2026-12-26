@@ -11,6 +11,7 @@ export const meta = t => ({
   cover: 'balanced-sampling',
   alt: t('Illustration of an orange square peg above a machined hole', '橙色方销悬在金属方孔上方的概念插图'),
   pdf: 'papers/balanced-sampling.pdf',
+  citation: {title:paper, authors:['Yin, Cheng', 'Zheng, Peng']},
   script: 'sampling'
 })
 
@@ -28,6 +29,7 @@ export function render(ctx, post, next) {
     <section id="contact">
       <h2>${t('Would you bet on the faster wrist?', '你会押注更快的手腕吗？')}</h2>
       <p>${t('Imagine you have to choose one controller before the robot starts. You can’t switch halfway through. The fast wrist takes 96 milliseconds per attempt. A compliant wrist yields when the peg brushes the rim, but takes twice as long.', '任务开始前，你得为机器人选定一种控制器，途中不能更换。快速腕每次用 96 毫秒。柔顺腕碰到孔边时会让步，有机会沿着倒角滑进去，但每次耗时翻倍。')}</p>
+      <p>${t('We study this choice in our preprint', '这个问题来自我们的预印本')} <a lang="en" href="${pdf}">${paper}</a>${t('.', '。')}</p>
       <figure class="pair">
         <div>
           <img loading="lazy" src="${root}assets/experiment/peg-stuck.webp" alt="${t('Fast wrist jammed at the rim', '快速腕的方销卡在孔口')}">

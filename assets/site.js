@@ -38,16 +38,24 @@ if (filters) {
 }
 
 const language = document.querySelector('.language')
-const contents = [...document.querySelectorAll('.contents a')]
+const header = document.querySelector('.site-header')
+const sections = [...document.querySelectorAll('.prose > section, .guide > section')]
+let previous
 function trackSection() {
-  let active = null
-  for (const link of contents) {
-    if (document.querySelector(link.hash).getBoundingClientRect().top <= 120) active = link
-    link.removeAttribute('aria-current')
-  }
-  active?.setAttribute('aria-current', 'location')
-  language.hash = active?.hash || (contents.length ? '' : location.hash)
+  const progress = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)
+  header.style.setProperty('--read', Math.min(1, progress))
+  const current = sections.filter(section => section.getBoundingClientRect().top <= 135).at(-1)
+  if (current === previous) return
+  previous = current
+  document.querySelector('.contents [aria-current]')?.removeAttribute('aria-current')
+  language.hash = current?.id || ''
+  if (current) document.querySelector(`.contents a[href="#${current.id}"]`)?.setAttribute('aria-current', 'location')
 }
-trackSection()
-if (contents.length) window.addEventListener('scroll', trackSection, {passive: true})
-window.addEventListener('hashchange', trackSection)
+if (sections.length) {
+  trackSection()
+  window.addEventListener('scroll', trackSection, {passive:true})
+  window.addEventListener('resize', trackSection)
+} else {
+  language.hash = location.hash
+  window.addEventListener('hashchange', () => { language.hash = location.hash })
+}

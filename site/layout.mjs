@@ -1,5 +1,6 @@
 export const base = 'https://yincheng429.cn/vision-intelligence/'
 export const repo = 'https://github.com/wadeKeith/vision-intelligence'
+export const maskTiles = '<div class="cover-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
 export const paper = 'Balanced Sampling for Long-Horizon Decisions in Contact Tasks'
 
 export function locale(zh, path) {
@@ -12,7 +13,7 @@ export function locale(zh, path) {
   return {t, zh, dir, root, path, home, alt, icon}
 }
 
-export function layout(ctx, {title, description, cover, script, content, date, pdf}) {
+export function layout(ctx, {title, description, cover, script, content, date, pdf, citation}) {
   const {zh, t, dir, root, home, path, alt, icon} = ctx
   const lang = t('en', 'zh-CN')
   const brand = `<a class="brand" href="${home}" aria-label="${t('VI-Lab home', 'VI-Lab 首页')}"><img src="${root}assets/mark.svg" width="43" height="36" alt="">VI-Lab</a>`
@@ -38,17 +39,17 @@ export function layout(ctx, {title, description, cover, script, content, date, p
   <meta property="og:locale" content="${t('en_US', 'zh_CN')}">
   <meta name="twitter:card" content="summary_large_image">
   ${date ? `<meta property="article:published_time" content="${date}">` : ''}
-  ${pdf && !zh ? `<meta name="citation_title" content="${paper}">
-  <meta name="citation_author" content="Yin, Cheng">
-  <meta name="citation_author" content="Zheng, Peng">
+  ${citation && !zh ? `<meta name="citation_title" content="${citation.title}">
+  ${citation.authors.map(author => `<meta name="citation_author" content="${author}">`).join('\n  ')}
   <meta name="citation_publication_date" content="${date.replaceAll('-', '/')}">
   <meta name="citation_pdf_url" content="${base + pdf}">` : ''}
   <link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
   <link rel="preload" href="${root}assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/site.css">
   ${path ? `<link rel="stylesheet" href="${root}assets/article.css">` : ''}
+  ${path.endsWith('jepa/') ? `<link rel="stylesheet" href="${root}assets/jepa.css">` : ''}
   <script defer src="${root}assets/site.js"></script>
-  <script defer type="module" src="${root}assets/${script}.js"></script>
+  ${script ? `<script type="module" src="${root}assets/${script}.js"></script>` : ''}
 </head>
 <body id="top" class="${isPost ? 'post' : path ? 'topic' : 'home'}">
   <a class="skip" href="#main">${t('Skip to content','跳到正文')}</a>
@@ -95,12 +96,14 @@ export function article(ctx, post, sections, body, next) {
       <p class="lead">${post.description}</p>
       <div class="byline">
         <span>${post.authors}</span>
-        ${post.pdf ? `<a class="pill" href="${root + post.pdf}">${t('Read paper','阅读论文')} ${icon('diagonal')}</a>` :
-          `<a class="pill" href="${home}topics/jepa/">${t('JEPA topic','JEPA 专题')} ${icon('arrow')}</a>`}
+        ${post.pdf ? `<a class="pill" href="${root + post.pdf}">${t('Read paper','阅读论文')} ${icon('diagonal')}</a>` : ''}
+        ${post.topic ? `<a class="pill" href="${home + post.topic.path}">${post.topic.label} ${icon('arrow')}</a>` : ''}
       </div>
     </header>
-    <figure class="article-cover shell">
+    <figure class="article-cover shell${post.masked ? ' masked-cover' : ''}">
       <img src="${root}assets/${post.image}.webp" alt="${post.alt}" fetchpriority="high">
+      ${post.masked ? `${maskTiles}
+      <button id="reveal-cover" class="action" aria-pressed="false" hidden>${t('Reveal image','显示原图')}</button>` : ''}
     </figure>
     <div class="reading shell">
       <nav class="contents" aria-label="${t('In this article','本文目录')}">

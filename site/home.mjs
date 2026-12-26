@@ -1,10 +1,11 @@
-import {dateLabel} from './layout.mjs'
+import {dateLabel, maskTiles} from './layout.mjs'
 
 export function homepage({t, zh, root, icon}, entries) {
   const card = entry => `<article class="entry" data-group="${entry.pdf ? 'research' : 'essay'}">
         <a href="${entry.path}">
-          <div class="cover">
+          <div class="cover${entry.masked ? ' masked-cover' : ''}">
             <img src="${root}assets/${entry.image}.webp" alt="${entry.alt}">
+            ${entry.masked ? maskTiles : ''}
           </div>
           <p class="meta">${entry.kind} <span></span> ${dateLabel(entry.date, zh)}</p>
           <h3>${entry.title} ${icon('diagonal')}</h3>
@@ -24,7 +25,7 @@ export function homepage({t, zh, root, icon}, entries) {
       </div>
       <div class="shell hero-text">
         <h1 id="name">Vision Intelligence</h1>
-        <p>${t('Interactive essays and experiments on how machines see, learn, and act.', '用互动文章和实验，探索机器如何感知、学习与行动。')}</p>
+        <p>${t('Interactive essays and experiments on how machines see, learn, and act.', '在双语文章里亲手做实验，<br>探索机器如何感知、学习与行动。')}</p>
         <a class="pill" href="#blog">${t('Explore the blog','探索博客')} ${icon('arrow','down')}</a>
       </div>
       <button class="motion" aria-label="${t('Pause animation','暂停动画')}" hidden>${icon('pause')}${icon('play')}</button>
@@ -46,12 +47,13 @@ export function homepage({t, zh, root, icon}, entries) {
 
     <section id="topics" class="shell focus" aria-labelledby="focus-title">
       <h2 id="focus-title">${t('Topics','专题')}</h2>
-      <a class="topic-link" href="blog/balanced-sampling/#retry">
+      <a class="topic-link" href="topics/jepa/">
+        <img src="${root}assets/sail.webp" alt="" width="1254" height="1254" loading="lazy">
         <div>
-          <h3>${t('Robot decision-making','机器人决策')}</h3>
-          <p>${t('When a miss costs more than time, which controller would you pick?', '如果一次失误会让下一次机会消失，你会选哪种控制器？')}</p>
+          <h3>JEPA</h3>
+          <p>${t('Can a model reason about the future without drawing every frame? Explore five approaches and try steering a boat through a cross-current.', '不必画出未来的每一帧，模型能否推理接下来会发生什么？沿着五条研究路线读下去，再试着驾驶一艘船穿过横流。')}</p>
+          <span class="plain-link">${t('Explore the topic','进入专题')} ${icon('arrow')}</span>
         </div>
-        ${icon('arrow')}
       </a>
     </section>
 

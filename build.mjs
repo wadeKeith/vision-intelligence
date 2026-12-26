@@ -2,8 +2,10 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { base, layout, locale } from './site/layout.mjs'
 import { homepage } from './site/home.mjs'
 import * as sampling from './site/balanced-sampling.mjs'
+import * as jepa from './site/jepa.mjs'
+import { guide } from './site/jepa-topic.mjs'
 
-const posts = [sampling]
+const posts = [sampling, jepa]
 const urls = []
 rmSync('dist', { recursive: true, force: true })
 for (const dir of ['assets', 'papers']) cpSync(dir, 'dist/' + dir, {recursive: true})
@@ -19,6 +21,8 @@ for (const zh of [false, true]) {
   const home = locale(zh, '')
   const entries = posts.map(post => post.meta(home.t))
   publish(home, homepage(home, entries))
+  const topic = locale(zh, 'topics/jepa/')
+  publish(topic, guide(topic))
   for (const [i, post] of posts.entries()) {
     const ctx = locale(zh, entries[i].path)
     publish(ctx, {...entries[i], content: post.render(ctx, entries[i], entries[(i + 1) % entries.length])})
