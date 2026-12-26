@@ -1,5 +1,6 @@
 /* Editorial layout */
-html { scroll-padding-top: 96px; }
+html { scroll-padding-top: 0; }
+main[id], main [id], main :focus-visible { scroll-margin-top: 96px; }
 .site-header { position: sticky; top: 0; background: #ffffffef; backdrop-filter: blur(12px); }
 .nav-wrap { height: 72px; }
 .site-header::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--blue); transform-origin: left; transform: scaleX(var(--read, 0)); }

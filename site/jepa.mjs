@@ -64,7 +64,13 @@ export function render(ctx, post, next) {
             <button id="next" class="action">${t('Next puzzle','下一题')} ${icon('arrow')}</button>
           </div>
         </div>
-        <figcaption>${t('Three generated images, three mask sizes. Each scene contains 16 × 16 patches. After a guess, select another tile to compare it or turn on the map. Darker blue means a closer feature match at that position. All model scores were computed in advance.', '三张合成图，每张图有三种遮挡大小。整张方图分成 16 × 16 个小格。答题后可切换图块进行比较，也可以打开相似度图。蓝色越深，该位置的特征越接近预测。所有模型分数均已离线计算。')}</figcaption>
+        <div class="tally" hidden>
+          <span>${t('First picks','首次作答')} <b id="played">0 / 9</b></span>
+          <span>${t('You','你')} <b id="human">0</b></span>
+          <span>V-JEPA 2 <b id="model">0</b></span>
+          <button id="reset-game">${t('Reset','重新开始')}</button>
+        </div>
+        <figcaption>${t('Three generated images, three mask sizes. Only the first pick per scene and size counts for both players. Each scene has 16 × 16 patches. After a guess, select another tile to compare it or turn on the map. Darker blue means a closer feature match at that position. All model scores were computed in advance.', '三张合成图，每张图有三种遮挡大小。双方每题只计首次作答，答对得一分。整张方图分成 16 × 16 个小格。答题后可切换图块进行比较，也可以打开相似度图。蓝色越深，该位置的特征越接近预测。所有模型分数均已离线计算。')}</figcaption>
       </figure>
     </section>
 

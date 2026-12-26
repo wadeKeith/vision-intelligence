@@ -68,6 +68,23 @@ const title = document.querySelector('.game-right h3')
 const result = el('judgement')
 const orders = [[2,0,1],[1,2,0],[0,2,1],[0,1,2],[1,0,2],[2,1,0],[1,2,0],[0,1,2],[2,0,1]]
 let selected, variants, experiment, best, answer
+const firstPicks = new Map()
+function tally() {
+  const scores = [...firstPicks.values()]
+  document.querySelector('.tally').hidden = scores.length === 0
+  el('played').textContent = scores.length + ' / 9'
+  el('human').textContent = scores.filter(s => s.human).length
+  el('model').textContent = scores.filter(s => s.model).length
+}
+el('reset-game').onclick = () => {
+  firstPicks.clear()
+  tally()
+  scene.value = 'tram'
+  size.value = '10'
+  rim.checked = false
+  round()
+  scene.focus()
+}
 
 function setMap(show) {
   map.hidden = !show
@@ -80,7 +97,14 @@ el('show-map').onclick = () => setMap(map.hidden)
 function choose(i) {
   const solution = variants.indexOf(0)
   const highest = variants.indexOf(best)
-  if (answer == null) answer = i
+  if (answer == null) {
+    const key = scene.value + size.value
+    if (!firstPicks.has(key)) {
+      firstPicks.set(key, {answer:i, human:i === solution, model:best === 0})
+      tally()
+    }
+    answer = firstPicks.get(key).answer
+  }
   selected = i
   const chosen = variants[i]
   const image = tile(scenes.indexOf(scene.value), chosen)

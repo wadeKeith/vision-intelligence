@@ -26,6 +26,9 @@
 .picks small { display: block; font-size: 13px; font-variant-numeric: tabular-nums; }
 #judgement { margin: 14px 0 18px; font-size: 15px; }
 #judgement small { display: block; margin-top: 6px; color: var(--muted); font-weight: 550; }
+.tally { display: flex; align-items: center; gap: 6px 24px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.tally b { margin-left: 4px; color: var(--ink); font-weight: 720; }
+#reset-game { margin-left: auto; color: var(--blue); padding-block: 9px; font-weight: 630; }
 .encoding { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; gap: 12px; align-items: start; text-align: center; }
 .encoding .icon { width: 100%; height: auto; align-self: center; transform: translateY(-32px); }
 .encoding .back-arrow { transform: translateY(-32px) rotate(180deg); }
@@ -62,6 +65,7 @@
   .game-board > div:first-child { width: min(100%, 330px); margin-inline: auto; }
   .picks { margin-top: 14px; }
   .picks small { font-size: 12px; }
+  .tally { gap: 4px 13px; font-size: 13px; }
   .encoding { grid-template-columns: 1fr 14px 1fr 14px 1fr; gap: 4px; }
   .encoding b { font-size: 13px; }
   .encoding small { font-size: 12px; }
