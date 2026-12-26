@@ -1,3 +1,5 @@
+import {readingMinutes, readingLabel} from './reading.mjs'
+
 export const base = 'https://yincheng429.cn/vision-intelligence/'
 export const repo = 'https://github.com/wadeKeith/vision-intelligence'
 export const maskTiles = '<div class="cover-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
@@ -80,19 +82,20 @@ ${content}
 `
 }
 
-export function dateLabel(iso, zh) {
+export function dateLabel(iso, zh, month = 'long') {
   const formatted = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
-    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+    year: 'numeric', month, day: 'numeric', timeZone: 'UTC'
   }).format(new Date(iso))
   return `<time datetime="${iso}">${formatted}</time>`
 }
 
 export function article(ctx, post, sections, body, next) {
   const {t, zh, root, home, icon} = ctx
-  return `<article>
+  const minutes = readingMinutes(post.description, body)
+  const content = `<article>
     <header class="article-head shell">
       <a href="${home}#blog" class="back">${icon('arrow','back-arrow')} ${t('All posts','全部文章')}</a>
-      <p class="meta">${post.kind} <span></span> ${dateLabel(post.date, zh)}</p>
+      <p class="meta">${post.kind} <span></span> ${dateLabel(post.date, zh)} ${readingLabel(t, icon, minutes)}</p>
       <h1>${post.title}</h1>
       <p class="lead">${post.description}</p>
       <div class="byline">
@@ -124,4 +127,5 @@ export function article(ctx, post, sections, body, next) {
       </a>
     </aside>`}
   </article>`
+  return {content, minutes}
 }

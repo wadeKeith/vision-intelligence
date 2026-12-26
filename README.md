@@ -48,9 +48,11 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 ### 新增双语文章
 
-1. 参照 [观点文章](site/jepa.mjs) 或 [研究文章](site/balanced-sampling.mjs)，在 `site/` 新建模块。`meta(t)` 提供文章信息，`render(ctx, post, next)` 返回正文。各段用 `t(英文, 中文)` 并列编写。两版共用相同的章节 ID，切换语言可定位到对应章节。
+1. 参照 [观点文章](site/jepa.mjs) 或 [研究文章](site/balanced-sampling.mjs)，在 `site/` 新建模块。`meta(t)` 提供文章信息，`render(ctx, post, next)` 通过 `article()` 返回正文与阅读分钟数。各段用 `t(英文, 中文)` 并列编写。两版共用相同的章节 ID，切换语言可定位到对应章节。
 2. 路径采用 `blog/<slug>/`。封面、分享图、交互脚本和公开实验数据放在 `assets/`。专题样式由 `style` 指定，列表缩略图位于 `assets/thumbs/`。如有中文分享图，使用 `<cover>-zh.jpg`。用 `ctx.root` 引用资源，用 `ctx.home` 引用当前语言下的其他页面。研究文章可附 `pdf` 和 `citation`，观点文章可独立发布或关联 `topic`。
 3. 在 [build.mjs](build.mjs) 导入模块并加入 `posts` 数组。数组顺序即首页顺序。`group` 从 `models`、`agents`、`vision`、`robotics` 中选择。构建并执行检查后，分别预览桌面和手机页面。
+
+构建时，[阅读时长估算](site/reading.mjs) 按各语言版本的导语、正文、小标题和图注分别统计。按每分钟 200 个英文词、350 个汉字估算，每幅正文图另加 15 秒，合计向上取整到分钟。播放视频和动手实验的时间另计，无须手填时长。
 
 ## 维护互动专题
 

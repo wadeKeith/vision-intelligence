@@ -30,16 +30,18 @@ function publish(ctx, page) {
 for (const zh of [false, true]) {
   const home = locale(zh, '')
   const entries = posts.map(post => post.meta(home.t))
+  const articles = entries.map((entry, i) => {
+    const ctx = locale(zh, entry.path)
+    return {...entry, ...posts[i].render(ctx, entry, entries[(i + 1) % entries.length])}
+  })
   const other = locale(!zh, '')
-  publish(home, homepage(home, entries, posts.map(post => post.meta(other.t))))
-  const shelf = locale(zh, collection)
-  publish(shelf, experiments(shelf, entries.filter(entry => entry.topic?.path === collection)))
   const topic = locale(zh, 'topics/jepa/')
-  publish(topic, guide(topic))
-  for (const [i, post] of posts.entries()) {
-    const ctx = locale(zh, entries[i].path)
-    publish(ctx, {...entries[i], content: post.render(ctx, entries[i], entries[(i + 1) % entries.length])})
-  }
+  const jepaGuide = guide(topic)
+  publish(home, homepage(home, articles, posts.map(post => post.meta(other.t)), jepaGuide.minutes))
+  const shelf = locale(zh, collection)
+  publish(shelf, experiments(shelf, articles.filter(entry => entry.topic?.path === collection)))
+  publish(topic, jepaGuide)
+  for (const article of articles) publish(locale(zh, article.path), article)
 }
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

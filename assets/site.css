@@ -169,10 +169,15 @@ h3 { font-size: clamp(1.6rem, 2.2vw, 2.625rem); line-height: 1.24; letter-spacin
 .quick .icon { width: 14px; }
 .entry a:hover img { transform: scale(1.035); }
 .meta { font-size: clamp(14px, 1.04vw, 17px); font-weight: 650; display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; }
-.meta time { white-space: nowrap; }
-.meta time { color: var(--muted); font-weight: 500; }
+.meta time, .read-time { white-space: nowrap; color: var(--muted); font-weight: 500; }
+.read-time { display: inline-flex; align-items: center; gap: .35em; }
+.read-time .icon { width: 1.08em; height: 1.08em; }
 .meta span { width: 3px; height: 3px; border-radius: 50%; background: #8493a1; }
-.entry .meta { margin-top: 24px; }
+.entry .meta { margin-top: 24px; gap: 4px 8px; font-size: 14px; }
+.entry .read-time { margin-left: auto; }
+@media (min-width: 1180px) and (max-width: 1350px), (min-width: 761px) and (max-width: 850px), (max-width: 410px) {
+  .entry .meta { font-size: 13px; column-gap: 6px; }
+}
 .entry h3 { display: flex; gap: 15px; justify-content: space-between; margin: 12px 0; transition: color .2s; }
 .entry h3 .icon { width: .86em; height: .86em; margin-top: .2em; }
 .summary, .topic-link p, .about p { font-size: clamp(17px, 1.24vw, 22px); letter-spacing: -.014em; color: var(--muted); line-height: 1.58; text-wrap: pretty; }
@@ -180,6 +185,7 @@ h3 { font-size: clamp(1.6rem, 2.2vw, 2.625rem); line-height: 1.24; letter-spacin
 .focus { margin-block: var(--space); }
 .focus h2 { margin-bottom: 32px; }
 .topic-link + .topic-link { margin-top: 24px; }
+.topic-link .read-time { margin-bottom: 12px; font-size: 14px; }
 .topic-link { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 6vw; background: #f0f6f9; border-radius: 17px; overflow: hidden; }
 .topic-link img { width: 100%; height: 100%; aspect-ratio: 1.78; object-fit: cover; object-position: 50% 62%; }
 .topic-link div { padding: 32px 5vw 32px 0; }
@@ -187,8 +193,8 @@ h3 { font-size: clamp(1.6rem, 2.2vw, 2.625rem); line-height: 1.24; letter-spacin
 .topic-link p { margin-block: 12px 22px; }
 .plain-link { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 16px; font-weight: 650; }
 .topic-link:hover .plain-link, .plain-link:hover, .more a:hover { color: var(--blue); }
-.topic-link .icon { transition: translate .2s; }
-.topic-link:hover .icon { translate: 4px; }
+.topic-link .plain-link .icon { transition: translate .2s; }
+.topic-link:hover .plain-link .icon { translate: 4px; }
 .about { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap); }
 .about img { width: 100%; }
 .about div { grid-area: 1/1; width: min(94%, 32em); }
@@ -255,9 +261,10 @@ footer span { color: var(--muted); font-size: 14px; }
   }
   .entry:not([hidden]) ~ .entry .cover { width: var(--thumbnail); aspect-ratio: 1.13; position: absolute; top: 22px; left: 0; }
   .entry:not([hidden]) ~ .entry .meta { font-size: 13px; line-height: 1.4; margin: 0 0 6px; color: var(--muted); }
-  .entry:not([hidden]) ~ .entry :is(.meta span, .meta time, .summary, h3 .icon) { display: none; }
+  .entry:not([hidden]) ~ .entry :is(.meta span, .meta time:not(.read-time), .summary, h3 .icon) { display: none; }
   .entry:not([hidden]) ~ .entry h3 { font-size: clamp(18px, 4.7vw, 25px); line-height: 1.29; margin: 0; text-wrap: pretty; }
   .entry:not([hidden]) ~ .entry .quick { margin-top: 0; padding: 8px 0 4px; font-size: 14px; }
+  .entry:not([hidden]) ~ .entry .read-time { margin-left: 0; }
   .topic-link { gap: 0; }
   .topic-link div { padding: 22px 24px 28px; }
   .entry .meta { margin: 17px 0 8px; }

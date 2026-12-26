@@ -1,3 +1,5 @@
+import {readingLabel} from './reading.mjs'
+
 const sun = 'https://x.com/DavidSunok47/status/'
 const lecun = 'https://x.com/ylecun/status/'
 const demo = 'https://roboparty.github.io/INTACT-Zero/'
@@ -6,10 +8,13 @@ const original = sun + '2132123317746499813'
 
 export const question = t => t('Has JEPA been solved?', 'JEPA 真的解决了吗？')
 
-export function feature({t, home, root, icon}) {
+export function feature({t, home, root, icon}, minutes) {
   return `<header class="guide-head shell">
     <div>
-      <a class="back" href="${home}#topics">${icon('arrow','back-arrow')} ${t('Topics','专题')}</a>
+      <div class="meta">
+        <a class="back" href="${home}#topics">${icon('arrow','back-arrow')} ${t('Topics','专题')}</a>
+        ${readingLabel(t, icon, minutes)}
+      </div>
       <h1>${question(t)}</h1>
       <blockquote cite="${original}">
         <p lang="en">“I’ve completely solved JEPA.”</p>

@@ -3,6 +3,14 @@ import {existsSync, readFileSync} from 'node:fs'
 import {base, locale} from './site/layout.mjs'
 import {collection, edition} from './site/series/index.mjs'
 import {suites} from './site/eta-rl.mjs'
+import {readingMinutes} from './site/reading.mjs'
+
+assert.equal(readingMinutes('', '<p>Short article</p>'), 1)
+assert.equal(readingMinutes('', `<p>${'word '.repeat(200)}</p>`), 1)
+assert.equal(readingMinutes('', `<p>${'字'.repeat(350)}</p>`), 1)
+assert.equal(readingMinutes('A lead', `<p>${'字'.repeat(175)}${'word '.repeat(100)}</p>`), 2)
+assert.equal(readingMinutes('', `<p>${'word '.repeat(150)}</p><figure><button>${'test '.repeat(300)}</button></figure>`), 1)
+assert.equal(readingMinutes('', `<p>${'word '.repeat(150)}</p><figure><svg><text>${'label '.repeat(300)}</text></svg><figcaption>One chart</figcaption></figure>`), 2)
 
 const text = file => readFileSync('dist/' + file, 'utf8')
 const pages = [...text('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
@@ -32,10 +40,23 @@ for (const page of pages) {
   }
 }
 
+function duration(html) {
+  const match = html.match(/<time class="read-time" datetime="PT([1-9]\d*)M"[^>]*>(.*?)<\/time>/)
+  assert(match, 'Missing reading time')
+  return [match[1], match[2].replace(/<[^>]+>/g, '')]
+}
+
 for (const page of pages.filter(url => url.startsWith(base + 'blog/'))) {
   const path = page.slice(base.length) + 'index.html'
   const anchors = file => [...text(file).matchAll(/<(?:section|figure) [^>]*?id="([^"]+)"/g)].map(m => m[1])
   assert.deepEqual(anchors(path), anchors('zh/' + path), `Bilingual figure mismatch on ${page}`)
+  for (const dir of ['', 'zh/']) {
+    const post = text(dir + path)
+    const [mins, label] = duration(post)
+    assert.equal(label, dir ? `约 ${mins} 分钟读完` : `${mins} min read`)
+    const card = text(dir + 'index.html').split(`href="${page.slice(base.length)}"`)[1].split('</article>')[0]
+    assert.deepEqual(duration(card), [mins, label], `Reading time differs on homepage for ${dir}${path}`)
+  }
 }
 
 assert.equal(edition.length, 50, 'Incomplete collection')
@@ -44,12 +65,15 @@ for (const zh of [false, true]) {
   const stories = edition.map(item => item.meta(t))
   const guide = text(dir + collection + 'index.html')
   const home = text(dir + 'index.html')
+  assert.deepEqual(duration(home.split('class="topic-link" href="topics/jepa/"')[1]), duration(text(dir + 'topics/jepa/index.html')))
   assert.equal(guide.match(/<li class="digest"/g)?.length, stories.length)
   assert.equal(new Set(stories.map(p => p.title)).size, stories.length, 'Duplicate title')
   assert.equal(new Set(stories.map(p => p.script)).size, stories.length, 'Duplicate experiment')
   for (const post of stories) {
     const path = dir + post.path
     const page = text(path + 'index.html')
+    const item = guide.split(`<li class="digest" id="${post.image}">`)[1].split('</li>')[0]
+    assert.deepEqual(duration(item), duration(page), `Reading time differs in guide for ${path}`)
     const body = page.split('<div class="prose">')[1].split('</article>')[0]
     assert(home.includes(`href="${post.path}"`), path)
     for (const id of [post.demo.id,'insight','takeaway']) {

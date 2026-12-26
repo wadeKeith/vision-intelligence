@@ -1,8 +1,9 @@
 import {dateLabel, maskTiles} from './layout.mjs'
+import {readingLabel} from './reading.mjs'
 import {question} from './jepa-debate.mjs'
 import {collection} from './series/index.mjs'
 
-export function homepage({t, zh, root, icon}, entries, translations) {
+export function homepage({t, zh, root, icon}, entries, translations, jepaMinutes) {
   const categories = [
     ['all', t('All', '全部')],
     ['models', t('Models', '模型')],
@@ -13,7 +14,7 @@ export function homepage({t, zh, root, icon}, entries, translations) {
   // Include the translated controls so changing language preserves the same search results.
   const aliases = (entry, other) => [
     entry.path, entry.terms, entry.date, other.title, other.kind, other.description, other.demo?.label,
-    dateLabel(entry.date, !zh).replace(/<[^>]+>/g, ''), entry.idea, other.idea,
+    dateLabel(entry.date, !zh, 'short').replace(/<[^>]+>/g, ''), entry.idea, other.idea,
     entry.image === 'peg' ? 'UOC balanced sampling 平衡采样' : ''
   ].join(' ').replaceAll('&', '&amp;').replaceAll('"', '&quot;')
   const card = (entry, i) => `<article class="entry" data-group="${entry.group}" data-aliases="${aliases(entry, translations[i])}">
@@ -22,7 +23,7 @@ export function homepage({t, zh, root, icon}, entries, translations) {
             <img src="${root}assets/thumbs/${entry.image}.webp" alt="${entry.alt}" loading="${i ? 'lazy' : 'eager'}" decoding="async">
             ${entry.masked ? maskTiles : ''}
           </div>
-          <p class="meta">${entry.kind} <span></span> ${dateLabel(entry.date, zh)}</p>
+          <p class="meta">${entry.kind} <span></span> ${dateLabel(entry.date, zh, 'short')} ${readingLabel(t, icon, entry.minutes)}</p>
           <h3>${entry.title} ${icon('diagonal')}</h3>
         </a>
         <p class="summary">${entry.description}</p>
@@ -84,6 +85,7 @@ export function homepage({t, zh, root, icon}, entries, translations) {
       <a class="topic-link" href="topics/jepa/">
         <img srcset="${root}assets/jepa-blocks-small.webp 792w, ${root}assets/jepa-blocks.webp 1536w" sizes="(max-width: 760px) 90vw, 46vw" src="${root}assets/jepa-blocks.webp" alt="" width="1536" height="1024" loading="lazy">
         <div>
+          ${readingLabel(t, icon, jepaMinutes)}
           <h3>${question(t)}</h3>
           <p>${t('What did Junhan Sun claim on X? Follow the replies, watch the INTACT-Zero recording, and check what the experiments actually measured.', '孙俊涵在 X 上说的“彻底解决”指什么？读原帖和后续回复，看 INTACT-Zero 录像，再动手核对论文里的两组数字。')}</p>
           <span class="plain-link">${t('Explore the topic','进入专题')} ${icon('arrow')}</span>

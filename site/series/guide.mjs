@@ -1,4 +1,5 @@
 import {dateLabel} from '../layout.mjs'
+import {readingLabel} from '../reading.mjs'
 
 export function experiments({t, zh, root, home, icon}, posts) {
   const groups = [
@@ -15,7 +16,7 @@ export function experiments({t, zh, root, home, icon}, posts) {
     const href = home + post.path
     return `<li class="digest" id="${post.image}">
       <a class="digest-title" href="${href}">${picture(post)}
-        <div><span>${post.kind}</span><h3>${post.title} ${icon('diagonal')}</h3></div>
+        <div><span>${post.kind} ${readingLabel(t, icon, post.minutes)}</span><h3>${post.title} ${icon('diagonal')}</h3></div>
       </a>
       <p>${post.idea}</p>
       <div class="digest-links">

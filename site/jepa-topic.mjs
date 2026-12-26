@@ -1,4 +1,5 @@
 import {debate, feature, question} from './jepa-debate.mjs'
+import {readingMinutes} from './reading.mjs'
 
 export function guide(ctx) {
   const {t, root, home, icon} = ctx
@@ -51,13 +52,7 @@ export function guide(ctx) {
     ['2026.12', 'Deletion Tuning', '2612.20225', t('Can removing weights help adaptation?', '删减权重也能适应新场景吗？'),
       t('This preprint tests binary masks over selected RoboJEPA weights in a transfer setting. The next question we’d ask is whether the same mask helps when camera angle, lighting and contact geometry shift together.', '这篇预印本在迁移任务上测试了对部分 RoboJEPA 权重施加二值掩码的做法。我们想继续问，当相机角度、光照和接触几何一起改变时，同一张掩码还能否奏效？')]
   ]
-  return {
-    title: question(t),
-    description: t('From Junhan Sun’s X post to INTACT-Zero. Check the replies, explore the original robot recording, and compare two different measures of success in SADL.', '从孙俊涵的 X 原帖到 INTACT-Zero，核对 LeCun 的回复，查看真机录像，对照 SADL 实验中的秩下降事件与任务成功率。'),
-    script: 'current', cover: t('jepa-topic', 'jepa-topic-zh'),
-    content: `<article>
-    ${feature(ctx)}
-    <div class="shell guide">
+  const body = `<div class="shell guide">
       ${debate(ctx)}
       <section id="directions">
         <h2>${t('What gets predicted?', '预测的对象是什么？')}</h2>
@@ -146,7 +141,15 @@ export function guide(ctx) {
           <p>${t('If you change the current along with the steering angle, the blue boat can win for a reason unrelated to its steering. To judge the original decision, replay the same disturbance. To choose a policy for tomorrow, test many currents. Both questions matter, and they need different experiments.', '如果换航向时连水流也换掉，蓝船可能仅仅因为水流更有利而过门。要评价当时那次决策，就固定扰动再试一次。要选明天的驾驶策略，就在多种水流里测试。这两个问题都值得回答，实验也要分开做。')}</p>
         </aside>
       </section>
-    </div>
+    </div>`
+  const description = t('From Junhan Sun’s X post to INTACT-Zero. Check the replies, explore the original robot recording, and compare two different measures of success in SADL.', '从孙俊涵的 X 原帖到 INTACT-Zero，核对 LeCun 的回复，查看真机录像，对照 SADL 实验中的秩下降事件与任务成功率。')
+  const minutes = readingMinutes(description, body)
+  return {
+    title: question(t), description, minutes,
+    script: 'current', cover: t('jepa-topic', 'jepa-topic-zh'),
+    content: `<article>
+    ${feature(ctx, minutes)}
+    ${body}
     <aside class="more shell"><a href="${home}blog/jepa/">
       <img src="${root}assets/kingfisher.webp" alt="" loading="lazy">
       <span><small>${t('Interactive essay','互动文章')}</small>${t('What does JEPA see behind a mask?', '遮住画面之后，JEPA 看见了什么？')}</span>
