@@ -1,3 +1,5 @@
+import {onLanguageSwitch} from './language.js'
+
 const el = id => document.getElementById(id)
 const t = (en, cn) => document.documentElement.lang === 'zh-CN' ? cn : en
 const studies = document.querySelectorAll('.variant')
@@ -58,3 +60,81 @@ el('sail').onclick = () => {
   advance(startTime)
 }
 redraw()
+
+const metrics = [...document.querySelectorAll('[data-metric]')]
+function showMetric(active) {
+  for (const button of metrics) button.setAttribute('aria-pressed', String(button === active))
+  for (const row of document.querySelectorAll('[data-value]')) row.hidden = row.dataset.value !== active.dataset.metric
+}
+for (const metric of metrics) metric.onclick = () => showMetric(metric)
+metrics[0].parentElement.hidden = false
+showMetric(metrics[0])
+
+const risk = el('risk')
+function updateRisk() {
+  const p = risk.valueAsNumber / 100
+  el('risk-label').textContent = risk.value + '%'
+  el('chance').querySelector('output').value = (100 * (1 - p) ** 10).toFixed(1) + '%'
+}
+risk.oninput = updateRisk
+updateRisk()
+
+// The original film stays on the project site. Request it only on playback.
+const film = el('demo')
+const play = document.querySelector('.play-film')
+const cues = [...document.querySelectorAll('[data-cue]')]
+const status = el('video-status')
+function showPoster() {
+  play.hidden = false
+  film.hidden = true
+  status.textContent = t('Playback failed. Use the source link to watch on the project site.', '视频未能加载，请通过上方来源链接前往项目官网观看。')
+  for (const cue of cues) cue.removeAttribute('aria-current')
+}
+function startFilm(event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  const time = Number(event.currentTarget.dataset.cue || 0)
+  if (!film.src || film.error) {
+    film.poster = play.querySelector('img').src
+    film.src = film.dataset.video
+  }
+  film.currentTime = time
+  film.hidden = false
+  play.hidden = true
+  status.textContent = t('Loading the recording…', '正在加载录像…')
+  film.play().catch(e => {
+    if (e.name === 'NotAllowedError') status.textContent = t('Use the video controls to play.', '请使用播放器的播放按钮。')
+    else if (e.name !== 'AbortError') showPoster()
+  })
+}
+for (const link of [play, ...cues]) link.addEventListener('click', startFilm)
+film.addEventListener('error', showPoster)
+film.addEventListener('playing', () => { status.textContent = '' })
+film.addEventListener('timeupdate', () => {
+  const active = cues.find(cue => film.currentTime >= Number(cue.dataset.cue) && film.currentTime < Number(cue.dataset.stop))
+  for (const cue of cues) {
+    if (active === cue) cue.setAttribute('aria-current','true')
+    else cue.removeAttribute('aria-current')
+  }
+})
+
+const notes = [...document.querySelectorAll('details')]
+function openNote() {
+  const note = notes.find(el => el.id && '#' + el.id === location.hash)
+  if (note) note.open = true
+}
+window.addEventListener('hashchange', openNote)
+openNote()
+onLanguageSwitch('jepa-guide', () => ({
+  study: [...tabs].findIndex(tab => tab.getAttribute('aria-pressed') === 'true'),
+  metric: metrics.findIndex(button => button.getAttribute('aria-pressed') === 'true'),
+  angle: heading.value, flow: current, risk: risk.value, notes: notes.map(d => d.open)
+}), state => {
+  selectStudy(tabs[state.study] || tabs[0])
+  showMetric(metrics[state.metric] || metrics[0])
+  heading.value = state.angle
+  buttons[state.flow < 0 ? 1 : 0].click()
+  risk.value = state.risk
+  updateRisk()
+  notes.forEach((d,i) => { d.open = state.notes[i] })
+})

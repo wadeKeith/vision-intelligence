@@ -9,8 +9,9 @@ export const meta = t => ({
   date: '2026-12-26',
   image: 'kingfisher',
   cover: 'jepa',
+  demo: {id:'puzzle', label:t('Play the puzzle','挑战拼图')},
   masked: true,
-  topic: {path: 'topics/jepa/', label: t('JEPA guide', 'JEPA 专题')},
+  topic: {path: 'topics/jepa/', label: t('JEPA on X', 'JEPA 热议专题')},
   alt: t('A blue and orange kingfisher about to dive into a river', '一只蓝橙相间的翠鸟正要俯冲入水'),
   script: 'jepa'
 })
@@ -30,6 +31,12 @@ export function render(ctx, post, next) {
       <p>${t('Look at the tracks, the reflection in the windows, or the way the shadows fall. One of the three tiles comes from the original scene. One is its mirror image. The last is from somewhere else entirely.', '看看轨道的走向、车窗的反光，还有影子落在哪一边。三块拼图里，一块来自原图，一块左右翻转过，还有一块来自完全不同的场景。')}</p>
       <p>${t('Pick the original. Once you’ve guessed, you can see which tile scored highest against V-JEPA 2’s prediction. Change the size of the hole, or keep the same outer rim on every tile to make the puzzle harder.', '选出原图。作答之后，看看哪一块和 V-JEPA 2 的预测最接近。你可以改变缺口大小，也可以让三块拼图共用相同的外沿，提高难度。')}</p>
       <figure class="experiment wide" id="puzzle">
+        <div class="tally" hidden>
+          <span>${t('First picks','首次作答')} <b id="played">0 / 9</b></span>
+          <span>${t('You','你')} <b id="human">0</b></span>
+          <span>V-JEPA 2 <b id="model">0</b></span>
+          <button id="reset-game">${t('Reset','重新开始')}</button>
+        </div>
         <div class="game-controls">
           <label>${t('Scene','场景')}
             <select id="scene">
@@ -42,6 +49,9 @@ export function render(ctx, post, next) {
             <select id="size"><option value="6">6 × 6</option><option value="10" selected>10 × 10</option><option value="14">14 × 14</option></select>
           </label>
           <label class="rim"><input type="checkbox" id="rim"> ${t('Keep the rim','保留外沿')}</label>
+        </div>
+        <div class="load-warning" hidden role="status">
+          <span></span><button class="action" id="try-again">${t('Try again','重试')}</button>
         </div>
         <div class="game-board">
           <div>
@@ -57,18 +67,20 @@ export function render(ctx, post, next) {
           </div>
           <div class="game-right">
             <h3>${t('Which tile fits?', '哪一块是原图？')}</h3>
+            <div class="score-options" hidden>
+              <label for="metric">${t('Rank by', '评分方式')}</label>
+              <select id="metric">
+                <option value="cosine">${t('Model similarity', '模型相似度')}</option>
+                <option value="seam">${t('Edge color gap', '外沿色差')}</option>
+                <option value="inner_seam">${t('Inner color gap', '内圈色差')}</option>
+              </select>
+            </div>
             <div class="picks" role="group" aria-label="${t('Choose a tile', '选择图块')}">
               ${['A','B','C'].map(letter => `<button><span class="candidate-img"></span><b>${letter}</b><small></small></button>`).join('')}
             </div>
-            <div id="judgement" aria-live="polite"></div>
+            <div id="judgement" aria-live="polite">${t('Loading the tiles…', '正在加载图块…')}</div>
             <button id="next" class="action">${t('Next puzzle','下一题')} ${icon('arrow')}</button>
           </div>
-        </div>
-        <div class="tally" hidden>
-          <span>${t('First picks','首次作答')} <b id="played">0 / 9</b></span>
-          <span>${t('You','你')} <b id="human">0</b></span>
-          <span>V-JEPA 2 <b id="model">0</b></span>
-          <button id="reset-game">${t('Reset','重新开始')}</button>
         </div>
         <figcaption>${t('Three generated images, three mask sizes. Only the first pick per scene and size counts for both players. Each scene has 16 × 16 patches. After a guess, select another tile to compare it or turn on the map. Darker blue means a closer feature match at that position. All model scores were computed in advance.', '三张合成图，每张图有三种遮挡大小。双方每题只计首次作答，答对得一分。整张方图分成 16 × 16 个小格。答题后可切换图块进行比较，也可以打开相似度图。蓝色越深，该位置的特征越接近预测。所有模型分数均已离线计算。')}</figcaption>
       </figure>

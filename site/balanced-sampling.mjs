@@ -9,6 +9,7 @@ export const meta = t => ({
   date: '2026-12-26',
   image: 'peg',
   cover: 'balanced-sampling',
+  demo: {id:'trace', label:t('Replay the insertion','回放插孔实验')},
   alt: t('Illustration of an orange square peg above a machined hole', '橙色方销悬在金属方孔上方的概念插图'),
   pdf: 'papers/balanced-sampling.pdf',
   citation: {title:paper, authors:['Yin, Cheng', 'Zheng, Peng']},

@@ -1,3 +1,5 @@
+import {onLanguageSwitch} from './language.js'
+
 const el = id => document.getElementById(id)
 const t = (en, cn) => document.documentElement.lang === 'zh-CN' ? cn : en
 
@@ -13,14 +15,30 @@ const scenes = ['kingfisher', 'tram', 'sail']
 const widths = [6, 10, 14]
 const scene = el('scene'), size = el('size'), rim = el('rim')
 const picks = [...document.querySelectorAll('.picks button')]
-const data = await fetch(new URL('./experiment/jepa.json', import.meta.url)).then(r => r.json())
+let data
 const photos = {}
-await Promise.all(scenes.map(async key => {
-  const img = new Image()
-  img.src = new URL(`./${key}.webp`, import.meta.url)
-  await img.decode()
-  photos[key] = img
-}))
+const board = document.querySelector('.game-board')
+const warning = document.querySelector('.load-warning')
+const metric = el('metric')
+const options = document.querySelector('.score-options')
+
+function unavailable(text) {
+  warning.hidden = false
+  warning.querySelector('span').textContent = text
+  board.hidden = true
+}
+
+async function loadPhotos() {
+  el('try-again').disabled = true
+  await Promise.allSettled(scenes.filter(key => !photos[key]).map(async key => {
+    const img = new Image()
+    img.src = new URL(`./${key}.webp`, import.meta.url)
+    await img.decode()
+    photos[key] = img
+  }))
+  el('try-again').disabled = false
+  round()
+}
 
 // A candidate is shown at screen resolution. The scores come from 256 × 256 inputs.
 function tile(sceneIndex, variant) {
@@ -57,7 +75,7 @@ function heatmap(canvas, cells) {
     c.fillRect(i % n * cell, Math.floor(i / n) * cell, cell - 1, cell - 1)
   })
 }
-heatmap(el('example-map'), data.sail[10].cells[0])
+
 
 const hole = document.querySelector('.hole')
 const map = el('cell-map')
@@ -96,7 +114,11 @@ el('show-map').onclick = () => setMap(map.hidden)
 
 function choose(i) {
   const solution = variants.indexOf(0)
-  const highest = variants.indexOf(best)
+  const model = metric.value === 'cosine'
+  const scores = variants.map(v => experiment[metric.value][v])
+  const top = model ? Math.max(...scores) : Math.min(...scores)
+  const highest = scores.indexOf(top)
+  const tied = scores.every(v => v === top)
   if (answer == null) {
     const key = scene.value + size.value
     if (!firstPicks.has(key)) {
@@ -112,21 +134,36 @@ function choose(i) {
   hole.classList.add('filled')
   for (const [index, button] of picks.entries()) {
     button.setAttribute('aria-pressed', String(i === index))
-    button.querySelector('small').textContent = experiment.cosine[variants[index]].toFixed(4)
+    button.querySelector('small').textContent = scores[index].toFixed(model ? 4 : 2)
     button.classList.toggle('original', index === solution)
   }
   const verdict = answer === -1 ? t(`The original is ${letters[solution]}.`, `原图为 ${letters[solution]}。`) : answer === solution ? t('You got it!', '答对了！') :
     t(`You chose ${letters[answer]}. The original is ${letters[solution]}.`, `你选了 ${letters[answer]}，原图是 ${letters[solution]}。`)
   const detail = [t('Original', '原图'), t('Mirrored','镜像'), t('Other scene', '其他场景')][chosen === 0 ? 0 : (chosen % 2 ? 1 : 2)]
-  title.textContent = t('Model similarity', '模型相似度')
-  result.innerHTML = `<strong>${verdict}</strong><p>${t(`V-JEPA 2 ranks ${letters[highest]} first.`, `V-JEPA 2 将 ${letters[highest]} 排在第一。`)}</p>
+  title.hidden = true
+  options.hidden = false
+  const leader = letters[highest]
+  const reading = model ? t(`V-JEPA 2 ranks ${leader} first.`, `V-JEPA 2 将 ${leader} 排在第一。`)
+    : tied ? t('All three color gaps are equal.', '三个选项的色差相同，并列。')
+      : t(`${leader} has the smallest color gap.`, `${leader} 的色差最小。`)
+  result.innerHTML = `<strong>${verdict}</strong><p>${reading}</p>
     <small>${t('Viewing', '当前查看')} ${letters[i]} · ${detail}</small>`
   tools.hidden = false
   heatmap(map, experiment.cells[chosen])
 }
 
+metric.onchange = () => choose(selected)
+
 function round() {
   const s = scenes.indexOf(scene.value)
+  selected = answer = undefined
+  if (!data) return false
+  if (!photos[scene.value] || !photos[scenes[(s + 1) % scenes.length]]) {
+    unavailable(t('Image unavailable. Try a different scene or reload the images.', '当前场景图片未能加载。可换一组场景或重试。'))
+    return false
+  }
+  warning.hidden = true
+  board.hidden = false
   const index = 3 * s + widths.indexOf(Number(size.value))
   experiment = data[scene.value][size.value]
   const candidates = rim.checked ? [0, 3, 4] : [0, 1, 2]
@@ -136,7 +173,10 @@ function round() {
   full.src = photos[scene.value].src
   full.alt = scene.selectedOptions[0].text + t(' with its center hidden','，中央区域已遮挡')
   full.parentElement.style.setProperty('--hole', (Number(size.value) / 16 * 100) + '%')
-  selected = answer = undefined
+  options.hidden = true
+  title.hidden = false
+  metric.value = 'cosine'
+  metric.options[2].disabled = !rim.checked
   hole.innerHTML = '<b>?</b>'
   hole.classList.remove('filled')
   tools.hidden = true
@@ -148,13 +188,17 @@ function round() {
     button.querySelector('small').textContent = ''
     button.classList.remove('original')
     button.setAttribute('aria-pressed','false')
-    button.onclick = () => choose(i)
+    button.onclick = () => {
+      choose(i)
+      if (matchMedia('(max-width:660px)').matches) el('next').scrollIntoView({block:'nearest'})
+    }
   }
+  return true
 }
 scene.onchange = size.onchange = round
 rim.onchange = () => {
   const previous = selected, previousAnswer = answer
-  round()
+  if (!round()) return
   answer = previousAnswer
   if (previous != null) choose(previous)
 }
@@ -162,10 +206,11 @@ el('next').onclick = () => {
   const s = scenes.indexOf(scene.value)
   scene.value = scenes[(s + 1) % 3]
   if (s === 2) size.value = widths[(widths.indexOf(Number(size.value)) + 1) % 3]
-  round()
-  if (el('puzzle').getBoundingClientRect().top < 0) el('puzzle').scrollIntoView({block:'start'})
+  if (!round()) return
+  picks[0].focus({preventScroll:true})
+  const target = board.offsetHeight > innerHeight - 115 ? document.querySelector('.picks') : board
+  target.scrollIntoView({block: target === board ? 'start' : 'center'})
 }
-round()
 
 const labels = {
   kingfisher: t('Kingfisher', '翠鸟'),
@@ -175,9 +220,9 @@ const labels = {
 function scoreboard(mode) {
   const matched = mode !== 'raw'
   const candidates = matched ? [0, 3, 4] : [0, 1, 2]
-  const metric = mode === 'inside' ? 'inner_seam' : 'seam'
+  const edgeMetric = mode === 'inside' ? 'inner_seam' : 'seam'
   el('scoreboard').dataset.mode = mode
-  for (const [key, prefix] of [['cosine','network'], [metric,'edge']]) {
+  for (const [key, prefix] of [['cosine','network'], [edgeMetric,'edge']]) {
     let correct = 0, ties = 0
     const grid = el(prefix + '-grid')
     grid.replaceChildren()
@@ -191,15 +236,18 @@ function scoreboard(mode) {
         const cell = document.createElement('button')
         cell.textContent = tie ? '–' : hit ? '✓' : '×'
         cell.className = tie ? 'tie' : hit ? 'hit' : 'miss'
-        cell.title = `${labels[name]} ${w} × ${w}, ${tie ? t('tie','并列') : hit ? t('original','原图领先') : t('another tile','其他图块领先')}`
+        cell.title = `${prefix === 'network' ? 'V-JEPA 2' : t('Color rule','色差规则')} · ${labels[name]} ${w} × ${w}, ${tie ? t('tie','并列') : hit ? t('original','原图领先') : t('another tile','其他图块领先')}`
         cell.setAttribute('aria-label', cell.title)
         cell.onclick = () => {
           scene.value = name
           size.value = w
           rim.checked = matched
-          round()
-          answer = -1
-          choose(variants.indexOf(best))
+          if (round()) {
+            answer = -1
+            metric.value = key
+            const winner = key === 'cosine' ? best : candidates[values.indexOf(Math.min(...values))]
+            choose(variants.indexOf(winner))
+          }
           el('puzzle').scrollIntoView({block:'start'})
           scene.focus({preventScroll:true})
         }
@@ -217,7 +265,49 @@ function scoreboard(mode) {
 }
 const tests = document.querySelectorAll('[data-test]')
 for (const button of tests) button.onclick = () => {
+  if (!data) {
+    el('try-again').focus()
+    return
+  }
   for (const peer of tests) peer.setAttribute('aria-pressed', String(peer === button))
   scoreboard(button.dataset.test)
 }
-scoreboard('raw')
+
+async function start() {
+  try {
+    const response = await fetch(new URL('./experiment/jepa.json', import.meta.url))
+    if (!response.ok) throw new Error('scores')
+    data = await response.json()
+  } catch {
+    unavailable(t('Scores could not be loaded.', '实验数据未能加载。'))
+    el('test-note').textContent = t('Score data unavailable. Use the puzzle’s retry button to reload it.', '分数文件暂时不可用。可通过拼图的重试按钮重新加载。')
+    el('try-again').onclick = start
+    return
+  }
+  el('try-again').onclick = loadPhotos
+  heatmap(el('example-map'), data.sail[10].cells[0])
+  scoreboard('raw')
+  await loadPhotos()
+  onLanguageSwitch('jepa-puzzle', () => ({
+    scene: scene.value, size: size.value, rim: rim.checked, answer, selected,
+    metric: metric.value, mode: el('scoreboard').dataset.mode, picks: [...firstPicks],
+    map: !map.hidden, unmasked: reveal.getAttribute('aria-pressed') === 'true',
+    detail: document.querySelector('.aside-note').open
+  }), state => {
+    if (state.unmasked) reveal.click()
+    document.querySelector('.aside-note').open = state.detail
+    for (const [key, value] of state.picks) firstPicks.set(key, value)
+    tally()
+    scene.value = state.scene
+    size.value = state.size
+    rim.checked = state.rim
+    ;[...tests].find(button => button.dataset.test === state.mode)?.click()
+    if (round() && state.selected != null) {
+      metric.value = state.metric
+      answer = state.answer
+      choose(state.selected)
+      setMap(state.map)
+    }
+  })
+}
+start()

@@ -1,4 +1,7 @@
-export function guide({t, root, home, icon}) {
+import {debate, feature, question} from './jepa-debate.mjs'
+
+export function guide(ctx) {
+  const {t, root, home, icon} = ctx
   const papers = [
     {
       name: 'I-JEPA', year: 2023, image: 'kingfisher', style: 'blocks',
@@ -49,23 +52,13 @@ export function guide({t, root, home, icon}) {
       t('This preprint tests binary masks over selected RoboJEPA weights in a transfer setting. The next question we’d ask is whether the same mask helps when camera angle, lighting and contact geometry shift together.', '这篇预印本在迁移任务上测试了对部分 RoboJEPA 权重施加二值掩码的做法。我们想继续问，当相机角度、光照和接触几何一起改变时，同一张掩码还能否奏效？')]
   ]
   return {
-    title: t('JEPA, from images to actions', 'JEPA 专题，从图像到行动'),
-    description: t('Explore JEPA through five research directions, a masked-image puzzle, and a boat you can steer through a cross-current.', '从五条研究路线、一个遮挡拼图和一次横流驾驶实验，理解 JEPA 如何从视觉预测走向行动。'),
-    script: 'current', cover: 'jepa-topic',
+    title: question(t),
+    description: t('From Junhan Sun’s X post to INTACT-Zero. Check the replies, explore the original robot recording, and compare two different measures of success in SADL.', '从孙俊涵的 X 原帖到 INTACT-Zero，核对 LeCun 的回复，查看真机录像，对照 SADL 实验中的秩下降事件与任务成功率。'),
+    script: 'current', cover: t('jepa-topic', 'jepa-topic-zh'),
     content: `<article>
-    <header class="guide-head shell">
-      <div>
-        <a class="back" href="${home}#topics">${icon('arrow','back-arrow')} ${t('Topics','专题')}</a>
-        <h1>JEPA</h1>
-        <p class="lead">${t('Can a model reason about the future without drawing every frame?', '不必画出未来的每一帧，模型能否推理接下来会发生什么？')}</p>
-        <div class="actions">
-          <a class="pill" href="#current">${t('Steer the boat','试着掌舵')} ${icon('arrow','down')}</a>
-          <a class="plain-link" href="${home}blog/jepa/#play">${t('Play the puzzle','挑战拼图')} ${icon('arrow')}</a>
-        </div>
-      </div>
-      <img src="${root}assets/sail.webp" alt="${t('Red sailboat leaving a curved wake','海面上留下弧形尾迹的红帆船')}">
-    </header>
+    ${feature(ctx)}
     <div class="shell guide">
+      ${debate(ctx)}
       <section id="directions">
         <h2>${t('What gets predicted?', '预测的对象是什么？')}</h2>
         <p>${t('A Joint-Embedding Predictive Architecture compares predictions with targets in a learned feature space. Choose a paper to see what it hides, what it predicts, and the question we’d ask next.', '联合嵌入预测架构在学习到的特征空间里比较预测与目标。选一篇论文，看看它隐藏了什么、预测了什么，以及我们接下来想问的问题。')}</p>

@@ -97,6 +97,7 @@ export function article(ctx, post, sections, body, next) {
       <div class="byline">
         <span>${post.authors}</span>
         ${post.pdf ? `<a class="pill" href="${root + post.pdf}">${t('Read paper','阅读论文')} ${icon('diagonal')}</a>` : ''}
+        ${post.demo ? `<a class="quick" href="#${post.demo.id}">${icon('play')}${post.demo.label}</a>` : ''}
         ${post.topic ? `<a class="pill" href="${home + post.topic.path}">${post.topic.label} ${icon('arrow')}</a>` : ''}
       </div>
     </header>

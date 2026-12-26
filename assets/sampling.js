@@ -1,3 +1,5 @@
+import {onLanguageSwitch} from './language.js'
+
 const zh = document.documentElement.lang === 'zh-CN'
 const el = id => document.getElementById(id)
 
@@ -100,3 +102,17 @@ for (const button of document.querySelectorAll('.choices button')) {
 }
 draw()
 scatter(2)
+
+onLanguageSwitch('sampling', () => ({
+  retry: el('swap').classList.contains('retry'),
+  time: slider.value,
+  curve: document.querySelector('[data-curve][aria-pressed="true"]').dataset.curve,
+  wrist: document.querySelector('[data-wrist][aria-pressed="true"]').dataset.wrist,
+  detail: document.querySelector('.aside-note').open
+}), state => {
+  slider.value = state.time
+  document.querySelector(state.curve === 'free' ? '[data-curve="free"]' : '[data-curve="stuck"]').click()
+  document.querySelector(state.wrist === '3' ? '[data-wrist="3"]' : '[data-wrist="2"]').click()
+  if (state.retry) el('swap-order').click()
+  document.querySelector('.aside-note').open = state.detail
+})

@@ -8,7 +8,7 @@ Interactive essays and experiments on how machines see, learn, and act. Every st
 | --- | --- | --- |
 | 创刊研究 | [What happens after a robot misses?](https://yincheng429.cn/vision-intelligence/blog/balanced-sampling/) | [机器人失手之后，还能再试一次吗？](https://yincheng429.cn/vision-intelligence/zh/blog/balanced-sampling/) |
 | 互动文章 | [What does JEPA see behind a mask?](https://yincheng429.cn/vision-intelligence/blog/jepa/) | [遮住画面之后，JEPA 看见了什么？](https://yincheng429.cn/vision-intelligence/zh/blog/jepa/) |
-| 专题 | [JEPA, from images to actions](https://yincheng429.cn/vision-intelligence/topics/jepa/) | [JEPA，从图像到行动](https://yincheng429.cn/vision-intelligence/zh/topics/jepa/) |
+| 专题 | [Has JEPA been solved?](https://yincheng429.cn/vision-intelligence/topics/jepa/) | [JEPA 真的解决了吗？](https://yincheng429.cn/vision-intelligence/zh/topics/jepa/) |
 
 ## 本地预览与发布
 
@@ -27,6 +27,15 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 1. 参照 [观点文章](site/jepa.mjs) 或 [研究文章](site/balanced-sampling.mjs)，在 `site/` 新建模块。`meta(t)` 提供文章信息，`render(ctx, post, next)` 返回正文。各段用 `t(英文, 中文)` 并列编写。两版共用相同的章节 ID，切换语言可定位到对应章节。
 2. 路径采用 `blog/<slug>/`。封面、分享图、交互脚本和公开实验数据放在 `assets/`。用 `ctx.root` 引用资源，用 `ctx.home` 引用当前语言下的其他页面。研究文章可附 `pdf` 和 `citation`，观点文章可独立发布或关联 `topic`。
 3. 在 [build.mjs](build.mjs) 导入模块并加入 `posts` 数组。数组顺序即首页顺序。构建并执行检查后，分别预览桌面和手机页面。
+
+## 更新 JEPA 专题
+
+[讨论与实验](site/jepa-debate.mjs) 负责原帖、时间线、真机录像和论文表格，[背景阅读](site/jepa-topic.mjs) 保留五条技术路线和驾驶实验。每次更新先确认作者是否明确关联了 12 月 13 日的公开承诺。X 时间线按 UTC 展示。当前核对日期为 2026 年 12 月 26 日。
+
+- [INTACT-Zero 原始录像](https://roboparty.github.io/INTACT-Zero/#cotrain)由项目方托管，播放器在读者点击后加载。三种任务分别从 2、149、245 秒开始。若项目方更换路径，需同时复查各段的起止时间。
+- 秩下降计数和控制成功率对应 [SADL v2 表 13](https://arxiv.org/html/2611.21596v2#A4.T13)。方格表示汇总计数。滑块用独立同分布的假设演示十次试验都没有事件的概率。
+- 社区结果引用 [LatentBench-Robo 固定版本](https://github.com/WayneJin0918/LatentLab/blob/93311c18ca37773dd6e0c6e7821a1afc0b2f649d/benchmarks/v20_robo_v2_with_lewam_sft.json)。它的仿真分数不能用于评价录像中策略的真机成功率。
+- 点击语言入口时，实验控件和拼图进度会通过当前标签页的 `sessionStorage` 传给另一种语言的同一页面。网站不会把答题记录传给服务器。
 
 ## 图像与实验证据
 

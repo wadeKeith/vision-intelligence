@@ -10,6 +10,14 @@ for (const page of pages) {
   const other = page.startsWith(base + 'zh/') ? page.replace(base + 'zh/', base) : page.replace(base, base + 'zh/')
   assert(pages.includes(other) && html.includes(`href="${other}"`), `Missing translation for ${page}`)
   assert.equal(html.match(/<h1\b/g)?.length, 1, page)
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])
+  assert.equal(new Set(ids).size, ids.length, `Duplicate anchor on ${page}`)
+  for (const [,set] of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const source of set.split(',')) {
+      const url = new URL(source.trim().split(' ')[0], page)
+      assert(existsSync('dist/' + url.href.slice(base.length)), `Missing image ${source}`)
+    }
+  }
   for (const [,ref] of html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g)) {
     const url = new URL(ref, page)
     if (!url.href.startsWith(base)) continue

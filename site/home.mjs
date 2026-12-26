@@ -1,4 +1,5 @@
 import {dateLabel, maskTiles} from './layout.mjs'
+import {question} from './jepa-debate.mjs'
 
 export function homepage({t, zh, root, icon}, entries) {
   const card = entry => `<article class="entry" data-group="${entry.pdf ? 'research' : 'essay'}">
@@ -11,6 +12,7 @@ export function homepage({t, zh, root, icon}, entries) {
           <h3>${entry.title} ${icon('diagonal')}</h3>
         </a>
         <p class="summary">${entry.description}</p>
+        ${entry.demo ? `<a class="quick" href="${entry.path}#${entry.demo.id}">${icon('play')}${entry.demo.label}</a>` : ''}
       </article>`
 
   return {
@@ -20,13 +22,16 @@ export function homepage({t, zh, root, icon}, entries) {
     script: 'landscape',
     content: `    <section class="hero" aria-labelledby="name">
       <div class="landscape" aria-hidden="true">
-        <img width="1832" height="859" src="${root}assets/terrain.webp" alt="" fetchpriority="high">
+        <img width="1832" height="859" srcset="${root}assets/terrain-small.webp 1120w, ${root}assets/terrain.webp 1832w" sizes="(max-width: 760px) 118vw, 100vw" src="${root}assets/terrain.webp" alt="" fetchpriority="high">
         <canvas></canvas>
       </div>
       <div class="shell hero-text">
         <h1 id="name">Vision Intelligence</h1>
         <p>${t('Interactive essays and experiments on how machines see, learn, and act.', '在双语文章里亲手做实验，<br>探索机器如何感知、学习与行动。')}</p>
-        <a class="pill" href="#blog">${t('Explore the blog','探索博客')} ${icon('arrow','down')}</a>
+        <div class="hero-links">
+          <a class="pill" href="#blog">${t('Explore the blog','探索博客')} ${icon('arrow','down')}</a>
+          <a class="plain-link feature-link" href="topics/jepa/">${t('JEPA solved?', 'JEPA 解决了吗？')} ${icon('arrow')}</a>
+        </div>
       </div>
       <button class="motion" aria-label="${t('Pause animation','暂停动画')}" hidden>${icon('pause')}${icon('play')}</button>
     </section>
@@ -48,17 +53,17 @@ export function homepage({t, zh, root, icon}, entries) {
     <section id="topics" class="shell focus" aria-labelledby="focus-title">
       <h2 id="focus-title">${t('Topics','专题')}</h2>
       <a class="topic-link" href="topics/jepa/">
-        <img src="${root}assets/sail.webp" alt="" width="1254" height="1254" loading="lazy">
+        <img srcset="${root}assets/jepa-blocks-small.webp 792w, ${root}assets/jepa-blocks.webp 1536w" sizes="(max-width: 760px) 90vw, 46vw" src="${root}assets/jepa-blocks.webp" alt="" width="1536" height="1024" loading="lazy">
         <div>
-          <h3>JEPA</h3>
-          <p>${t('Can a model reason about the future without drawing every frame? Explore five approaches and try steering a boat through a cross-current.', '不必画出未来的每一帧，模型能否推理接下来会发生什么？沿着五条研究路线读下去，再试着驾驶一艘船穿过横流。')}</p>
+          <h3>${question(t)}</h3>
+          <p>${t('What did Junhan Sun claim on X? Follow the replies, watch the INTACT-Zero recording, and check what the experiments actually measured.', '孙俊涵在 X 上说的“彻底解决”指什么？读原帖和后续回复，看 INTACT-Zero 录像，再动手核对论文里的两组数字。')}</p>
           <span class="plain-link">${t('Explore the topic','进入专题')} ${icon('arrow')}</span>
         </div>
       </a>
     </section>
 
     <section class="shell about" id="about" aria-labelledby="about-title">
-      <img src="${root}assets/gripper.webp" width="1536" height="1024" alt="${t('A blue point-cloud gripper holding an orange cube','蓝色点云构成的机械夹爪正夹住橙色方块')}" loading="lazy">
+      <img srcset="${root}assets/gripper-small.webp 792w, ${root}assets/gripper.webp 1536w" sizes="(max-width: 760px) 90vw, 46vw" src="${root}assets/gripper.webp" width="1536" height="1024" alt="${t('A blue point-cloud gripper holding an orange cube','蓝色点云构成的机械夹爪正夹住橙色方块')}" loading="lazy">
       <div>
         <h2 id="about-title">${t('About VI-Lab','关于 VI-Lab')}</h2>
         <p>${t('Vision Intelligence is a research lab studying how machines make sense of the physical world.', 'Vision Intelligence 是一家研究机器如何理解物理世界的实验室。')}</p>
