@@ -1,4 +1,4 @@
-import {article, base, paper} from './layout.mjs'
+import {article, paper} from './layout.mjs'
 
 export const meta = t => ({
   path: 'blog/balanced-sampling/',
@@ -24,8 +24,7 @@ export function render(ctx, post, next) {
     contact: t('Two wrists', '两种手腕'),
     retry: t('The cost of a miss', '失手的代价'),
     reserve: t('Five simulations', '五次模拟怎么用'),
-    results: t('What changed?', '实验发现'),
-    paper: t('Paper & citation', '论文与引用')
+    results: t('What changed?', '实验发现')
   }
   const body = `
     <section id="contact">
@@ -41,7 +40,7 @@ export function render(ctx, post, next) {
           <img loading="lazy" src="${root}assets/experiment/peg-seated.webp" alt="${t('Compliant wrist with the peg seated','柔顺腕已将方销插入孔中')}">
           <strong>${t('Compliant','柔顺腕')}</strong> 9.17 mm
         </div>
-        <figcaption>${t('Two MuJoCo simulations start from exactly the same pose. The black stripe sits 7 mm from the tip. Both runs use a friction coefficient of 0.65.', '两次 MuJoCo 仿真的起始位姿完全相同，摩擦系数均为 0.65。方销上的黑线距尖端 7 毫米。')} <a href="${pdf}#page=1">${t('Figure 1a','图 1a')}</a></figcaption>
+        <figcaption>${t('Two simulations in MuJoCo 3.3.0[@mujoco2012][@mujoco330] start from exactly the same pose. The black stripe sits 7 mm from the tip. Both runs use a friction coefficient of 0.65.', '两次 MuJoCo 3.3.0[@mujoco2012][@mujoco330] 仿真的起始位姿完全相同，摩擦系数均为 0.65。方销上的黑线距尖端 7 毫米。')} <a href="${pdf}#page=1">${t('Figure 1a','图 1a')}</a></figcaption>
       </figure>
       <p>${t('The compliant wrist wins this round. Try lowering the friction for the fast wrist. The starting pose is identical, but this time the peg slides past the edge.', '这一局柔顺腕赢了。试着调低快速腕的摩擦系数。初始位姿完全相同，这回方销却能顺利滑过孔边。')}</p>
       <figure class="experiment" id="trace">
@@ -75,7 +74,7 @@ export function render(ctx, post, next) {
           <input id="elapsed" type="range" min="1" max="192" value="192" aria-label="${t('Elapsed milliseconds','已过毫秒数')}">
           <output for="elapsed">192 ms</output>
         </div>
-        <figcaption>${t('Drag through the recorded depths at 1 ms intervals. The fast wrist stops at 96 ms. The compliant wrist always uses μ = 0.65. A successful insertion stays at least 7 mm deep for the final 8 ms.', '拖动滑块，每隔 1 毫秒查看一次深度。快速腕的轨迹在 96 毫秒结束。柔顺腕始终采用 μ = 0.65。最后 8 毫秒内深度要持续达到 7 毫米才算成功。')} <a href="${pdf}#page=6">${t('Figure 2c','图 2c')}</a></figcaption>
+        <figcaption>${t('Drag through the recorded depths at 1 ms intervals. The fast wrist stops at 96 ms. The compliant wrist always uses μ = 0.65. A successful insertion stays at least 7 mm deep for the final 8 ms.', '拖动滑块，每隔 1 毫秒查看一次深度。快速腕的轨迹在 96 毫秒结束。柔顺腕始终采用 μ = 0.65。最后 8 毫秒内深度要持续达到 7 毫米才算成功。')} <a href="${pdf}#page=6">${t('Figure 2c','图 2c')}</a> [@insertiondata]</figcaption>
       </figure>
       <p>${t('Now zoom out to the whole job. On one stationary fixture, the compliant wrist succeeds on 2.71% of attempts and the fast one on 2.41%. In 6.144 seconds, ignoring handling time, the fast wrist gets 64 tries to the compliant wrist’s 32. With independent retries, the faster wrist wins by the deadline, 79.1% to 58.5%.', '再看整项任务。在一个固定夹具上，柔顺腕每次成功的概率为 2.71%，快速腕为 2.41%。忽略重新抓取的耗时，6.144 秒足够快速腕试 64 次，柔顺腕只能试 32 次。每次独立重试，最终反而是快速腕赢了，限时成功率为 79.1%，柔顺腕为 58.5%。')}</p>
     </section>
@@ -101,7 +100,7 @@ export function render(ctx, post, next) {
         <figcaption>${t('Illustrative example from the introduction. A reachable second try adds ½ × ½ = ¼ to the initial ½. The single-attempt hit rates stay fixed.', '引言中的示例。若第一次失败后还能重试，总成功概率就从 ½ 增加到 ½ + ½ × ½ = ¾。两次的单步命中率始终不变。')}</figcaption>
       </figure>
       <p>${t('In our six-axis simulations we regrouped equal-weight poses within the same localization mode across attempts. Every one of the 442,368 single-attempt estimates stayed the same. Across 36 held-out fixtures, no fixed-fixture choice changed. With random drive reversals, 8,148 of 165,888 choices changed.', '在六轴插孔仿真中，我们把同一定位模式下权重相等的部分位姿跨次重新配对。442,368 个单次成功率估计全部保持不变。在 36 个留出夹具上，固定夹具的选择没有改变。送料台随机换向时，165,888 次选择中有 8,148 次改变。')}</p>
-      <p><strong>${t('That 4.91% measures disagreement.', '4.91% 衡量的是选择分歧。')}</strong> ${t('To tell which decisions were better, we scored them separately. Of those 8,148 disagreements, the independent evaluation favored the original grouping in 4,831 cases.', '要判断哪种选择好，还得单独评估。在这 8,148 次分歧中，独立评估有 4,831 次支持原来的分组。')}</p>
+      <p><strong>${t('That 4.91% measures disagreement.', '4.91% 衡量的是选择分歧。')}</strong> ${t('To tell which decisions were better, we scored them separately. Of those 8,148 disagreements, the independent evaluation favored the original grouping in 4,831 cases.', '要判断哪种选择好，还得单独评估。在这 8,148 次分歧中，独立评估有 4,831 次支持原来的分组。')} <a href="${pdf}#page=16">${t('Appendix D.2, p. 16', '附录 D.2，第 16 页')}</a></p>
     </section>
     <section id="reserve">
       <h2>${t('You have five simulations. Where do you spend them?', '只有五次模拟，应该用在哪里？')}</h2>
@@ -132,31 +131,13 @@ export function render(ctx, post, next) {
     </section>
     <section id="results">
       <h2>${t('Better estimates can still lead to the same choice', '估计更准，选择就会改变吗？')}</h2>
-      <p>${t('Suppose you overestimate both wrists by ten percentage points. Their ranking stays intact. In a test on 1,024 new simulated fixtures with random drive reversals, replacing four-step error cancellation with Ordered Reserve improved insertion success by just 0.031 percentage points. Much of the error was shared.', '如果两只手腕的成功率同时高估十个百分点，排名依然不变。在 1,024 个新的模拟夹具上，送料台随机换向时，用 Ordered Reserve 替代四步抵消，插入成功率只提高了 0.031 个百分点。两只手腕的大部分误差在比较时相互抵消了。')}</p>
-      <p>${t('On a simulated rotary latch, the decision was which of two mounting angles to use. With equal sample counts at 1,024 pulses, Reserve reduced wrong choices from 7.9% to 1.73% against the Axis sampler. Success for the chosen mounting rose by 0.31 percentage points. Those numbers answer different questions.', '在另一个转动锁存器仿真中，任务是在两个安装角度中二选一。固定为 1,024 次脉冲、采样数量相同时，与 Axis 采样相比，Reserve 把选错角度的比例从 7.9% 降到 1.73%。所选方案的模拟成功率提高了 0.31 个百分点。选错的次数和每次选错的代价是两个不同的问题。')} <a href="${pdf}#page=8">${t('Section 6.1','第 6.1 节')}</a></p>
+      <p>${t('Suppose you overestimate both wrists by ten percentage points. Their ranking stays intact. In a test on 1,024 new simulated fixtures with random drive reversals, replacing four-step error cancellation with Ordered Reserve improved insertion success by just 0.031 percentage points. Much of the error was shared.', '如果两只手腕的成功率同时高估十个百分点，排名依然不变。在 1,024 个新的模拟夹具上，送料台随机换向时，用 Ordered Reserve 替代四步抵消，插入成功率只提高了 0.031 个百分点。两只手腕的大部分误差在比较时相互抵消了。')} <a href="${pdf}#page=7">${t('Results, p. 7','实验结果，第 7 页')}</a></p>
+      <p>${t('On a simulated rotary latch, the decision was which of two mounting angles to use. With equal sample counts at 1,024 pulses, Reserve reduced wrong choices from 7.9% to 1.73% against the Axis sampler. Success for the chosen mounting rose by 0.31 percentage points. Those numbers answer different questions.', '在另一个转动锁存器仿真中，任务是在两个安装角度中二选一。固定为 1,024 次脉冲、采样数量相同时，与 Axis 采样相比，Reserve 把选错角度的比例从 7.9% 降到 1.73%。所选方案的模拟成功率提高了 0.31 个百分点。选错的次数和每次选错的代价是两个不同的问题。')} <a href="${pdf}#page=8">${t('Section 6.1','第 6.1 节')}</a> <a href="${pdf}#page=8">${t('Section 6.1, p. 8','第 6.1 节，第 8 页')}</a></p>
       <aside class="viewpoint">
         <h3>${t('Our take','VI-Lab 的看法')}</h3>
         <p>${t('Before adding more simulation, try changing the order of the misses you already have. If the decision flips, track the state left behind by each miss. If every failure resets the task, extra samples near the opening may be more valuable. On the stationary fixture, stratified Sobol sampling beat Ordered Reserve.', '增加仿真次数之前，可以先调换已有失败样本的顺序。若选择跟着翻转，就值得记录每次失手留下的状态。若失败后总能完全复位，把更多样本留给孔口可能更划算。在固定夹具上，分层 Sobol 采样确实优于 Ordered Reserve。')}</p>
       </aside>
       <p>${t('All results here come from simulation. The feeder’s hard travel limit falls outside the smoothness assumptions of the paper’s third theorem. We treat the insertion experiment as its own evidence.', '以上结果均来自仿真。送料台的硬限位不满足论文定理 3 的光滑性假设，插孔实验提供的是独立的仿真证据。')}</p>
-    </section>
-    <section id="paper">
-      <h2>${sections.paper}</h2>
-      <p><strong lang="en">${paper}</strong><br>Cheng Yin, Peng Zheng<br>Vision Intelligence, 2026</p>
-      <div class="actions">
-        <a class="pill" href="${pdf}">${t('Preprint','预印本')} PDF ${icon('diagonal')}</a>
-        <button class="action" id="copy">${icon('copy')} <span>${t('Copy BibTeX','复制 BibTeX')}</span></button>
-      </div>
-      <details class="citation">
-        <summary>${t('Show citation','查看引用格式')}</summary>
-        <pre id="bibtex">@misc{yin2026balanced,
-  author = {Yin, Cheng and Zheng, Peng},
-  title = {${paper}},
-  year = {2026},
-  note = {Vision Intelligence preprint},
-  url = {${base + post.pdf}}
-}</pre>
-      </details>
     </section>`
   return article(ctx, post, sections, body, next)
 }

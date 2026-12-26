@@ -38,9 +38,9 @@ export function render(ctx, post, next) {
       <figure class="experiment v-chart">
         <h3>${t('Reported gain from using the image tool', '使用图像工具带来的增益')}</h3>
         ${paired([['3,840 px',1.99,1.99],['512 px',13.25,11.70],['256 px',7.28,8.83]],['Chain-of-Focus','DeepEyes'],15)}
-        <figcaption>${t('Selected initial resolutions. Each value is the accuracy difference in percentage points with the tool enabled versus disabled, on the same 151 single-scene HRBench8K search questions. See','选取三档初始分辨率。每个数字是同一模型在 HRBench8K 的 151 道单场景搜索题上，启用工具与关闭工具的准确率之差，单位为百分点。见')} <a href="https://arxiv.org/pdf/2612.12272#page=5">${t('Section 4.3 and Figure 6c','第 4.3 节与图 6c')}</a>${t('.', '。')}</figcaption>
+        <figcaption>${t('Selected initial resolutions. Each value is the accuracy difference in percentage points with the tool enabled versus disabled, on the same 151 single-scene HRBench8K[@hrbench] search questions. See','选取三档初始分辨率。每个数字是同一模型在 HRBench8K[@hrbench] 的 151 道单场景搜索题上，启用工具与关闭工具的准确率之差，单位为百分点。见')} <a href="https://arxiv.org/pdf/2612.12272#page=5">${t('Section 4.3 and Figure 6c','第 4.3 节与图 6c')}</a>${t('.', '。')}</figcaption>
       </figure>
-      <p>${t('For Chain-of-Focus the reported gain rises as the initial view shrinks to 512 pixels, then falls at 256. A lower-resolution overview creates more missing detail for a crop to recover. Keep shrinking it and the model can lose the clues it needs to find the right crop in the first place.', '对 Chain-of-Focus 来说，初始视图缩小到 512 像素时，工具增益上升，到 256 像素时却回落。初始视图越粗糙，可以靠原图补回的细节越多。再缩小下去，模型却可能连找到正确区域所需的线索都丢了。')}</p>
+      <p>${t('For Chain-of-Focus[@2505.15436] the reported gain rises as the initial view shrinks to 512 pixels, then falls at 256. A lower-resolution overview creates more missing detail for a crop to recover. Keep shrinking it and the model can lose the clues it needs to find the right crop in the first place.', '对 Chain-of-Focus[@2505.15436] 来说，初始视图缩小到 512 像素时，工具增益上升，到 256 像素时却回落。初始视图越粗糙，可以靠原图补回的细节越多。再缩小下去，模型却可能连找到正确区域所需的线索都丢了。')}</p>
     </section>
     <section id="insight">
       <h2>${t('Separate finding from reading', '把找位置和读内容分开')}</h2>

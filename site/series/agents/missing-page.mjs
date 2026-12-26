@@ -55,7 +55,7 @@ export function render(ctx, post, next) {
           <thead><tr><th scope="col">${t('Setup','配置')}</th><th scope="col">${t('Request','请求成功')}</th><th scope="col">${t('Task','任务合格')}</th></tr></thead>
           <tbody>${[['Moli','97.37','75.56'],['Chromium','97.37','58.65'],['Lightpanda','95.11','57.89'],['Obscura','94.92','56.58'],['Kitesurf','96.05','43.42']].map(([name,r,s])=>`<tr><th scope="row">${name}</th>${cell(r)}${cell(s)}</tr>`).join('')}</tbody>
         </table>
-        <figcaption>${t('Table 3, main-content scope. The task score uses the full test set, including failed requests.', '原文表 3，正文评测口径。任务合格率包含请求失败的任务。')}</figcaption>
+        <figcaption>${t('Table 3, main-content scope. The task score uses the full test set, including failed requests.', '原文表 3，正文评测口径。任务合格率包含请求失败的任务。')} [@2612.28703]</figcaption>
       </figure>
       <p>${t('Moli and Chromium both reached 97.37% on requests. Summing the category counts in Table 3 gives 402 usable results for the Moli configuration and 312 for Chromium. Equal totals on the first check do not mean the same pages worked. For a document-heavy workload the order looks different again. Of ten document tasks, Kitesurf passed one and each of the other four passed none. Ten documents are too few to pick a universal winner. The result also depends on the text conversion software paired with each browser and on what the live sites served that day.', 'Moli 和 Chromium 的请求成功率都是 97.37%。把表 3 各类别通过数相加，Moli 配置交付了 402 份合格结果，Chromium 配置交付了 312 份。第一道检查的通过总数相等，并不保证通过的是同一批页面。如果工作主要是阅读文档，情况又不一样。十项文档任务中，Kitesurf 通过一项，其他四种配置一项也没通过。这么小的样本还不足以选出通用的赢家。差异还与浏览器配套的文本转换软件和网站当天提供的内容有关。')}</p>
     </section>

@@ -58,7 +58,7 @@ function conversation(t) {
   ]
   return `<section id="thread">
     <h2>${t('What the posts establish','从原帖读到技术争论')}</h2>
-    <p>${t('We checked the public record through December 26, 2026. Dates below are in UTC. Follow each link to read the exchange in context.', '我们核对了截至 2026 年 12 月 26 日的公开材料。以下日期统一使用 UTC，可直接打开各条 X 帖文。')}</p>
+    <p>${t('We checked the public record through December 26, 2026. Dates below are in UTC. Bracketed descriptions of X posts in the references are our summaries. Follow the links to read the exchange in context.', '我们核对了截至 2026 年 12 月 26 日的公开材料。以下日期统一使用 UTC。参考文献中用方括号标出的 X 帖文标题是编者概括，原文见各帖链接。')}</p>
     <ol class="thread">
       ${posts.map(([id, day, title, text, links]) => `<li id="${id}">
         <time datetime="2026-12-${day}">${t('Dec ' + day, '12 月 ' + day + ' 日')}</time>
@@ -98,7 +98,7 @@ function footage({t, icon}) {
           <span>${clock} – ${end}</span><b>${label}</b>${icon('play')}
         </a>`).join('')}
       </div>
-      <figcaption>${t('Source and recording','录像来源')} <a href="${demo}#cotrain">RoboParty / INTACT-Zero</a>${t('. The video streams from the team’s website on play. The camera keeps rolling through multiple attempts.', '。点击播放后从项目官网加载视频。同一个长镜头中包含多次尝试。')} <span id="video-status" role="status"></span></figcaption>
+      <figcaption>${t('Source and recording','录像来源')} <a href="${demo}#cotrain">RoboParty / INTACT-Zero</a>${t('. The video streams from the team’s website on play. The camera keeps rolling through multiple attempts.', '。点击播放后从项目官网加载视频。同一个长镜头中包含多次尝试。')} <span id="video-status" role="status"></span> [@intactfilm]</figcaption>
     </figure>
     <div class="evidence-notes">
       <div><h3>${t('Can we score this as 3/3?', '能据此写成 3/3 吗？')}</h3>
@@ -111,7 +111,7 @@ function footage({t, icon}) {
     <details class="aside-note community" id="community">
       <summary>${t('Was 5.2% the robot’s success rate?', 'X 上流传的 5.2% 是这台机器人的成功率吗？')} <span aria-hidden="true">+</span></summary>
       <p>${t('No. The ', '不是。')}<a href="https://x.com/JinWeiyang18434/status/2136231686337876290">${t('LatentBench-Robo post', 'LatentBench-Robo 的帖文')}</a>${t(' reports a separate simulation study. Its authors fine-tuned a community implementation on each of ten MuJoCo tasks with three seeds. They report 5.2% with a language goal and 4.1% with a visual goal. Their score weights five simple tasks at 45% and five hard ones at 55%.', '介绍的是另一组仿真实验。评测者采用社区实现，在十个 MuJoCo 任务上分别微调，每个任务用三个随机种子。语言目标版本得分为 5.2%，图像目标版本为 4.1%。总分中五个简单任务占 45%，五个困难任务占 55%。')}</p>
-      <p>${t('The name on the leaderboard is similar. The code, environment and scoring protocol differ from the real-robot demonstration. The numbers tell us how that community implementation did in this simulator.', '排行榜用了相近的名称，代码、环境和计分方式却与真机演示不同。这些分数只能说明该社区实现在这套仿真评测中的表现。')}</p>
+      <p>${t('The name on the leaderboard is similar. The code, environment and scoring protocol differ from the real-robot demonstration. The numbers tell us how that community implementation did in this simulator.', '排行榜用了相近的名称，代码、环境和计分方式却与真机演示不同。这些分数只能说明该社区实现在这套仿真评测中的表现。')} ${t('The benchmark’s adapter code identifies the policy that ran[@latentadapters].', '评测框架的适配代码注明了实际运行的策略[@latentadapters]。')}</p>
       <div class="sources"><a href="https://github.com/WayneJin0918/LatentLab/blob/93311c18ca37773dd6e0c6e7821a1afc0b2f649d/latentbench-robo/README.md#L17-L30">${t('Evaluation protocol', '评测协议')}</a>
         <a href="https://github.com/WayneJin0918/LatentLab/blob/93311c18ca37773dd6e0c6e7821a1afc0b2f649d/benchmarks/v20_robo_v2_with_lewam_sft.json">${t('Reported scores', '原始分数')}</a>
         <a href="https://github.com/vanwayplus/open_solved_jepa">${t('Community implementation', '社区实现')}</a>

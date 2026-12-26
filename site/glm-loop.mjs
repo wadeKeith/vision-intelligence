@@ -32,7 +32,7 @@ export function render(ctx, post, next) {
     <section id="route">
       <h2>${t('Which layer runs after layer 53?', '第 53 号层之后，轮到谁？')}</h2>
       <p>${t('The answer depends on when you ask. On the first visit, GLM-5.4 goes back to layer 26. On the second, it moves on to 54. A profiler would record two calls to the same layer, with a different input each time.', '这要看你问的是哪一次。第一次经过 53 号层，GLM-5.4 会回到 26 号层。第二次经过，它才进入 54 号层。在执行记录里，同一层会出现两次，收到的输入也不同。')}</p>
-      <p>${t('Z.ai <a href="https://huggingface.co/zai-org/GLM-5.4/commits/main">published the weights on December 23, 2026</a>. The <a href="' + config + '">text configuration</a> lets us reconstruct the route. Its 78 decoder layers split into 26 at the entrance, 28 in the middle and 24 at the exit. Only the middle group runs twice. We count the text backbone here, leaving out the vision encoder and the auxiliary prediction head.', '智谱于 <a href="https://huggingface.co/zai-org/GLM-5.4/commits/main">2026 年 12 月 23 日开放权重</a>。从<a href="' + config + '">文本模型配置</a>可以还原出路线。78 个解码层分成前段 26 层、中段 28 层和后段 24 层。只有中段走两遍。这里统计文本主干，视觉编码器和辅助预测头单独计算。')}</p>
+      <p>${t('Z.ai <a href="https://huggingface.co/zai-org/GLM-5.4/commits/main">published the weights on December 23, 2026</a>. The <a href="' + config + '">text configuration</a> lets us reconstruct the route. Its 78 decoder layers split into 26 at the entrance, 28 in the middle and 24 at the exit. Only the middle group runs twice. We count the text backbone here, leaving out the vision encoder and the auxiliary prediction head.', '智谱于 <a href="https://huggingface.co/zai-org/GLM-5.4/commits/main">2026 年 12 月 23 日开放权重</a>。从<a href="' + config + '">文本模型配置</a>可以还原出路线。78 个解码层分成前段 26 层、中段 28 层和后段 24 层。只有中段走两遍。这里统计文本主干，视觉编码器和辅助预测头单独计算。')} ${t('The base GLM-5 report[@2602.15763] provides the architectural background. The pass counts here come from version 5.4.', '基座模型的架构背景见 GLM-5 报告[@2602.15763]。这里的执行次数取自 5.4 版本。')}</p>
       <figure id="loop-track" class="experiment glm-figure">
         <h3>${t('Take the next step', '往前走一步')}</h3>
         <p>${t('Start at step 54. Move one step forward, then jump to 82 and try again.', '从第 54 步开始，往前走一步。再跳到第 82 步，重复同一个动作。')}</p>
@@ -71,7 +71,7 @@ export function render(ctx, post, next) {
           <button data-step="106">${t('Finish', '走到终点')}</button>
         </div>
         <p id="layers-seen"></p>
-        <figcaption>${t('Layer IDs start at 0. Steps start at 1. Blue marks layers visited at least once. This trace follows the published configuration, without running the model.', '层号从 0 开始，执行步从 1 开始。蓝色表示至少访问过一次的层。轨迹根据公开配置还原，页面不运行模型。')}</figcaption>
+        <figcaption>${t('Layer IDs start at 0. Steps start at 1. Blue marks layers visited at least once. This trace follows the published configuration, without running the model.', '层号从 0 开始，执行步从 1 开始。蓝色表示至少访问过一次的层。轨迹根据公开配置还原，页面不运行模型。')} [@glmconfig]</figcaption>
       </figure>
       <p>${t('Count distinct layers and you get 26 + 28 + 24 = 78. Count visits and you get 26 + 28 × 2 + 24 = <strong>106</strong>. All 28 extra visits happen before the decoder produces its next output. A user watching text stream in would never see a second draft.', '按层号去重，结果是 26 + 28 + 24 = 78。按执行次数统计，则是 26 + 28 × 2 + 24 = <strong>106</strong>。多出来的 28 步都发生在下一次输出之前。即使你盯着屏幕上逐字出现的回答，也看不到两份草稿。')}</p>
     </section>
@@ -108,7 +108,7 @@ export function render(ctx, post, next) {
         <summary>${t('Check the arithmetic','核对答案')} ${icon('plus')}</summary>
         <p>${t('78,000 ÷ 106 ≈ 735.85. A reply of 735 tokens fits with 90 visits to spare. Token 736 would put us 16 visits over budget. In the continuous approximation, the required reduction is 1 − 78 / 106 ≈ 26.4%.', '78,000 ÷ 106 ≈ 735.85。输出 735 个词元，还剩 90 次层执行。再写第 736 个，就超出 16 次。忽略整数取整时，所需缩减幅度为 1 − 78 / 106 ≈ 26.4%。')}</p>
       </details>
-      <p>${t('A tempting comparison comes from <a href="' + overview + '">Z.ai’s controlled study</a>. The team reports 10–14% shorter average outputs on most tested benchmarks, including GPQA Diamond and MMLU-Pro. That experiment used <strong>30B models</strong> with equal parameter counts, thinking enabled after 200K long-context supervised fine-tuning, and roughly 10% more total training compute for the looped model.', '有一组数据很容易被拿来直接比较。<a href="' + overview + '">智谱的对照实验</a>报告，在包括 GPQA Diamond 和 MMLU-Pro 在内的多数评测上，平均输出缩短了 10%–14%。这组实验用的是<strong>参数量相同的 30B 模型</strong>，经过 200K 长上下文监督微调后开启思考模式评测。循环版本的总训练计算量约多 10%。')}</p>
+      <p>${t('A tempting comparison comes from <a href="' + overview + '">Z.ai’s controlled study</a>. The team reports 10–14% shorter average outputs on most tested benchmarks, including GPQA Diamond[@2311.12022] and MMLU-Pro[@2406.01574]. That experiment used <strong>30B models</strong> with equal parameter counts, thinking enabled after 200K long-context supervised fine-tuning, and roughly 10% more total training compute for the looped model.', '有一组数据很容易被拿来直接比较。<a href="' + overview + '">智谱的对照实验</a>报告，在包括 GPQA Diamond[@2311.12022] 和 MMLU-Pro[@2406.01574] 在内的多数评测上，平均输出缩短了 10%–14%。这组实验用的是<strong>参数量相同的 30B 模型</strong>，经过 200K 长上下文监督微调后开启思考模式评测。循环版本的总训练计算量约多 10%。')}</p>
     </section>
     <section id="test">
       <h2>${t('What would we time?', '我们会怎么测？')}</h2>

@@ -40,7 +40,7 @@ export function render(ctx, post, next) {
       <figure class="experiment v-chart">
         <h3>${t('One model family, two search modes', '同一家族的两种检索模式')}</h3>
         ${bars([['Jina v4 · '+t('single vector','单向量'),84.1],['Jina v4 · '+t('late interaction','后期交互'),90.2]],100)}
-        <figcaption>${t('ViDoRe V1 average nDCG@5 on a 0–100 scale. The survey reproduces Jina’s reported results in','ViDoRe V1 的平均 nDCG@5，按 0 至 100 显示。综述在')} <a href="https://arxiv.org/pdf/2612.31527#page=25">${t('Table 7','表 7')}</a>${t('. The metric rewards useful pages near the top of the first five results.', '中汇集了 Jina 报告的数据。该指标奖励把相关页排在前五个结果中靠前的位置。')}</figcaption>
+        <figcaption>${t('ViDoRe V1[@2407.01449] average nDCG@5 on a 0–100 scale. The survey reproduces Jina’s reported results in','ViDoRe V1[@2407.01449] 的平均 nDCG@5，按 0 至 100 显示。综述在')} <a href="https://arxiv.org/pdf/2612.31527#page=25">${t('Table 7','表 7')}</a>${t('. The metric rewards useful pages near the top of the first five results.', '中汇集了 Jina 报告的数据。该指标奖励把相关页排在前五个结果中靠前的位置。')} [@2506.18902]</figcaption>
       </figure>
       <p>${t('Late interaction gains 6.1 points in this particular comparison. It gives rare labels such as Harbor a chance to contribute even when most of the page concerns other branches. The price is keeping and searching many vectors. Choosing between the modes calls for an index-size measurement and a latency measurement on the intended page collection.', '这组对比里，后期交互高出 6.1 分。当整页大部分内容都在讲其他分馆时，海港这样的稀有标签仍有机会贡献较大的匹配分。代价是要存储、检索更多向量。选择模式之前，还得在目标文档库上测索引体积和响应时间。')}</p>
     </section>

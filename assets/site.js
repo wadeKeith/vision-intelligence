@@ -119,7 +119,10 @@ function trackSection() {
     const {top, bottom} = el.getBoundingClientRect()
     return top <= 140 && bottom > 140
   })
-  const target = atEnd ? current : figure || current
+  const anchor = document.getElementById(location.hash.slice(1))
+  const source = anchor?.matches('.references li, .ref-mark') && anchor.getBoundingClientRect()
+  const target = source && source.top >= 68 && source.top < innerHeight
+    ? anchor : atEnd ? current : figure || current
   if (target !== previous) {
     previous = target
     document.querySelector('.contents [aria-current]')?.removeAttribute('aria-current')
@@ -130,9 +133,49 @@ function trackSection() {
 if (sections.length) {
   trackSection()
   window.addEventListener('scroll', trackSection, {passive:true})
+  window.addEventListener('hashchange', trackSection)
   window.addEventListener('resize', trackSection)
   new ResizeObserver(trackSection).observe(document.querySelector('main'))
 } else {
   language.hash = location.hash
   window.addEventListener('hashchange', () => { language.hash = location.hash })
+}
+
+// Keep a repeated citation's return link pointed at the passage the reader came from.
+const bibliography = document.querySelector('#references')
+if (bibliography) {
+  // A source can be cited several times. Preserve the exact return point across translations.
+  import('./language.js').then(({onLanguageSwitch}) => {
+    const key = document.querySelector('link[hreflang="en"]').href
+    onLanguageSwitch('reference:' + key, () => {
+      const item = document.getElementById(language.hash.slice(1))
+      return item?.querySelector('.ref-return')?.hash || ''
+    }, hash => {
+      const marker = document.getElementById(hash.slice(1))
+      if (marker?.matches('.ref-mark') && marker.hash === location.hash) {
+        bibliography.querySelector(marker.hash + ' .ref-return').hash = hash
+      }
+    })
+  })
+  for (const link of document.querySelectorAll('.ref-mark')) {
+    link.addEventListener('click', () => {
+      bibliography.querySelector(link.hash + ' .ref-return').hash = link.id
+    })
+  }
+  for (const button of bibliography.querySelectorAll('.copy-ref')) {
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      const pre = button.previousElementSibling
+      const label = button.querySelector('span')
+      const zh = document.documentElement.lang === 'zh-CN'
+      try {
+        await navigator.clipboard.writeText(pre.textContent)
+        label.textContent = zh ? '已复制' : 'Copied'
+      } catch {
+        window.getSelection().selectAllChildren(pre)
+        label.textContent = zh ? '已选中，请复制' : 'Selected for copying'
+      }
+      setTimeout(() => { label.textContent = zh ? '复制 BibTeX' : 'Copy BibTeX' }, 2400)
+    })
+  }
 }

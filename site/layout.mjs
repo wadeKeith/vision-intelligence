@@ -1,4 +1,5 @@
 import {readingMinutes, readingLabel} from './reading.mjs'
+import {references} from './references.mjs'
 
 export const base = 'https://yincheng429.cn/vision-intelligence/'
 export const repo = 'https://github.com/wadeKeith/vision-intelligence'
@@ -91,6 +92,7 @@ export function dateLabel(iso, zh, month = 'long') {
 
 export function article(ctx, post, sections, body, next) {
   const {t, zh, root, home, icon} = ctx
+  const refs = references(ctx, body)
   const minutes = readingMinutes(post.description, body)
   const content = `<article>
     <header class="article-head shell">
@@ -113,10 +115,11 @@ export function article(ctx, post, sections, body, next) {
     </figure>
     <div class="reading shell">
       <nav class="contents" aria-label="${t('In this article','本文目录')}">
-        ${Object.entries(sections).map(([id, text]) => `<a href="#${id}">${text}</a>`).join('\n        ')}
+        ${Object.entries({...sections, references:refs.title}).map(([id, text]) => `<a href="#${id}">${text}</a>`).join('\n        ')}
       </nav>
       <div class="prose">
-        ${body}
+        ${refs.body}
+        ${refs.section}
       </div>
     </div>
     ${post === next ? '' : `<aside class="more shell">
@@ -127,5 +130,5 @@ export function article(ctx, post, sections, body, next) {
       </a>
     </aside>`}
   </article>`
-  return {content, minutes}
+  return {content, minutes, bibliography: {file:refs.file, bibtex:refs.bibtex}}
 }

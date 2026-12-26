@@ -28,7 +28,7 @@ export function render(ctx, post, next) {
       <figure class="ag">
         <h3>${t('Which tasks reached AL4 or higher in October?', '十月各类任务达到 AL4 及以上的比例')}</h3>
         ${bars(work.map(([name, n]) => [name,n,n<40?'sun':'blue']))}
-        <figcaption>${t('Anthropic’s internal task estimates, October 2026. Each percentage uses the tasks in that category as its denominator. The categories do not partition a single 100%.','Anthropic 内部任务估计，2026 年十月。每行的分母是该类别的任务数，各项百分比不能相加当作总体。')}</figcaption>
+        <figcaption>${t('Anthropic’s internal task estimates, October 2026. Each percentage uses the tasks in that category as its denominator. The categories do not partition a single 100%.','Anthropic 内部任务估计，2026 年十月。每行的分母是该类别的任务数，各项百分比不能相加当作总体。')} [@airesearch]</figcaption>
       </figure>
       <p>${t('The team classified work that left a trace in internal channels, using agents and classifiers to help rate it. Some private work was missing. The authors caution that individual estimates are approximate. Their broader index also tracks 542 workstreams. None had reached a point where full autonomy was the norm.', '研究团队用智能体和分类器辅助评定内部沟通渠道里留下记录的工作，部分私下完成的任务没有被覆盖。作者提醒，单项数字只是估计。在另一个粒度更粗、跟踪 542 条工作流的指数中，尚没有一条工作流常态化地实现了完全自治。')}</p>
     </section>

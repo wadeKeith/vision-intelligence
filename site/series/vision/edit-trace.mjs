@@ -53,7 +53,7 @@ export function render(ctx, post, next) {
       <figure class="experiment v-chart">
         <h3>${t('Trajectory error in pixels','轨迹误差，单位为像素')}</h3>
         ${bars([[t('No edit','不做编辑'),143.13],[t('Scene program method','场景程序方法'),67.92],['VideoPhysEdit',55.57]],160)}
-        <figcaption>${t('Selected rows on PCVE-RigidBench from','PCVE-RigidBench 上的部分结果，见')} <a href="https://arxiv.org/pdf/2612.39604#page=8">${t('Table 4','表 4')}</a>${t('. Lower is better. VideoPhysEdit specializes in rigid-body editing. The carts above are a separate example measured in meters.', '。越低越好。VideoPhysEdit 专为刚体编辑设计。上方小车是独立的教学例子，采用米作为单位。')}</figcaption>
+        <figcaption>${t('Selected rows on PCVE-RigidBench from','PCVE-RigidBench 上的部分结果，见')} <a href="https://arxiv.org/pdf/2612.39604#page=8">${t('Table 4','表 4')}</a>${t('. Lower is better. VideoPhysEdit[@2609.35134] specializes in rigid-body editing. The carts above are a separate example measured in meters.', '。越低越好。VideoPhysEdit[@2609.35134] 专为刚体编辑设计。上方小车是独立的教学例子，采用米作为单位。')}</figcaption>
       </figure>
       <p>${t('On this benchmark, simply keeping the original clip earns a structural similarity score of 0.974. The scene program method scores 0.833, yet its trajectory error falls by more than half relative to leaving the video alone. The rigid-body specialist does even better on trajectory error. The preferred method depends on whether the target is an unchanged texture or a changed physical outcome.', '在这组评测里，直接保留原片的结构相似度达到 0.974。场景程序方法只得 0.833，但与不编辑相比，轨迹误差下降了一半以上。专用刚体编辑器在轨迹误差上表现更好。究竟选谁，取决于目标是保住一块纹理，还是改变物体运动的后果。')}</p>
     </section>

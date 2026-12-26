@@ -53,7 +53,7 @@ export function render(ctx, post, next) {
         ${paired([[t('Driving','道路'),86.7,94.4],[t('Indoor','室内'),95.2,97.6],[t('Tabletop','桌面'),96.9,28.7]],['GPT-6.3 Astra [Max]','UniDepthV2 ViT-L'],100)}
         <figcaption>${t('Selected rows from','选取原文')} <a href="https://arxiv.org/pdf/2612.39846#page=8">${t('Figure 6','图 6')}</a>${t('. Both methods receive an uncalibrated RGB image. Each domain averages its constituent datasets.', ' 中的两行。两种方法都接收未标定的 RGB 图像。各场景的数字为对应数据集的平均值。')}</figcaption>
       </figure>
-      <p>${t('GPT-6.3 Astra [Max] leads the five dedicated depth models in the authors’ equal-weight average over six datasets. UniDepthV2 still wins the indoor and driving comparisons shown here. A classroom is closer to one of those domains, although even the indoor average cannot tell us whether the first row was reconstructed correctly.', '作者对六个数据集等权平均后，GPT-6.3 Astra [Max] 领先五个专用深度模型。在图里这组室内和道路对比中，UniDepthV2 仍然胜出。教室更接近室内场景，但室内平均值依然回答不了前排摆放是否准确。')}</p>
+      <p>${t('GPT-6.3 Astra [Max] leads the five dedicated depth models in the authors’ equal-weight average over six datasets. UniDepthV2[@2502.20110] still wins the indoor and driving comparisons shown here. A classroom is closer to one of those domains, although even the indoor average cannot tell us whether the first row was reconstructed correctly.', '作者对六个数据集等权平均后，GPT-6.3 Astra [Max] 领先五个专用深度模型。在图里这组室内和道路对比中，UniDepthV2[@2502.20110] 仍然胜出。教室更接近室内场景，但室内平均值依然回答不了前排摆放是否准确。')}</p>
     </section>
     <section id="insight">
       <h2>${t('Move the sampling boundary', '改一下采样范围')}</h2>

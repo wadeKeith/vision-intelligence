@@ -45,6 +45,7 @@ export function render(ctx, post, next) {
     </section>
     <section id="batch">
       <h2>${t('What if Flash needs a second opinion?','同一份任务，为什么付了两次钱？')}</h2>
+      <p>${t('Kapoor and colleagues argue for evaluating agents on cost and accuracy together[@2407.01502]. Here we turn that principle into a purchasing question. What does it cost to get a draft through the same acceptance check after paying for retries?', 'Kapoor 等人提出，应把成本和正确率放在一起评估智能体[@2407.01502]。把这个原则用到采购决策里，就得问一句，算上返工，交出一份能过同一套验收的稿子究竟要付多少钱？')}</p>
       <p>${t('Now imagine 100 issue reports with a fixed acceptance check. You can send all of them straight to Pro. Or you can ask Flash first, check the answer and pay Pro to redo the misses. What matters is the cost of the whole route.', '现在有 100 份缺陷报告，验收条件已经写好。你可以全部交给 Pro，也可以先让 Flash 处理，验收没过的再交给 Pro 重做。这时要算整条路径花了多少钱。')}</p>
       <figure class="experiment" id="invoice">
         <div class="experiment-heading"><h3>${t('Route 100 jobs','分配 100 份任务')}</h3><button class="action" id="bill-reset">${icon('swap')} ${t('Reset','复位')}</button></div>
@@ -60,7 +61,7 @@ export function render(ctx, post, next) {
           <div><span>${t('All Pro','全部用 Pro')}</span><b id="straight"></b><div><i></i></div></div>
         </div>
         <p class="difference" id="cost-summary" aria-live="polite"></p>
-        <figcaption>${t('A hypothetical batch in USD. Each attempt reads 10,000 input tokens. Pro writes 1,000. Both have the same assumed cache hit rate. Every rejected first draft incurs a full, fresh Pro attempt. The check itself is free in this example. This is a different workload from the index above.', '以美元计的假想批次。每次读取 10,000 个输入 token，Pro 每次输出 1,000 个。假定两边缓存命中率相同，每份未过的初稿都要从头跑一次 Pro，验收本身免费。这组任务与上面的指数评测不同。')}</figcaption>
+        <figcaption>${t('A hypothetical batch in USD. Each attempt reads 10,000 input tokens. Pro writes 1,000. Both have the same assumed cache hit rate. Every rejected first draft incurs a full, fresh Pro attempt. The check itself is free in this example. This is a different workload from the index above.', '以美元计的假想批次。每次读取 10,000 个输入 token，Pro 每次输出 1,000 个。假定两边缓存命中率相同，每份未过的初稿都要从头跑一次 Pro，验收本身免费。这组任务与上面的指数评测不同。')} [@kimiprice]</figcaption>
       </figure>
       <details class="aside-note">
         <summary>${t('Check the invoice','核对计算过程')} ${icon('plus')}</summary>

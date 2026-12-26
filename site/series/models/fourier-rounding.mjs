@@ -37,7 +37,7 @@ export function render(ctx, post, next) {
         <div class="model-kpis" aria-live="polite">
           <span>${t('Rounded','舍入结果')}<b id="rounded"></b></span><span>STE<b>1.000</b></span><span>RFS<b id="rfs-gain"></b></span>
         </div>
-        <figcaption>${t('Equation 7 with unit spacing and no clipping. We round 0.5 upward for this example. For q = round(x), let z = √2 π A cos(π(x + q)). The blue curve is (1 − z) / (1 + z).', '按式 7 计算，档间距为 1，不裁剪。演示把 0.5 向上取整。记 q 为 x 的舍入结果，令 z = √2 π A cos(π(x + q))，蓝线表示 (1 − z) / (1 + z)。')}</figcaption>
+        <figcaption>${t('Equation 7 with unit spacing and no clipping. We round 0.5 upward for this example. For q = round(x), let z = √2 π A cos(π(x + q)). The blue curve is (1 − z) / (1 + z).', '按式 7 计算，档间距为 1，不裁剪。演示把 0.5 向上取整。记 q 为 x 的舍入结果，令 z = √2 π A cos(π(x + q))，蓝线表示 (1 − z) / (1 + z)。')} [@2612.00568]</figcaption>
       </figure>
       <p>${t('At the paper’s illustrative amplitude of 0.184 the multiplier at an integer is about 0.10. At the halfway mark it reaches one. A gradient of the same sign and size upstream can therefore move one weight roughly ten times as far as another in a plain gradient step. The true derivative of rounding has not changed. We changed the learning rule.', '取论文给出的典型振幅 0.184，整数处的乘数约为 0.10，半整数处达到 1。即便上游传来同方向、同大小的梯度，做一次朴素梯度更新时，一个权重的位移也可能接近另一个的十倍。舍入函数本身的导数没变，改变的是学习规则。')}</p>
     </section>
@@ -48,8 +48,8 @@ export function render(ctx, post, next) {
         [t('RFS · mean','RFS · 均值'),59.93,'59.93 ± 0.14',true],
         [t('ParetoQ · best','ParetoQ · 最佳'),59.57,'59.57'],
         [t('RFS · best','RFS · 最佳'),60.12,'60.12',true]
-      ],t('Table 2, Llama 3.2 1B, three-bit weights, 16-bit activations and 20B continued pretraining tokens. Learning rate 0.0002, RFS amplitude 0.21. The paper reports best-of-five and mean with standard deviation.', '表 2，Llama 3.2 1B，三位权重、十六位激活、继续预训练 200 亿词元。学习率 0.0002，RFS 振幅 0.21。表中分别报告五次最佳表现及均值与标准差。'),65)}
-      <p>${t('In <a href="https://arxiv.org/html/2612.00568v2">Table 2</a>, subtract the two best scores and the gain over ParetoQ is 0.55 points. Subtract the means and it becomes 1.13 points. The same row displays a delta of 2.70, which matches the gap to a different method, DSQ. Naming the comparator matters more than carrying another decimal place.', '在<a href="https://arxiv.org/html/2612.00568v2">表 2</a>里，用两组最佳成绩相减，RFS 相对 ParetoQ 高 0.55 分。改用均值相减，差距变成 1.13 分。同一行还列出了 2.70 的差值，它与另一种方法 DSQ 的最佳成绩之差相符。说清和谁比，比多写一位小数重要。')}</p>
+      ],t('Table 2, Llama 3.2 1B, three-bit weights, 16-bit activations and 20B continued pretraining tokens. Learning rate 0.0002, RFS amplitude 0.21. The paper reports best-of-five and mean with standard deviation.', '表 2，Llama 3.2 1B，三位权重、十六位激活、继续预训练 200 亿词元。学习率 0.0002，RFS 振幅 0.21。表中分别报告五次最佳表现及均值与标准差。') + ' [@2612.00568]',65)}
+      <p>${t('In <a href="https://arxiv.org/html/2612.00568v2">Table 2</a>, subtract the two best scores and the gain over ParetoQ[@2502.02631] is 0.55 points. Subtract the means and it becomes 1.13 points. The same row displays a delta of 2.70, which matches the gap to a different method, DSQ[@1908.05033]. Naming the comparator matters more than carrying another decimal place.', '在<a href="https://arxiv.org/html/2612.00568v2">表 2</a>里，用两组最佳成绩相减，RFS 相对 ParetoQ[@2502.02631] 高 0.55 分。改用均值相减，差距变成 1.13 分。同一行还列出了 2.70 的差值，它与另一种方法 DSQ[@1908.05033] 的最佳成绩之差相符。说清和谁比，比多写一位小数重要。')}</p>
       <p>${t('The smaller reported spread is interesting for someone who can afford only one training run. Five trials give a limited view of that variability. They also tell us little about a different model or the cost of training at a different precision.', '对只能负担一次训练的人，表里较小的波动也许更值得关心。但五次试验只能让人初步了解这种波动。换一个模型，或换一个训练精度，情况还得另测。')}</p>
     </section>
     <section id="takeaway" class="viewpoint">

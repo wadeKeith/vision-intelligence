@@ -38,13 +38,13 @@ export function render(ctx, post, next) {
     </section>
     <section id="results">
       <h2>${t('What belongs in a fair comparison?', '什么样的比较才公平？')}</h2>
-      <p>${t('On December 7, 2026, <a href="https://cohere.com/blog/transcribe-2">Cohere released Transcribe 2 and Nano</a>. Its launch post reports an average English word error rate of 4.39% for the larger model and 5.22% for Nano on seven public datasets. Both figures belong to the same English track. That makes them useful for a first comparison.', '2026 年 12 月 7 日，<a href="https://cohere.com/blog/transcribe-2">Cohere 发布 Transcribe 2 和 Nano</a>。发布文章给出七个公开英文数据集上的平均词错误率。较大的模型为 4.39%，Nano 为 5.22%。两者来自同一条英文评测赛道，可以用作第一轮比较。')}</p>
+      <p>${t('On December 7, 2026, <a href="https://cohere.com/blog/transcribe-2">Cohere released Transcribe 2 and Nano</a>. Its launch post reports an average English word error rate of 4.39% for the larger model and 5.22% for Nano on seven public datasets. Both figures belong to the same English track. That makes them useful for a first comparison.', '2026 年 12 月 7 日，<a href="https://cohere.com/blog/transcribe-2">Cohere 发布 Transcribe 2 和 Nano</a>。发布文章给出七个公开英文数据集上的平均词错误率。较大的模型为 4.39%，Nano 为 5.22%。两者来自同一条英文评测赛道，可以用作第一轮比较。')} ${t('The accompanying paper describes the model and its timestamp training[@2612.19230].', '配套技术论文介绍了模型和时间戳训练方法[@2612.19230]。')}</p>
       <figure class="experiment v-chart">
         <h3>${t('English word error rate','英文词错误率')}</h3>
         ${bars([['Transcribe 2',4.39],['Transcribe 2 Nano',5.22]],6,'%')}
         <figcaption>${t('Scale from 0 to 6%. Lower is better. Seven-dataset English average reported at launch in','横轴范围为 0 至 6%，越低越好。数据为发布时七个英文数据集的平均值，见')} <a href="https://cohere.com/blog/transcribe-2">${t('Cohere’s Figure 1','Cohere 图 1')}</a>${t('. No synthetic order appears in those scores.','。上面的虚构订单没有参与这些结果的计算。')}</figcaption>
       </figure>
-      <p>${t('The difference is 0.83 percentage points. On a different test, CHiME-6, the same announcement reports 13.26% for Transcribe 2. Those conversations have multiple speakers and distant microphones. The change of test alters several conditions together. It cannot isolate a microphone effect or predict how often a courier goes to the wrong gate.', '两者差距为 0.83 个百分点。同一篇文章里，Transcribe 2 在另一项测试 CHiME-6 上为 13.26%。那里的录音包含多位说话人和远距离麦克风。换一套测试会同时改变多项条件，无法只分离出麦克风的作用，更不能推算配送员跑错门的概率。')}</p>
+      <p>${t('The difference is 0.83 percentage points. On a different test, CHiME-6[@chime2020], the same announcement reports 13.26% for Transcribe 2[@coherepost]. Those conversations have multiple speakers and distant microphones. The change of test alters several conditions together. It cannot isolate a microphone effect or predict how often a courier goes to the wrong gate.', '两者差距为 0.83 个百分点。同一篇文章里，Transcribe 2 在另一项测试 CHiME-6[@chime2020] 上为 13.26%[@coherepost]。那里的录音包含多位说话人和远距离麦克风。换一套测试会同时改变多项条件，无法只分离出麦克风的作用，更不能推算配送员跑错门的概率。')}</p>
     </section>
     <section id="insight">
       <h2>${t('Two normalizers have different jobs', '两套归一化规则各管什么？')}</h2>

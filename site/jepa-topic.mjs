@@ -1,5 +1,6 @@
 import {debate, feature, question} from './jepa-debate.mjs'
 import {readingMinutes} from './reading.mjs'
+import {references} from './references.mjs'
 
 export function guide(ctx) {
   const {t, root, home, icon} = ctx
@@ -14,14 +15,14 @@ export function guide(ctx) {
     {
       name: 'V-JEPA', year: 2024, image: 'tram', style: 'strips',
       question: t('What happened while you weren’t looking?', '没看到的那段时间里发生了什么？'),
-      text: t('V-JEPA predicts features for hidden regions across space and time. A missing block can lie between visible frames. Recovering it may use clues from both sides of the gap.', 'V-JEPA 预测视频中被遮挡的时空区域的特征。缺失片段可以位于可见帧之间，前后的画面都有可能提供线索。'),
+      text: t('V-JEPA[@2404.08471] predicts features for hidden regions across space and time. A missing block can lie between visible frames. Recovering it may use clues from both sides of the gap.', 'V-JEPA[@2404.08471] 预测视频中被遮挡的时空区域的特征。缺失片段可以位于可见帧之间，前后的画面都有可能提供线索。'),
       test: t('If you remove every frame after the gap, how much harder does prediction get?', '如果把缺口之后的帧全部拿掉，任务会难多少？'),
       url: 'https://ai.meta.com/blog/v-jepa-yann-lecun-ai-model-video-joint-embedding-predictive-architecture/'
     },
     {
       name: 'V-JEPA 2-AC', year: 2025, image: 'gripper', style: 'action-image',
       question: t('Where will this action take me?', '这个动作会把我带到哪里？'),
-      text: t('After action-free pretraining, the authors used under 62 hours of DROID robot video with recorded actions to train an action-conditioned predictor. A planner can compare predicted outcomes with a goal image in feature space.', '经过无动作条件的预训练后，作者用不到 62 小时、带动作记录的 DROID 机器人视频训练动作条件预测器。规划器可以在特征空间里比较动作的预测结果和目标图像。'),
+      text: t('After action-free pretraining, the authors used under 62 hours of DROID[@droid2024] robot video with recorded actions to train an action-conditioned predictor. A planner can compare predicted outcomes with a goal image in feature space.', '经过无动作条件的预训练后，作者用不到 62 小时、带动作记录的 DROID[@droid2024] 机器人视频训练动作条件预测器。规划器可以在特征空间里比较动作的预测结果和目标图像。'),
       test: t('Do the predicted distances order the actions the same way real outcomes do?', '预测距离给动作排出的顺序，和实际执行结果一致吗？'),
       url: 'https://arxiv.org/abs/2506.09985'
     },
@@ -52,11 +53,10 @@ export function guide(ctx) {
     ['2026.12', 'Deletion Tuning', '2612.20225', t('Can removing weights help adaptation?', '删减权重也能适应新场景吗？'),
       t('This preprint tests binary masks over selected RoboJEPA weights in a transfer setting. The next question we’d ask is whether the same mask helps when camera angle, lighting and contact geometry shift together.', '这篇预印本在迁移任务上测试了对部分 RoboJEPA 权重施加二值掩码的做法。我们想继续问，当相机角度、光照和接触几何一起改变时，同一张掩码还能否奏效？')]
   ]
-  const body = `<div class="shell guide">
-      ${debate(ctx)}
+  const body = `${debate(ctx)}
       <section id="directions">
         <h2>${t('What gets predicted?', '预测的对象是什么？')}</h2>
-        <p>${t('A Joint-Embedding Predictive Architecture compares predictions with targets in a learned feature space. Choose a paper to see what it hides, what it predicts, and the question we’d ask next.', '联合嵌入预测架构在学习到的特征空间里比较预测与目标。选一篇论文，看看它隐藏了什么、预测了什么，以及我们接下来想问的问题。')}</p>
+        <p>${t('A Joint-Embedding Predictive Architecture[@lecun2022] compares predictions with targets in a learned feature space. Choose a paper to see what it hides, what it predicts, and the question we’d ask next.', '联合嵌入预测架构[@lecun2022]在学习到的特征空间里比较预测与目标。选一篇论文，看看它隐藏了什么、预测了什么，以及我们接下来想问的问题。')}</p>
         <div class="choices" role="group" aria-label="${t('Choose a study','选择研究')}" hidden>
           ${papers.map((p, i) => `<button data-variant="${i}" aria-pressed="${i === 0}">${p.name}</button>`).join('')}
         </div>
@@ -141,15 +141,17 @@ export function guide(ctx) {
           <p>${t('If you change the current along with the steering angle, the blue boat can win for a reason unrelated to its steering. To judge the original decision, replay the same disturbance. To choose a policy for tomorrow, test many currents. Both questions matter, and they need different experiments.', '如果换航向时连水流也换掉，蓝船可能仅仅因为水流更有利而过门。要评价当时那次决策，就固定扰动再试一次。要选明天的驾驶策略，就在多种水流里测试。这两个问题都值得回答，实验也要分开做。')}</p>
         </aside>
       </section>
-    </div>`
+    `
   const description = t('From Junhan Sun’s X post to INTACT-Zero. Check the replies, explore the original robot recording, and compare two different measures of success in SADL.', '从孙俊涵的 X 原帖到 INTACT-Zero，核对 LeCun 的回复，查看真机录像，对照 SADL 实验中的秩下降事件与任务成功率。')
   const minutes = readingMinutes(description, body)
+  const refs = references(ctx, body, feature(ctx, minutes))
   return {
     title: question(t), description, minutes,
+    bibliography: {file:refs.file, bibtex:refs.bibtex},
     script: 'current', cover: t('jepa-topic', 'jepa-topic-zh'),
     content: `<article>
-    ${feature(ctx, minutes)}
-    ${body}
+    ${refs.heading}
+    <div class="shell guide">${refs.body}${refs.section}</div>
     <aside class="more shell"><a href="${home}blog/jepa/">
       <img src="${root}assets/kingfisher.webp" alt="" loading="lazy">
       <span><small>${t('Interactive essay','互动文章')}</small>${t('What does JEPA see behind a mask?', '遮住画面之后，JEPA 看见了什么？')}</span>

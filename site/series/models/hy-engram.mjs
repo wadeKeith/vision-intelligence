@@ -23,7 +23,7 @@ export function render(ctx, post, next) {
     <section id="question">
       <h2>${t('What comes before “bank”?', 'bank 前面是什么？')}</h2>
       <p>${t('Consider “the river bank” and “the savings bank”. A model could store a learned feature for each short phrase it often sees. If it can retrieve that feature directly, the rest of the network can spend its computation deciding how the phrase fits the larger sentence. The catch is that a useful phrase inventory gets big very quickly.', '读到 the river bank 和 the savings bank 时，最后一个词一样，意思却差得很远。假设模型能为常见短语存下一些学到的特征，直接取出后，后面的网络就可以花力气判断短语与整句的关系。难点在于，有用的短语清单很快就会变得巨大。')}</p>
-      <p>${t('Tencent’s <a href="https://huggingface.co/tencent/Hy4.1-flash/commits/main">December 24, 2026 release</a> of <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 flash</a> assigns roughly 63.5 billion parameters to Engram. This component looks up pairs and triples of adjacent tokens. Each order uses eight lookup heads at four points in the language backbone, layers 1, 11, 21 and 31 when numbering from zero.', '腾讯在 <a href="https://huggingface.co/tencent/Hy4.1-flash/commits/main">2026 年 12 月 24 日发布的权重</a>中，给 <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 flash</a> 的 Engram 模块分配了约 635 亿个参数。这个模块按连续两个或三个词元查表。两种长度各用八个查询头，查表位置分布在语言主干的四处，按从零开始的层号计，分别是第 1、11、21、31 层。')}</p>
+      <p>${t('Tencent’s <a href="https://huggingface.co/tencent/Hy4.1-flash/commits/main">December 24, 2026 release</a> of <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 flash</a> assigns roughly 63.5 billion parameters to Engram[@2601.07372]. This component looks up pairs and triples of adjacent tokens. Each order uses eight lookup heads at four points in the language backbone, layers 1, 11, 21 and 31 when numbering from zero.', '腾讯在 <a href="https://huggingface.co/tencent/Hy4.1-flash/commits/main">2026 年 12 月 24 日发布的权重</a>中，给 <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 flash</a> 的 Engram[@2601.07372] 模块分配了约 635 亿个参数。这个模块按连续两个或三个词元查表。两种长度各用八个查询头，查表位置分布在语言主干的四处，按从零开始的层号计，分别是第 1、11、21、31 层。')}</p>
       <figure class="experiment model-lab" id="engram-reader">
         <h3>${t('One word, two histories','一个词，两段历史')}</h3>
         <p>${t('Move between the two instances of “bank”. Which keys stay the same?','试着在两个 bank 之间移动，看看哪些查询内容还相同。')}</p>
@@ -47,7 +47,7 @@ export function render(ctx, post, next) {
         ['Engram',63.5,'63.5B',true],
         [t('DFly2.1 drafter','DFly2.1 草稿模型'),0.85,'0.85B'],
         [t('Vision encoder','视觉编码器'),0.43,'0.43B']
-      ],t('Rounded counts from Tencent’s architecture table. B means one billion parameters. Together they give about 220.28B. The two smallest bars are intentionally shown at the same scale.', '来自腾讯架构表的舍入数值。B 为十亿参数，四项合计约 220.28B。最小的两条也使用同一刻度。'))}
+      ],t('Rounded counts from Tencent’s architecture table. B means one billion parameters. Together they give about 220.28B. The two smallest bars are intentionally shown at the same scale.', '来自腾讯架构表的舍入数值。B 为十亿参数，四项合计约 220.28B。最小的两条也使用同一刻度。') + ' [@hyrepo]')}
       <p>${t('At a position with a full history, the simple count is 4 × 2 × 8 = 64 row lookups. That is 6,144 retrieved numerical components. The model still has its normal attention, projections and experts to run. A count of table reads tells us very little about total computation.', '对一个拥有足够前文的位置，按结构计算是 4 × 2 × 8 = 64 次行查询，共取出 6,144 个数值分量。模型还有注意力、投影和专家网络等计算要做。只数查表次数，看不出总计算量。')}</p>
     </section>
     <section id="insight">

@@ -67,14 +67,14 @@ export function render(ctx, post, next) {
     <section id="question">
       <h2>${t('When did a laptop cross 150?', '笔记本何时跨过 150 分？')}</h2>
       <p>${t('Imagine your coding assistant has to work on a train without a network connection. You have a 48 GB laptop and remember being quite happy with GPT-5. How long did you have to wait for a small open model with a comparable overall score?', '设想你要在一趟没有网络的列车上写代码。手头有台 48 GB 笔记本，印象中 GPT-5 已经够好。要等多久，才有综合得分相当的小型开放权重模型可供选择？')}</p>
-      <p>${t('We took the record holders in <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI’s December 22, 2026 analysis</a>. Its Epoch Capabilities Index, or ECI, put GPT-5 at 150.0 on August 7, 2025. Among open models below 40 billion parameters, Qwen 3.8 27B crossed that threshold on August 14, 2026. That particular wait was 372 days.', '我们取出 <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI 于 2026 年 12 月 22 日发布的分析</a>中的历任纪录保持者。在 Epoch 能力指数 ECI 上，GPT-5 于 2025 年 8 月 7 日达到 150.0 分。在参数量低于 400 亿的开放权重模型中，Qwen 3.8 27B 于 2026 年 8 月 14 日越过这条线。这一次足足等了 372 天。')}</p>
+      <p>${t('We took the record holders in <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI’s December 22, 2026 analysis</a>. Its Epoch Capabilities Index, or ECI[@ecimethod], put GPT-5 at 150.0 on August 7, 2025. Among open models below 40 billion parameters, Qwen 3.8 27B crossed that threshold on August 14, 2026. That particular wait was 372 days.', '我们取出 <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI 于 2026 年 12 月 22 日发布的分析</a>中的历任纪录保持者。在 Epoch 能力指数 ECI[@ecimethod] 上，GPT-5 于 2025 年 8 月 7 日达到 150.0 分。在参数量低于 400 亿的开放权重模型中，Qwen 3.8 27B 于 2026 年 8 月 14 日越过这条线。这一次足足等了 372 天。')}</p>
       <figure class="experiment model-lab" id="record-date" data-scores='${JSON.stringify(releases)}'>
         <h3>${t('Pick a score to beat','设一个达标分数')}</h3>
         <svg id="eci-plot" viewBox="0 0 460 260" role="img" aria-label="${t('Dated ECI records. Both lines rise. The open-weight series trails the overall frontier.', '两条 ECI 纪录阶梯都在上升。小型开放模型落后于整体前沿。')}"></svg>
         ${range('threshold',t('Minimum ECI','最低 ECI 分数'),130,160,150,0.1)}
         <div class="eci-list" aria-live="polite"></div>
         <p id="wait" class="model-answer"></p>
-        <figcaption>${t('Our calculation uses the first published record at or above your score in each series. Blue is the overall frontier. Orange is open weights below 40B. The data end on December 21, 2026. A missing crossing is left open.', '我们分别查找每组首次达到或超过指定分数的纪录。蓝线表示整体前沿，橙线表示低于 400 亿参数的开放模型。记录截至 2026 年 12 月 21 日，没跨过的分数线不外推。')}</figcaption>
+        <figcaption>${t('Our calculation uses the first published record at or above your score in each series. Blue is the overall frontier. Orange is open weights below 40B. The data end on December 21, 2026. A missing crossing is left open.', '我们分别查找每组首次达到或超过指定分数的纪录。蓝线表示整体前沿，橙线表示低于 400 亿参数的开放模型。记录截至 2026 年 12 月 21 日，没跨过的分数线不外推。')} [@epochgap]</figcaption>
       </figure>
       <p>${t('Try 150.7 and then 150.8. That extra tenth excludes Qwen. It moves the next qualifying open model to Inkling 2 Mini in November. The frontier also moves, from GPT-5 to GPT-5 Pro if you started at 150.0. A score threshold can make a smooth improvement in capability feel like a long, uneven wait.', '先试 150.7，再试 150.8。多出的 0.1 分把 Qwen 排除在外，下一款达标的开放模型变成了 11 月的 Inkling 2 Mini。如果从 150.0 开始调，前沿一侧的达标模型也会从 GPT-5 变成 GPT-5 Pro。模型能力逐步提升，等到达标产品的时间却会跳跃式变化。')}</p>
     </section>
@@ -85,13 +85,13 @@ export function render(ctx, post, next) {
         [t('January 2024','2024 年 1 月'),6.3,t('6.3 months','6.3 个月')],
         [t('Period average','区间平均'),11.2,t('11.2 months','11.2 个月')],
         [t('December 2026','2026 年 12 月'),16.2,t('16.2 months','16.2 个月'),true]
-      ],t('Epoch AI reports a 90% confidence interval of 9.8–12.2 months for the period average. The endpoints describe two dates on the fitted trends.', 'Epoch AI 给出的区间平均值的 90% 置信区间为 9.8–12.2 个月。首尾两行描述趋势线上两个日期的差距。'))}
+      ],t('Epoch AI reports a 90% confidence interval of 9.8–12.2 months for the period average. The endpoints describe two dates on the fitted trends.', 'Epoch AI 给出的区间平均值的 90% 置信区间为 9.8–12.2 个月。首尾两行描述趋势线上两个日期的差距。') + ' [@epochgap]')}
       <p>${t('The December 21 refit estimates that frontier records gained about 17.2 points a year while the small open models gained 13.5. Both improved quickly. A buyer who keeps targeting the newest frontier capability can therefore face a longer wait than one who fixes a target today.', '按 12 月 21 日这次重新拟合的结果，前沿纪录每年约涨 17.2 分，小型开放模型每年约涨 13.5 分。两条线都在快速上升。如果买家总是盯着最新的前沿水平，等待时间可能比今天就固定目标更长。')}</p>
     </section>
     <section id="insight">
       <h2>${t('The 48 GB shortcut', '48 GB 这个标签的局限')}</h2>
       <p>${t('Epoch used parameter count as a screen and checked a coding workflow on a 48 GB MacBook Pro with the three top-scoring qualifying models. A 30B checkpoint stored entirely in two-byte weights would need about 60 GB for weights alone. Quantization, available context and runtime buffers matter. You cannot infer a working memory requirement from an ECI score.', 'Epoch 先按参数量筛选，再拿达标范围内得分最高的三个模型，在 48 GB MacBook Pro 上实际试验编程工作流。假如 300 亿个参数都用双字节保存，光权重就要约 60 GB。量化、能留给上下文的空间和运行时缓冲都会影响结果。ECI 分数推不出实际内存要求。')}</p>
-      <p>${t('Task choice matters even more. In a separate point-in-time comparison Epoch found roughly five to seven months for several coding and science tests, against about 28 months on SimpleQA Verified. An offline assistant loses the option of checking a missing fact on the web.', '任务也会改变判断。在另一组针对单个时间点的比较中，Epoch 发现几项编程和科学评测的差距约为五到七个月，SimpleQA Verified 上却约为 28 个月。偏偏在离线时，助手没法上网核实自己不知道的事实。')}</p>
+      <p>${t('Task choice matters even more. In a separate point-in-time comparison Epoch found roughly five to seven months for several coding and science tests, against about 28 months[@epochgap] on SimpleQA Verified[@2509.07968]. An offline assistant loses the option of checking a missing fact on the web.', '任务也会改变判断。在另一组针对单个时间点的比较中，Epoch 发现几项编程和科学评测的差距约为五到七个月，SimpleQA Verified[@2509.07968] 上却约为 28 个月[@epochgap]。偏偏在离线时，助手没法上网核实自己不知道的事实。')}</p>
     </section>
     <section id="takeaway" class="viewpoint">
       <h3>${t('Make the train ride the test', '把列车场景搬进测试')}</h3>

@@ -52,7 +52,7 @@ export function render(ctx, post, next) {
             <tr><th scope="row">${t('Final pipeline','最终流程')}</th>${cell(26,26,'26 / 26')}${cell(34,34,'34 / 34')}</tr>
           </tbody>
         </table>
-        <figcaption>${t('EvidenceQuest §3.3. Bars show the fraction upheld within each cell. The authors deliberately sampled different verdict types. The overall count is not an estimate for an arbitrary mix of submissions.', '据 EvidenceQuest 第 3.3 节。柱长是各格维持原判的比例。作者按判定类型分层抽样，总数不能用来估算任意提交组合的判分准确率。')}</figcaption>
+        <figcaption>${t('EvidenceQuest §3.3. Bars show the fraction upheld within each cell. The authors deliberately sampled different verdict types. The overall count is not an estimate for an arbitrary mix of submissions.', '据 EvidenceQuest 第 3.3 节。柱长是各格维持原判的比例。作者按判定类型分层抽样，总数不能用来估算任意提交组合的判分准确率。')} [@2612.16826]</figcaption>
       </figure>
       <p>${t('Another control freezes 8,977 items so repeated tool calls can see the same evidence. This makes it possible to distinguish a change in the model from a change in the search results. It still leaves our museum question open. Did this particular agent get there for the right reason?', '研究者还固定了 8,977 个条目，让重复调用工具时可以读到相同的证据。这有助于把模型变化和搜索结果变化分开。但回到博物馆的例子，我们仍想知道，这一次智能体究竟沿哪条路径找到了答案？')}</p>
     </section>

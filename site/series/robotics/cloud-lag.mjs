@@ -26,8 +26,8 @@ export function render(ctx, post, next) {
       bars(t('One CRC message in each direction','CRC 一次通信的双向数据量'),[
         [t('Robot to server','机器人到云端'),132],[t('Server to robot','云端到机器人'),1.34,true]
       ],t('Serialized sizes without headers, <a href="https://arxiv.org/html/2612.00984v1#S4.T2">Table II</a>. The upload includes two losslessly compressed images. The return carries a compressed representation.', '序列化后、不含包头的大小，见<a href="https://arxiv.org/html/2612.00984v1#S4.T2">表 II</a>。上传包含两张无损压缩的图像，回传的是压缩表征。'),132,' kB'),
-      ['The server reply is tiny, but each additional query also sends two images uphill. The authors report 91% success on simulated LIBERO-Long at one query per second under both emulated network conditions. Those experiments ran the two sides on separate GPUs. They do not establish the same timing on an embedded board.',
-       '云端回复很小，但每多问一次也得再上传两张图。作者在 LIBERO-Long 仿真里，每秒查询一次，两种模拟网络条件下都报告了 91% 的成功率。评测把两端放在不同 GPU 上，这个结果无法保证嵌入式板卡也有同样的时序。']],
+      ['The server reply is tiny, but each additional query also sends two images uphill. The authors report 91% success on simulated LIBERO-Long[@2306.03310] at one query per second under both emulated network conditions. Those experiments ran the two sides on separate GPUs. They do not establish the same timing on an embedded board.',
+       '云端回复很小，但每多问一次也得再上传两张图。作者在 LIBERO-Long[@2306.03310] 仿真里，每秒查询一次，两种模拟网络条件下都报告了 91% 的成功率。评测把两端放在不同 GPU 上，这个结果无法保证嵌入式板卡也有同样的时序。']],
     ['insight', ['Staleness has two clocks', '旧消息有两只钟'],
       ['A quick bandwidth calculation shows the price of asking more often. With one call per second, the table gives 132 kilobytes per second of outgoing data before headers. With five calls, that becomes 660. Even a magical compressor that erased every reply could not undo the extra 528 kilobytes sent each second. For this setup, changing the camera upload deserves a place in the same experiment as compressing the answer.',
        '粗算带宽就知道多问几次的代价。每秒一次，按表里数字，上行每秒 132 千字节，尚未计包头。每秒五次，就变成 660 千字节。即便有个神奇的压缩器把所有回信都变成零字节，也抵不掉每秒多传的 528 千字节。在这个设置中，怎么上传相机画面，值得和怎么压缩答案一起测。'],

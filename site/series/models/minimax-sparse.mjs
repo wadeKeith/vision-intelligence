@@ -29,7 +29,7 @@ export function render(ctx, post, next) {
         [t('BF16 · training backward','BF16 · 训练反向'),1.54,'1.54×'],
         [t('FP8 · prompt prefill','FP8 · 提示词预填充'),4.48,'4.48×',true],
         [t('FP8 · token decoding','FP8 · 逐词元解码'),8,'8.00×',true]
-      ],t('Figure 13 uses the head configuration of each model. The numerator includes useful attention work, including probability recomputation in the backward pass. Each row has its own MSA baseline.','图 13 采用各模型自己的注意力头配置。有效运算量包括反向传播时重新计算概率的部分。每行分别对照 MSA 在同类工作中的表现。'))}
+      ],t('Figure 13 uses the head configuration of each model. The numerator includes useful attention work, including probability recomputation in the backward pass. Each row has its own MSA baseline.','图 13 采用各模型自己的注意力头配置。有效运算量包括反向传播时重新计算概率的部分。每行分别对照 MSA 在同类工作中的表现。') + ' [@2612.07395]')}
     </section>
     <section id="mechanism">
       <h2>${t('Spend 100 milliseconds', '把 100 毫秒花在哪里？')}</h2>

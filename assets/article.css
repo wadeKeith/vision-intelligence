@@ -54,8 +54,6 @@ summary:hover { color: var(--blue); }
 details[open] summary .icon { transform: rotate(45deg); }
 details[open] { padding-bottom: 24px; }
 details[open] summary { padding-bottom: 9px; }
-.citation { border: 0; font-size: .9em; }
-.citation summary { display: list-item; list-style: revert; padding-block: 0; width: fit-content; }
 pre { margin-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.65 ui-monospace, monospace; background: #f4f7fb; padding: 20px; border-radius: 10px; }
 .more { margin-top: var(--space); border-top: 1px solid var(--line); padding-top: clamp(36px, 4vw, 80px); max-width: 1030px; }
 .more a { display: flex; align-items: center; gap: var(--gap); font-size: clamp(21px, 2.3vw, 36px); font-weight: 600; letter-spacing: -.04em; line-height: 1.22; }
@@ -134,5 +132,40 @@ pre { margin-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14
   .outcomes { gap: 8px; font-size: 14px; }
   .outcomes div { padding: 10px; }
   .outcomes .icon { display: none; }
-  .citation pre { font-size: 12px; }
+  .ref-code pre { font-size: 12px; }
+}
+
+/* Numbered citations and per-article bibliographies */
+:is(.prose,.guide,.guide-head) a.ref-mark:not(.pill) {
+  display: inline; color: var(--blue); font-size: .81em; font-weight: 680; line-height: 1;
+  vertical-align: .18em; padding-inline: .18em; white-space: nowrap; text-decoration: none;
+}
+:is(.prose,.guide,.guide-head) .ref-mark:is(:hover,:target) { text-decoration: underline; background: #dceaff; }
+.ref-pair { display: inline-flex; align-items: center; gap: 3px; }
+.references { font-size: 16px; line-height: 1.7; letter-spacing: 0; min-width: 0; }
+.references .ref-heading { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; justify-content: space-between; }
+.references .ref-heading > a, .ref-return { display: inline-flex; align-items: center; gap: 5px; }
+.references ol { list-style: none; padding: 0; margin: 22px 0 0; }
+.references li { display: grid; grid-template-columns: 3em minmax(0,1fr); padding-block: 23px; border-top: 1px solid var(--line); }
+.references li:target { background: #f3f7fd; box-shadow: 0 0 0 9px #f3f7fd; border-color: transparent; }
+.ref-index { font-weight: 650; color: var(--blue); font-variant-numeric: tabular-nums; }
+.references .ref-desc { font-size: 16px; margin: 0; line-height: 1.68; overflow-wrap: anywhere; color: #304154; text-wrap: pretty; }
+:is(.prose,.guide) .references a { color: var(--blue); text-underline-offset: .18em; }
+:is(.prose,.guide) .references a.ref-title { font-weight: 650; color: var(--ink); text-decoration: none; }
+:is(.prose,.guide) .references a:hover { text-decoration: underline; }
+.ref-heading > a, .ref-links, .ref-code summary { font-size: 14px; font-weight: 620; }
+.ref-links { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin: 12px 0 4px; color: var(--muted); }
+.ref-links .icon { width: 1em; height: 1em; }
+.references .ref-code { border: none; padding: 0; }
+.references .ref-code summary { display: list-item; list-style: disclosure-closed; padding: 5px 0; width: fit-content; }
+.references .ref-code[open] summary { list-style: disclosure-open; }
+.ref-code pre { margin: 6px 0 12px; max-height: 18rem; overflow: auto; word-break: break-word; user-select: all; }
+@media (max-width:600px) {
+  .references li { grid-template-columns: 2.4em minmax(0,1fr); font-size: 15px; }
+  .references .ref-desc { font-size: 15px; }
+  .ref-links { gap: 6px 12px; }
+}
+@media print {
+  .references li { break-inside: avoid; }
+  .ref-code, .ref-return, .ref-heading > a { display: none !important; }
 }

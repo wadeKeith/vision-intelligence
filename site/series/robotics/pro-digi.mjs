@@ -27,7 +27,7 @@ export function render(ctx, post, next) {
       bars(t('Change one part of the setup', '一次改变一项设置'),[
         [t('Medium effort','中等推理强度'),113],[t('No preparation','省去预备阶段'),91,true],[t('Fixed waist','固定腰部'),69,true],
         [t('High effort','高推理强度'),114]
-      ],t('Tasks solved out of 120. Each intervention starts from the same reference configuration. The effects cannot be added together.', '120 项任务中完成的数量。每次干预都从同一个参考配置出发，几行的影响不能直接相加。'),120,'')],
+      ],t('Tasks solved out of 120. Each intervention starts from the same reference configuration. The effects cannot be added together.', '120 项任务中完成的数量。每次干预都从同一个参考配置出发，几行的影响不能直接相加。') + ' [@2612.41434]',120,'')],
     ['insight', ['A slower robot may be stuck', '等得更久，可能是卡住了'],
       ['Locking the waist cuts the solved count by 44 and takes median waiting past ten minutes. The median decision count goes from 12.5 to 28. We suspect some long deliberations are the visible trace of a bad physical option set. A model can keep proposing approaches to a corner that its fingers simply cannot reach from here.',
        '固定腰部后少解了 44 项，等待中位数超过十分钟，决策次数中位数从 12.5 增到 28。我们怀疑，某些漫长的思考是因为身体能做的选择太少。模型可以不断建议怎样靠近那个角，可是从这个位置伸出手指，始终差一点。'],

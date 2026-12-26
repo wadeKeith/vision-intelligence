@@ -11,8 +11,10 @@ export function render(ctx, post, next) {
     ['clock', ['Whose stopwatch is running?', '秒表在给谁计时'],
       ['Imagine a laundry basket with ten towels. Your robot folds five, then gets stuck on a corner. If the towels count equally, that is 50% progress and zero complete baskets. Now suppose an expert, operating the same machine remotely, could fold the entire basket in seven minutes. Which part of that story tells you how long the robot ran by itself?',
        '想象一只洗衣篮里有十条毛巾。机器人叠好五条，在第六条的边角处卡住了。每条等权就是完成了一半，整篮交付数却是零。再假设专家遥控同一台设备，七分钟能叠完这篮衣服。这个故事讲到哪里，告诉了你机器人独自运行了多久？'],
-      ['None of it. In its <a href="https://www.pi.website/blog/pi1">December 16 report on π1</a>, Physical Intelligence estimates progress as a function of task duration. That duration comes from an expert teleoperator. The team reads off the duration where the fitted progress curve reaches 50%. The resulting estimates are eight seconds for π₀.₅, 39 seconds for π₀.₇ and just under seven minutes for π₁.',
-       '哪里都没有。Physical Intelligence 在 <a href="https://www.pi.website/blog/pi1">12 月 16 日的 π1 报告</a>里，用任务时长拟合模型的完成进度。任务时长取自专家遥操作，再读出拟合曲线达到 50% 进度时对应的时长。π₀.₅ 约八秒，π₀.₇ 约 39 秒，π₁ 则接近七分钟。'],
+      ['None of it. In its <a href="https://www.pi.website/blog/pi1">December 16 blog post on π1</a>, Physical Intelligence estimates progress as a function of task duration. That duration comes from an expert teleoperator. Following the idea of a human-time horizon in software evaluation[@metr2025], the blog reads off the duration where fitted progress reaches 50%. The resulting estimates are eight seconds for π₀.₅, 39 seconds for π₀.₇ and just under seven minutes for π₁.',
+       '哪里都没有。Physical Intelligence 在 <a href="https://www.pi.website/blog/pi1">12 月 16 日的 π1 博客</a>里，用任务时长拟合模型的完成进度。任务时长取自专家遥操作，借用了软件任务评测中以人类用时衡量难度的思路[@metr2025]。博客读出拟合曲线达到 50% 进度时对应的时长。π₀.₅ 约八秒，π₀.₇ 约 39 秒，π₁ 则接近七分钟。'],
+      ['One detail matters here. The blog describes the 50% point on a fitted progress curve. The <a href="https://www.pi.website/download/pi1.pdf#page=8">technical report, p. 8</a> defines the horizon through a 50% chance of completing more than half the steps. A robot that always folds exactly five of ten towels averages 50% progress but never clears that second threshold. This towel count is just an illustration. The evaluation does not extend task duration by repeating one action. Our chart follows the blog’s wording.',
+       '这里要分清两种口径。博客取进度拟合曲线的 50% 交点。<a href="https://www.pi.website/download/pi1.pdf#page=8">技术报告第 8 页</a>则看完成超过一半步骤的概率何时达到 50%。假如机器人每次都恰好叠完十条毛巾中的五条，平均进度就是 50%，却从未超过一半。毛巾数量只用来解释两种门槛。正式评测不会靠重复同一动作来延长参照时长。下面的示意图采用博客的表述。'],
       lab(t('Keep the robot’s work fixed','保持机器人表现不变'),`
         <p>${t('Move the speed slider. Every blue dot keeps the same height. Then ask for a different amount of work to be finished.', '先改专家速度。每个蓝点的高度都不变。再换一条对工作完成度的要求。')}</p>
         <svg viewBox="0 0 480 280" class="field-scene" id="horizon-plot" aria-hidden="true"></svg>
@@ -28,7 +30,7 @@ export function render(ctx, post, next) {
       bars(t('Prompts with a similar request in training','训练中出现过语义相似请求的比例'),[
         [t('8–30 seconds','8–30 秒'),49],[t('30–60 seconds','30–60 秒'),21],
         [t('1–2.5 minutes','1–2.5 分钟'),3],[t('2.5–32 minutes','2.5–32 分钟'),0]
-      ], t('Four duration groups from the π1 report’s post-hoc prompt check. Similarity was assessed at the instruction level. Familiar objects or movements may still recur in a novel request.', 'π1 报告按时长分成四组，事后检查指令相似性。一条新指令里仍然可能出现熟悉的物体或动作。'))],
+      ], t('Four duration groups from the π1 report’s post-hoc prompt check. Similarity was assessed at the instruction level. Familiar objects or movements may still recur in a novel request.', 'π1 报告按时长分成四组，事后检查指令相似性。一条新指令里仍然可能出现熟悉的物体或动作。') + ' [@piwebsite][@pireport]')],
     ['insight', ['Two difficulties on one axis', '横轴上挤了两种困难'],
       ['Try moving the progress line from 50% to 75% at the original speed. The crossing now sits at three minutes. That shift describes a more demanding standard for partial work. It gives no information about how many baskets left the room completely finished, which would require a separate count of completed jobs.',
        '保持原始速度，把进度线从 50% 提到 75%。交点现在落在三分钟处。这反映的是对部分完成提出了更高要求。究竟有几篮全部叠完送出房间，仍然得单独清点。'],

@@ -35,7 +35,7 @@ export function render(ctx, post, next) {
       <h2>${t('History can compete with a fresh view','旧画面也会干扰当前判断')}</h2>
       <p>${t('The <a href="https://arxiv.org/abs/2612.26075">StreamDuo paper</a> of December 16, 2026 studies a tension in streaming video understanding. Old visual inputs can supply missing evidence and distract a model from current details. The authors train a student using complementary supervision. One teacher sees compact descriptions of the past. The other focuses on recent frames. A routing rule considers which source has useful evidence for the question.', '2026 年 12 月 16 日发布的 <a href="https://arxiv.org/abs/2612.26075">StreamDuo 论文</a>讨论视频流理解中的一个矛盾。旧画面既能补充缺失证据，也可能分散模型对当前细节的注意力。作者用两路互补监督训练学生模型。一路教师读取概括过去的简短描述，另一路关注最近画面，再根据哪一路掌握答题证据来选择监督信号。')}</p>
       <figure class="experiment v-chart">
-        <h3>${t('OVO-Bench accuracy on the 8B backbone','8B 骨干的 OVO-Bench 准确率')}</h3>
+        <h3>${t('OVO-Bench[@2501.05510] accuracy on the 8B backbone','8B 骨干的 OVO-Bench[@2501.05510] 准确率')}</h3>
         ${paired([[t('Recent frames','近期画面'),67.12,67.92],[t('Add older frames','增加旧画面'),64.49,66.71],[t('Add captions','增加历史描述'),71.77,74.51]],[t('Training-free (%)','未经额外训练（%）'),t('Duo supervision (%)','双教师监督（%）')],100)}
         <figcaption>${t('Qwen3-VL-8B results from','选取 Qwen3-VL-8B 的结果，见')} <a href="https://arxiv.org/pdf/2612.26075#page=9">${t('Table 3','表 3')}</a>${t('. Each row is a different inference input. The two bars in a row differ in training.', '。不同行改变推理输入，同一行的两根柱子改变训练方式。')}</figcaption>
       </figure>

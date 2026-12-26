@@ -35,7 +35,7 @@ export function render(ctx, post, next) {
         </div>
         <div class="ag-ends"><span>−1.8</span><span>0</span><span>+1.8</span></div>
         ${result}
-        <figcaption>${t('Equations 6–7 with illustrative inputs. The correction has assessment +0.8 and diversity 0.5. Bars show shaped advantages before the policy update. Actual parameter changes also depend on token probabilities and clipping.', '按论文公式 6 和 7 计算，输入为示例。纠正步骤的评价固定为 +0.8，差异为 0.5。柱子表示策略更新前的优势信号。实际参数变化还取决于词元概率和裁剪。')}</figcaption>
+        <figcaption>${t('Equations 6–7 with illustrative inputs. The correction has assessment +0.8 and diversity 0.5. Bars show shaped advantages before the policy update. Actual parameter changes also depend on token probabilities and clipping.', '按论文公式 6 和 7 计算，输入为示例。纠正步骤的评价固定为 +0.8，差异为 0.5。柱子表示策略更新前的优势信号。实际参数变化还取决于词元概率和裁剪。')} [@2612.38171]</figcaption>
       </figure>
       <p>${t('To reproduce a bar, multiply the shared advantage by the label weight, the absolute assessment and a factor of 1 + 0.2 times the diversity score. The label weight is 1.5 for a critical error and 1.3 for recovery. With four attempts, two equally common choices yield a normalized action entropy of 0.5.', '复算一根柱子，需要将共享优势乘以类别权重、评价绝对值以及系数（1 + 0.2 × 动作差异分数）。关键错误的类别权重是 1.5，补救动作是 1.3。若四次尝试在同一步选了两种动作、各出现两次，归一化动作熵就是 0.5。')}</p>
       <p>${t('Now choose a positive outcome and raise the error magnitude to one. The error can receive a larger positive signal than its repair. Calling this a penalty for every bad move would get the sign wrong. A judge looking back also sees information that the agent lacked at the moment of choice.', '现在选高于平均水平，把错误评价的绝对值调到一。错误步骤得到的正向信号甚至可能超过补救动作。把它解释为每走错一步就受罚，会把正负号弄反。回头看轨迹的判分器还拥有智能体决策当时没有的信息。')}</p>
@@ -46,7 +46,7 @@ export function render(ctx, post, next) {
       <figure class="ag">
         <h3>${t('How many of eight examples came from successful runs?', '八个案例里有几个来自成功轨迹？')}</h3>
         ${bars([[t('0 successes','0 个'),64.7],[t('2 successes','2 个'),68],[t('4 successes','4 个'),72,'sea'],[t('6 successes','6 个'),71],[t('8 successes','8 个'),66.7]])}
-        <figcaption>${t('VIVID Table 2. Qwen3-4B, mean pass@1 over AppWorld, ALFWorld and Sokoban. The quotas refer to the outcome of the source trajectory, not the quality of the retrieved step.', '据 VIVID 表 2。Qwen3-4B 在 AppWorld、ALFWorld 和 Sokoban 上的单次通过率等权平均。配额按样本所在轨迹的最终结果划分，不能直接当成每一步的质量。')}</figcaption>
+        <figcaption>${t('VIVID Table 2. Qwen3-4B, mean pass@1 over AppWorld[@2407.18901], ALFWorld[@2010.03768] and Sokoban. The quotas refer to the outcome of the source trajectory, not the quality of the retrieved step.', '据 VIVID 表 2。Qwen3-4B 在 AppWorld[@2407.18901]、ALFWorld[@2010.03768] 和 Sokoban 上的单次通过率等权平均。配额按样本所在轨迹的最终结果划分，不能直接当成每一步的质量。')} [@2612.38171]</figcaption>
       </figure>
       <p>${t('Replacing half the successful examples with examples from unsuccessful attempts raises the reported mean by 5.3 points. The gap between four and six successful examples is just one point, around the seed variation the paper reports across configurations. There is more reason to try a mixed pool than to insist on an exact split.', '把一半来自成功轨迹的案例换成未成功轨迹中的案例，报告均值上升 5.3 个百分点。保留四个和六个成功案例之间只差一个百分点，与论文跨配置报告的种子波动量级接近。相比坚守精确比例，更有理由先试一下混合样本池。')}</p>
     </section>

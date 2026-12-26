@@ -40,7 +40,7 @@ export function render(ctx, post, next) {
       <figure class="experiment v-chart">
         <h3>${t('Same examples, different inputs','样本相同，输入不同')}</h3>
         ${paired([['0.9B',55.8,59.1],['3B',58.3,62.3],['5B',59.2,64.6],['9B',60.1,64.1],['35B-A3B',61.3,65.7]],[t('Frames only','仅画面'),t('Frames with audio','画面加声音')],100)}
-        <figcaption>${t('Author-reported averages for the 12 matched MVEB tasks in','原文')} <a href="https://arxiv.org/pdf/2612.15097#page=11">${t('Table 6','表 6')}</a>${t('. Scores combine several task metrics. The two toy rules above are ours.', ' 中 12 项 MVEB 配对任务的平均分，汇总了多种任务指标。上面的两条教学规则由 VI-Lab 设计。')}</figcaption>
+        <figcaption>${t('Author-reported averages for the 12 matched MVEB[@2606.14958] tasks in','原文')} <a href="https://arxiv.org/pdf/2612.15097#page=11">${t('Table 6','表 6')}</a>${t('. Scores combine several task metrics. The two toy rules above are ours.', ' 中 12 项 MVEB[@2606.14958] 配对任务的平均分，汇总了多种任务指标。上面的两条教学规则由 VI-Lab 设计。')}</figcaption>
       </figure>
       <p>${t('On the matched subset, adding audio helps every model on average. For the 5B model, retrieval rises from 66.8 to 76.5 while clustering slips from 29.6 to 29.1. A collection organized by recording environment might benefit from street noise. A collection organized by the visible vehicle might suffer from the same cue.', '在配对子集上，加入声音后所有规模的模型平均分都有提高。以 5B 为例，检索从 66.8 升至 76.5，聚类却从 29.6 略降至 29.1。如果按录制环境整理素材，街道噪声可能有帮助。要按车的外观归类，同一条线索反而可能让人分心。')}</p>
     </section>

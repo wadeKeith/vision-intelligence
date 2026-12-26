@@ -38,7 +38,7 @@ export function render(ctx, post, next) {
        '更大范围的结果也值得认真看。114 项仿真任务里，W-WAM 赢下 62 项、打平 20 项。再想想新店开业第一天，最可能冒出来的变化是什么？同事换了种说法，还是原本空白的墙面贴满了海报？'],
       `<figure class="evidence"><h3>${t('W-WAM minus Q-VLA, in percentage points','W-WAM 减去 Q-VLA，单位为百分点')}</h3>
       ${shifts.map(([label,a,b]) => `<div class="wam-diff"><span>${label}</span><i aria-hidden="true"><i style="left:${50+Math.min(0,a-b)}%;width:${Math.abs(a-b)}%" class="${a>b?'positive':'negative'}"></i></i><b>${a>b?'+':''}${(a-b).toFixed(2)}</b></div>`).join('')}
-      <figcaption>${t('LIBERO-Plus simulation, <a href="https://arxiv.org/html/2612.41454v1#S4.T4">Table 4</a>. The center line is a tie. Positive gaps favor W-WAM.', 'LIBERO-Plus 仿真，见<a href="https://arxiv.org/html/2612.41454v1#S4.T4">表 4</a>。中线表示平局，正值代表 W-WAM 领先。')}</figcaption></figure>`],
+      <figcaption>${t('LIBERO-Plus[@2510.13626] simulation, <a href="https://arxiv.org/html/2612.41454v1#S4.T4">Table 4</a>. The center line is a tie. Positive gaps favor W-WAM.', 'LIBERO-Plus[@2510.13626] 仿真，见<a href="https://arxiv.org/html/2612.41454v1#S4.T4">表 4</a>。中线表示平局，正值代表 W-WAM 领先。')}</figcaption></figure>`],
     ['insight', ['The invisible bet in a mean', '均值里藏着怎样的押注'],
       ['Our reading of these two figures is that choosing a model commits you to a forecast about the work. Even the word “robust” hides one. Language changes and background changes pull the gap almost forty points in opposite directions. A store with one script and many seasonal displays might care much more about the latter.',
        '我们从这两张图读到的是，选择模型的同时，你也给未来的工作做了预测。连“鲁棒”这个词里也藏着一份预测。改语言和换背景把差距拉向了相反的方向，两边的幅度都在四十个百分点上下。一家话术固定、橱窗常换的店，大约更担心后者。'],

@@ -30,7 +30,7 @@ export function render(ctx, post, next) {
       bars(t('Passes on 20 heavy-can starts','20 次重罐试验中通过的次数'), [
         [t('Touch intact (D)','保留触觉 D'),6], [t('Same weights, masked (C)','相同权重，遮蔽触觉 C'),0],
         [t('Trained without touch (B)','无触觉训练 B'),4,true]
-      ], t('One O6 hand setup. These are three conditions from the local test. The green bar changes the training recipe.', '同一套 O6 手部设置，取自本地实验的三个条件。绿色一行改变了训练方式。'),20,' / 20'),
+      ], t('One O6 hand setup. These are three conditions from the local test. The green bar changes the training recipe.', '同一套 O6 手部设置，取自本地实验的三个条件。绿色一行改变了训练方式。') + ' [@2612.38303]',20,' / 20'),
       ['A broken sensor and a design that never included one are different experiments. The latter gets time to learn what its remaining signals mean. Four passes for the controller trained without touch are enough to puncture a tempting claim that this setup is physically impossible without fingertip input.',
        '传感器突然坏掉，和设计之初就没装这个传感器，是两个实验。后者有时间学会如何使用剩下的信号。无触觉训练的控制器做成了四次，足以戳破一个很有诱惑力的推论，那就是在这个设定里没有指尖信号就绝无可能做成。']],
     ['insight', ['A shortcut has a timestamp', '捷径也有时间戳'],

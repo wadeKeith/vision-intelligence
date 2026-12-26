@@ -102,7 +102,7 @@ export function render(ctx, post, next) {
         </div>
         <figcaption>${t('Each bar shows the export’s score minus the reference in points. The two ends of the scale adjust to the largest gap in the selected comparison. Each benchmark has one vote in the mean. The authors evaluated 12,034 examples per export across seven multimodal and two text-only benchmarks, without retries.', '每条柱表示导出模型得分减去参照得分，单位为分。坐标轴按当前比较中最大的绝对分差调整。九项评测在均分中权重相同。作者对每个模型评估 12,034 道题，覆盖七项多模态和两项纯文本评测，不重试。')} <a href="${paper}#S4.T1">${t('Table 1','表 1')}</a> · <a href="${paper}#A2.T4">${t('Table S4','表 S4')}</a> · <a href="${paper}#A5.T20">${t('Table S20','表 S20')}</a></figcaption>
       </figure>
-      <p>${t('Against the frozen teacher, M128 drops 8.89 points on MMMU and 6.86 on ChartX QA, yet gains 2.02 on GPQA Diamond. The mean loses 2.14 points. The last decimal can distract from how differently these tasks responded.', '相比冻结教师，M128 在 MMMU 上少了 8.89 分，在 ChartX QA 上少了 6.86 分，GPQA Diamond 却高了 2.02 分。合起来看，均分只降了 2.14 分。盯着小数点后的保留率，容易忽视不同任务的差异。')}</p>
+      <p>${t('Against the frozen teacher, M128 drops 8.89 points on MMMU[@2311.16502] and 6.86 on ChartX QA[@2402.12185], yet gains 2.02 on GPQA Diamond[@2311.12022]. The mean loses 2.14 points. The last decimal can distract from how differently these tasks responded.', '相比冻结教师，M128 在 MMMU[@2311.16502] 上少了 8.89 分，在 ChartX QA[@2402.12185] 上少了 6.86 分，GPQA Diamond[@2311.12022] 却高了 2.02 分。合起来看，均分只降了 2.14 分。盯着小数点后的保留率，容易忽视不同任务的差异。')}</p>
       <details class="aside-note" id="nm-source">
         <summary>${t('Inspect the reported scores','查看论文报告的分数')} ${icon('plus')}</summary>
         <div class="nm-table" tabindex="0" role="region" aria-label="${t('Benchmark scores, scroll horizontally', '各项评测分数，可横向滚动')}">

@@ -60,7 +60,7 @@ function mix(t) {
       <strong id="lb-lead"></strong>
       <span id="lb-break"></span>
     </div>
-    <figcaption>${t('The solid cursor marks your choice. The dotted line marks the tie. AutomationBench 1.5 gets the remaining weight. Try switching tests at 50%.', '实线是你选的权重，虚线是两者打平的位置。剩余权重给 AutomationBench 1.5。把编程权重设为 50%，再换一套编程测试。')}</figcaption>
+    <figcaption>${t('The solid cursor marks your choice. The dotted line marks the tie. AutomationBench 1.5 gets the remaining weight. Try switching tests at 50%.', '实线是你选的权重，虚线是两者打平的位置。剩余权重给 AutomationBench 1.5。把编程权重设为 50%，再换一套编程测试。')} [@claudecard]</figcaption>
   </figure>`
 }
 
@@ -81,7 +81,7 @@ function field(t) {
     <label class="lb-range" for="lb-quality">${t('Performance weight', '成绩权重')} <output for="lb-quality">70%</output></label>
     <input id="lb-quality" type="range" min="0" max="100" step="10" value="70">
     <div class="lb-call" id="lb-result" aria-live="polite"></div>
-    <figcaption>${t('Each row lists the macro score and cost per scored attempt. Bars show their contributions to the index. We recalculate point estimates for the entries shown using rounded public inputs, so hundredths may differ from the release notes.', '每行列出宏平均成绩和每次计分尝试的成本。条形长度表示两项各自贡献的分数。这里仅比较图中的选手，使用公开的舍入数据重算点估计，与更新日志可能有细微的舍入差异。')}</figcaption>
+    <figcaption>${t('Each row lists the macro score and cost per scored attempt. Bars show their contributions to the index. We recalculate point estimates for the entries shown using rounded public inputs, so hundredths may differ from the release notes.', '每行列出宏平均成绩和每次计分尝试的成本。条形长度表示两项各自贡献的分数。这里仅比较图中的选手，使用公开的舍入数据重算点估计，与更新日志可能有细微的舍入差异。')} [@harnessdata][@harnesscode]</figcaption>
   </figure>`
 }
 
@@ -99,7 +99,7 @@ export function render(ctx, post, next) {
       <p>${t('On Monday morning, your team needs an agent to fix a bug in a large codebase. By lunch, the same agent has to update a spreadsheet and notify a customer. You care equally about both jobs. Which model do you choose?', '周一上午，团队要让智能体修复大型代码库里的一个缺陷。午饭前，它还得更新表格，通知客户。两件事同样重要，你选哪个模型？')}</p>
       <p>${t('On December 21, 2026, <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic released Claude Opus 5.6 and Sonnet 5.6</a>. In its comparison table, Opus leads Gemini 4 Neon by 11.4 points on FrontierCode 2.0 Main. Gemini leads by 8 on AutomationBench 1.5. Split the weight evenly, and Opus wins by 1.7 points.', '2026 年 12 月 21 日，<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6</a>。在它给出的对比表中，Opus 在 FrontierCode 2.0 Main 上领先 Gemini 4 Neon 11.4 分，Gemini 在 AutomationBench 1.5 上反超 8 分。各占一半，Opus 领先 1.7 分。')}</p>
       ${mix(t)}
-      <p>${t('Keep the 50–50 split and switch to Terminal-Bench 4.1. Opus still wins the coding test, but its lead shrinks to 7.8 points. The same 8-point workflow deficit now tips the result. <strong>Gemini edges ahead, 68.1 to 68.0.</strong>', '权重仍然五五开，编程测试换成 Terminal-Bench 4.1。Opus 在编程上依然领先，但优势缩小到 7.8 分。这次没能抵消业务流程上的 8 分劣势。<strong>Gemini 以 68.1 比 68.0 反超。</strong>')}</p>
+      <p>${t('Keep the 50–50 split and switch to Terminal-Bench 4.1[@terminalbench]. Opus still wins the coding test, but its lead shrinks to 7.8 points. The same 8-point workflow deficit now tips the result. <strong>Gemini edges ahead, 68.1 to 68.0.</strong>', '权重仍然五五开，编程测试换成 Terminal-Bench 4.1[@terminalbench]。Opus 在编程上依然领先，但优势缩小到 7.8 分。这次没能抵消业务流程上的 8 分劣势。<strong>Gemini 以 68.1 比 68.0 反超。</strong>')}</p>
       <details class="aside-note lb-data" id="lb-inputs">
         <summary>${t('Check the inputs and the arithmetic', '核对原始分数和计算过程')} ${icon('plus')}</summary>
         <table>

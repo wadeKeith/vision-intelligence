@@ -21,7 +21,7 @@ export function render(ctx, post, next) {
         <div id="web-pair">${pick('run-a','A',0)}${pick('run-b','B',6)}</div>
         <div id="recipe"></div>
         <div class="choices"><button id="video-match">${t('Compare viewpoints','比较视角')}</button><button id="replay-match">${t('Compare replay','比较回放')}</button><button id="mix-match">${t('Compare RSI','比较 RSI')}</button></div>`,
-        t('All seven rows are from <a href="https://arxiv.org/html/2612.25745v1#S5.T2">Table 2</a>. The score is mean success across 50 simulated RoboTwin 2.0 C2R tasks. Replay mixes the corresponding video source back into the middle stage.', '七种配置均取自<a href="https://arxiv.org/html/2612.25745v1#S5.T2">表 2</a>。分数是 RoboTwin 2.0 C2R 的 50 项仿真任务平均成功率。回放指在中段训练时重新混入相应来源的视频数据。')),
+        t('All seven rows are from <a href="https://arxiv.org/html/2612.25745v1#S5.T2">Table 2</a>. The score is mean success across 50 simulated RoboTwin 2.0[@2506.18088] C2R tasks. Replay mixes the corresponding video source back into the middle stage.', '七种配置均取自<a href="https://arxiv.org/html/2612.25745v1#S5.T2">表 2</a>。分数是 RoboTwin 2.0[@2506.18088] C2R 的 50 项仿真任务平均成功率。回放指在中段训练时重新混入相应来源的视频数据。')),
       ['Scratch to full is a jump of 37.42 percentage points. Swap the first-person subset for the full video mix with the middle stage and replay enabled, leaving RSI off in both runs. The difference is 7.96 points. Even here, corpus size, contents and the source of replay move with the camera angle. An equal-hours swap would be an informative next test.',
        '从头训练到完整方案相差 37.42 个百分点。两边都保留中段训练和回放，都关掉 RSI，只把第一人称子集换成混合视角全集，差距就变成 7.96 个百分点。即便如此，语料规模、内容和回放来源也跟着视角一起变了。下一步值得做一次等时长的替换。']],
     ['insight', ['Which skill traveled?', '到底迁移了哪种能力'],

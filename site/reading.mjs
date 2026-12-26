@@ -1,7 +1,7 @@
 // Count published prose and captions, without counting widget data or SVG labels.
 export function readingMinutes(lead, body) {
   const blocks = [...body.matchAll(/<(p|h[2-4]|figcaption|li|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/g)]
-  const text = [lead, ...blocks.map(match => match[2])].join(' ').replace(/<[^>]+>|&#?\w+;/g, ' ')
+  const text = [lead, ...blocks.map(match => match[2])].join(' ').replace(/<[^>]+>|&#?\w+;|\[@[\w.-]+\]/g, ' ')
   const han = text.match(/\p{Script=Han}/gu)?.length || 0
   const words = text.replace(/\p{Script=Han}/gu, ' ').match(/[\p{L}\p{N}]+(?:['’‑.-][\p{L}\p{N}]+)*/gu)?.length || 0
   const figures = body.match(/<figure\b/g)?.length || 0

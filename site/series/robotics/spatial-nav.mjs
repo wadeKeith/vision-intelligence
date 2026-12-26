@@ -29,7 +29,7 @@ export function render(ctx, post, next) {
         [t('No active scans','不主动观察'),61.8,true],
         [t('Ignore turn cost','忽略旋转代价'),56.7,true],
         [t('Full policy','完整策略'),70.1]
-      ],t('HM3D success, <a href="https://arxiv.org/html/2612.08660v1#S4.T2">Table 2</a>. Ignoring cost changes the choice of scans. The environment still charges actions for them.', 'HM3D 成功率，见<a href="https://arxiv.org/html/2612.08660v1#S4.T2">表 2</a>。忽略代价改变了观察决策，环境仍然会扣掉行动次数。'))],
+      ],t('HM3D[@2109.08238] success, <a href="https://arxiv.org/html/2612.08660v1#S4.T2">Table 2</a>. Ignoring cost changes the choice of scans. The environment still charges actions for them.', 'HM3D[@2109.08238] 成功率，见<a href="https://arxiv.org/html/2612.08660v1#S4.T2">表 2</a>。忽略代价改变了观察决策，环境仍然会扣掉行动次数。'))],
     ['insight', ['The price of curiosity', '好奇心要花几步'],
       ['Try this route in the puzzle. Look into C, walk right, check D, then turn back through C to check B and A in order. Four moves and four looks guarantee a find, even if the mug sits in the last room. Spend just one extra action checking C on the return and the guarantee disappears. You will reach A with no budget left to look in. The map can be complete even when the search is unfinished.',
        '在谜题里试这条路线。先看 C，向右走，查 D，再经过 C 折返，依次查 B 和 A。四次移动加四次观察，即使杯子在最后一间也一定能找到。回程多花一次机会再查 C，这个保证就没了。你会走到 A 门口，却没有机会往里看。地图能画全，搜索仍然没做完。'],

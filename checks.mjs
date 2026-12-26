@@ -15,9 +15,41 @@ assert.equal(readingMinutes('', `<p>${'word '.repeat(150)}</p><figure><svg><text
 const text = file => readFileSync('dist/' + file, 'utf8')
 const pages = [...text('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
 assert.equal(new Set(pages).size, pages.length, 'Duplicate page in sitemap')
+const library = new Set(text('references/vi-lab.bib').trim().split('\n\n'))
+
+function checkReferences(html, page) {
+  assert(!html.includes('[@'), `Unresolved citation on ${page}`)
+  const [article, list] = html.split('<section id="references"')
+  assert(list, `Missing references on ${page}`)
+  const markers = [...article.matchAll(/class="ref-mark" id="cite-(\d+)-(\d+)" href="#ref-(\d+)"/g)]
+  const items = [...list.matchAll(/<li id="ref-(\d+)" data-key="([^"]+)">/g)]
+  assert(items.length > 0, page)
+  assert.equal(new Set(items.map(m => m[2])).size, items.length, page)
+  const order = [...new Set(markers.map(m => m[1]))]
+  assert.deepEqual(order, items.map((_,i) => String(i+1)), `Citation order on ${page}`)
+  for (const [,n,,target] of markers) assert.equal(n, target, page)
+  for (const [i, [,n]] of items.entries()) {
+    assert.equal(Number(n), i+1, page)
+    assert(article.includes(`id="cite-${n}-1"`) && list.includes(`href="#cite-${n}-1"`), page)
+  }
+  const file = list.match(/href="[^"]*?(references\/[^"]+\.bib)" download/)?.[1]
+  assert(file, `No BibTeX download on ${page}`)
+  const bib = text(file)
+  for (const record of bib.trim().split('\n\n')) {
+    assert(library.has(record), `Reference missing from site library for ${page}`)
+    assert(record.includes('  author = {') && record.includes('  title = {') && record.includes('  url = {https://'), file)
+    assert(!record.includes('undefined'), file)
+  }
+  const keys = [...bib.matchAll(/^@\w+\{([^,]+),/gm)].map(m => m[1])
+  assert.deepEqual(keys, items.map(m => m[2]), `BibTeX entries on ${page}`)
+  const embedded = [...list.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)].map(m =>
+    m[1].replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'))
+  assert.equal(embedded.join('\n\n') + '\n', bib, `Inline BibTeX on ${page}`)
+}
 
 for (const page of pages) {
   const html = text(page.slice(base.length) + 'index.html')
+  if (/^(zh\/)?(blog\/|topics\/jepa\/)/.test(page.slice(base.length))) checkReferences(html, page)
   const other = page.startsWith(base + 'zh/') ? page.replace(base + 'zh/', base) : page.replace(base, base + 'zh/')
   assert(pages.includes(other) && html.includes(`href="${other}"`), `Missing translation for ${page}`)
   assert.equal(html.match(/<h1\b/g)?.length, 1, page)

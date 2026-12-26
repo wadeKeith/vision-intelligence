@@ -194,7 +194,8 @@
 .thread time::after { position: absolute; top: 32px; left: 130px; width: 11px; height: 11px; border-radius: 50%; content: ""; background: var(--blue); box-shadow: 0 0 0 4px white; }
 .thread h3, .study-note h3, .evidence-notes h3 { font-size: clamp(22px, 2vw, 30px); letter-spacing: -.035em; }
 .thread p, .study-note p, .evidence-notes p { margin: 10px 0; font-size: .98em; color: #344254; max-width: 75ch; }
-.sources { display: flex; flex-wrap: wrap; gap: 7px 21px; font-size: 15px; font-weight: 580; }
+.sources { font-size: 15px; font-weight: 580; line-height: 2; }
+.sources .ref-mark:not(:last-child) { margin-right: 16px; }
 .sources a:hover { text-decoration-thickness: 2px; }
 .guide .viewpoint { margin-bottom: 0; }
 .guide .viewpoint p + p { margin-top: 12px; }

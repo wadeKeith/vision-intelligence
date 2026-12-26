@@ -118,13 +118,19 @@ film.addEventListener('timeupdate', () => {
   }
 })
 
-const notes = [...document.querySelectorAll('details')]
+const notes = [...document.querySelectorAll('details:not(.ref-code)')]
 function openNote() {
   const note = notes.find(el => el.id && '#' + el.id === location.hash)
   if (note) note.open = true
+  const marker = document.getElementById(location.hash.slice(1))
+  if (!marker?.matches('.ref-mark')) return
+  const parent = marker.closest('details')
+  if (parent) parent.open = true
+  const index = [...studies].indexOf(marker.closest('.variant'))
+  if (index >= 0) selectStudy(tabs[index])
+  if (parent || index >= 0) marker.scrollIntoView({behavior:'instant'})
 }
 window.addEventListener('hashchange', openNote)
-openNote()
 onLanguageSwitch('jepa-guide', () => ({
   study: [...tabs].findIndex(tab => tab.getAttribute('aria-pressed') === 'true'),
   metric: metrics.findIndex(button => button.getAttribute('aria-pressed') === 'true'),
@@ -138,3 +144,4 @@ onLanguageSwitch('jepa-guide', () => ({
   updateRisk()
   notes.forEach((d,i) => { d.open = state.notes[i] })
 })
+openNote()

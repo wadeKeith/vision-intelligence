@@ -33,7 +33,7 @@ export function render(ctx, post, next) {
             <tr><th scope="row">${t('Output tokens on week-scale work','耗在周级任务上的输出 token')}</th>${cell(4,100,'≈4%')}${cell(70,100,'≈70%')}</tr>
           </tbody>
         </table>
-        <figcaption>${t('Anthropic, Figures 3 and 6. Team size counts agents working together on a project. A week refers to estimated human effort.', '数据取自 Anthropic 图 3、图 6。团队规模按同时参与同一项目的智能体计算。一周指估算的人类工作量。')}</figcaption>
+        <figcaption>${t('Anthropic, Figures 3 and 6. Team size counts agents working together on a project. A week refers to estimated human effort.', '数据取自 Anthropic 图 3、图 6。团队规模按同时参与同一项目的智能体计算。一周指估算的人类工作量。')} [@scalingagents]</figcaption>
       </figure>
       <p>${t('The second row needs a little unpacking. The researchers sampled about 20,000 sessions per month. Claude Sonnet 5.5 estimated how long a human would need to do the work in each session. The team grouped the sessions by that estimate, then counted the output tokens in each group.', '第二行值得拆开。研究人员每月抽取约两万段会话，让 Claude Sonnet 5.5 估算一个人完成每段会话所做的工作需要多久。研究团队据此分组，再统计每组的输出 token 数。')}</p>
     </section>

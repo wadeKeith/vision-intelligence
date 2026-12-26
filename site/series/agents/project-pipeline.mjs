@@ -34,7 +34,7 @@ export function render(ctx, post, next) {
             <tr><th scope="row">${t('Earlier adopters','早期采用者')}</th>${cell(24,100,'+24%')}${cell(27,100,'+27%')}</tr>
           </tbody>
         </table>
-        <figcaption>${t('Figure 5 in the report. Full bar width represents a 100% increase. The 95% interval around +4% crosses zero. Only the first comparison uses randomized assignment.', '据报告图 5。满宽代表增长 100%。+4% 的 95% 置信区间跨过零。只有第一行来自随机分组。')}</figcaption>
+        <figcaption>${t('Figure 5 in the report. Full bar width represents a 100% increase. The working paper reports +3.5%, rounded to +4% in the chart. Its 95% interval crosses zero. Only the first comparison uses randomized assignment.', '据报告图 5。满宽代表增长 100%。工作论文的点估计为 +3.5%，图中取整为 +4%，95% 置信区间跨过零。只有第一行来自随机分组。')} [@rctreport][@socialpaper]</figcaption>
       </figure>
       <p>${t('The authors adjusted for differences including discipline and baseline output. The outcome called “papers out” includes submissions, resubmissions and publicly posted working papers. A resubmission could come from a project started last year. Dividing these two columns would not give a conversion rate for this year’s projects.', '作者校正了学科、基线产出等差异。第二列成果包括投稿、再次投稿和公开工作论文。一次再投稿可能来自去年启动的研究。两列的相对变化无法直接换算成本年度课题的转化率。')}</p>
     </section>

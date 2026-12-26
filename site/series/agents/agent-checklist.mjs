@@ -44,7 +44,7 @@ export function render(ctx, post, next) {
     </section>
     <section id="insight">
       <h2>${t('What would the agent do anyway?', '不写这条要求，它自己会做吗？')}</h2>
-      <p>${t('A <a href="https://arxiv.org/html/2612.12229v1">December 8, 2026 preprint</a> catalogued 771 process requirements across 51 sources. The behavioral experiment was much narrower. Researchers selected 16 rules from mini-SWE-agent and the SWE-bench Pro task instructions. They set aside two advisory rules, then evaluated four models on 100 tasks using the same harness.', '一篇 <a href="https://arxiv.org/html/2612.12229v1">2026 年 12 月 8 日发布的预印本</a>从 51 个来源归纳了 771 条流程要求。行为实验的范围要小得多。研究者从 mini-SWE-agent 和 SWE-bench Pro 任务说明中挑出 16 条，排除两条建议性规则，再用同一种框架在 100 项任务上评估四个模型。')}</p>
+      <p>${t('A <a href="https://arxiv.org/html/2612.12229v1">December 8, 2026 preprint</a> catalogued 771 process requirements across 51 sources. The behavioral experiment was much narrower. Researchers selected 16 rules from mini-SWE-agent and the SWE-bench Pro[@2509.16941] task instructions. They set aside two advisory rules, then evaluated four models on 100 tasks using the same harness.', '一篇 <a href="https://arxiv.org/html/2612.12229v1">2026 年 12 月 8 日发布的预印本</a>从 51 个来源归纳了 771 条流程要求。行为实验的范围要小得多。研究者从 mini-SWE-agent 和 SWE-bench Pro[@2509.16941] 任务说明中挑出 16 条，排除两条建议性规则，再用同一种框架在 100 项任务上评估四个模型。')}</p>
       <figure class="ag">
         <h3>${t('What survives deletion?', '删掉要求后还剩多少？')}</h3>
         <table>
@@ -52,7 +52,7 @@ export function render(ctx, post, next) {
           <thead><tr><th scope="col">${t('Model','模型')}</th><th scope="col">${t('Present','有要求')}</th><th scope="col">${t('Deleted','删去后')}</th></tr></thead>
           <tbody>${[['GLM-5.3-Flash','51.8','29.1'],['GPT-5.6-Luna','72.2','34.0'],['Qwen-3.8-Flash','47.2','42.4'],['DeepSeek-V4.1-Flash','45.8','28.2']].map(([model,a,b])=>`<tr><th scope="row">${model}</th>${cell(a)}${cell(b)}</tr>`).join('')}</tbody>
         </table>
-        <figcaption>${t('The deletion removed matching duplicates. The judge counted a rule as satisfied if its condition never arose. The percentages refer to process checks, independent of whether the patch solved the task.', '删除时一并去掉重复表述。判分器将未触发的规则计为满足。这里衡量流程要求的遵守情况，补丁是否解决任务另算。')}</figcaption>
+        <figcaption>${t('The deletion removed matching duplicates. The judge counted a rule as satisfied if its condition never arose. The percentages refer to process checks, independent of whether the patch solved the task.', '删除时一并去掉重复表述。判分器将未触发的规则计为满足。这里衡量流程要求的遵守情况，补丁是否解决任务另算。')} [@2612.12229]</figcaption>
       </figure>
       <p>${t('Gemini 3.5 Flash judged the recorded actions. Across the original mandatory rules, average adherence ranged from 38.4% to 52.5%. The larger numbers in the first column above concern the particular rules chosen for deletion. Those percentages answer a narrower question. Comparing a deletion score against the average over all rules would mix two different samples.', '研究者用 Gemini 3.5 Flash 审阅操作轨迹。原始强制规则的平均遵守率在 38.4% 至 52.5% 之间。上表第一列只看那些被选中做删除试验的规则，口径更窄。把删去后的分数直接和全体规则的平均值相减，就混入了两组不同的样本。')}</p>
       <p>${t('The remaining behavior after deletion might reflect habits learned during training. Some conditions might simply never occur. A model judge can also misread a trace. Counting only the score cannot tell these explanations apart, especially when different agents choose different routes through a task.', '删除后仍然出现相应行为，可能是因为模型在训练中养成了习惯，也可能只是相应条件没有发生。模型判分器还可能读错轨迹。特别是当不同智能体各走各的路线时，只看分数很难区分这些解释。')}</p>

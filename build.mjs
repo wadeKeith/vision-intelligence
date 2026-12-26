@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { base, layout, locale } from './site/layout.mjs'
 import { homepage } from './site/home.mjs'
 import * as sampling from './site/balanced-sampling.mjs'
@@ -13,14 +13,22 @@ import * as worlds from './site/persistent-worlds.mjs'
 import * as moe from './site/nested-moe.mjs'
 import { collection, edition } from './site/series/index.mjs'
 import { experiments } from './site/series/guide.mjs'
+import { libraryBibTeX } from './site/references.mjs'
 
 const posts = [...edition, eta, kimi, loop, video, leaderboard, worlds, moe, sampling, jepa]
 const urls = []
 rmSync('dist', { recursive: true, force: true })
 for (const dir of ['assets', 'papers']) cpSync(dir, 'dist/' + dir, {recursive: true})
+mkdirSync('dist/references')
+writeFileSync('dist/references/vi-lab.bib', libraryBibTeX())
 
 function publish(ctx, page) {
   const destination = 'dist/' + ctx.dir
+  if (page.bibliography) {
+    const {file, bibtex} = page.bibliography
+    if (!ctx.zh) writeFileSync('dist/' + file, bibtex)
+    else if (readFileSync('dist/' + file, 'utf8') !== bibtex) throw new Error(`Bilingual reference mismatch: ${file}`)
+  }
   if (ctx.zh && existsSync('assets/' + page.cover + '-zh.jpg')) page.cover += '-zh'
   mkdirSync(destination, {recursive: true})
   writeFileSync(destination + 'index.html', layout(ctx, page))

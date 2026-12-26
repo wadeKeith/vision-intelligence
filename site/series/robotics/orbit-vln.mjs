@@ -34,7 +34,7 @@ export function render(ctx, post, next) {
     ['cost', ['What did the extra view cost?', '多看一眼要花多久'],
       ['The December 23 revision of <a href="https://arxiv.org/abs/2612.34840v2">OrbitVLN</a> starts with the forward view. Its high-level model uses the instruction, navigation history and current visual clues to decide whether to ask for a panorama from the same pose. Separate skills handle tasks such as locating a geometric goal and moving towards it.',
        '12 月 23 日更新的 <a href="https://arxiv.org/abs/2612.34840v2">OrbitVLN</a> 先读前向画面。高层模型把指令、导航历史和眼前线索放到一起，决定是否在同一位置再要一张全景图。定位几何目标、执行移动等工作交给专门的技能模块。'],
-      bars(t('Reported inference latency on RxR-CE','RxR-CE 报告的推理延迟'),[
+      bars(t('Reported inference latency on RxR-CE[@2010.07954]','RxR-CE[@2010.07954] 报告的推理延迟'),[
         [t('Skills, no panorama','技能调度，无全景'),31,true],
         [t('Skills + panorama','技能调度加全景'),55,true],
         [t('Panorama on request','按需请求全景'),39]

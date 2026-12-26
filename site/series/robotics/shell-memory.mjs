@@ -28,7 +28,7 @@ export function render(ctx, post, next) {
       bars(t('Average physical success across three conditions','三个真机条件下的平均成功率'),[
         ['SimpleMemVLA',44.4,true], [t('LC-VLA · subtask only','LC-VLA · 仅子任务'),51.1],
         [t('Explicit reasoning + subtask','显式推理加子任务'),53.3],[t('Full LC-VLA','完整 LC-VLA'),74.4]
-      ],t('Figure 5g. Each condition has 30 physical trials. The first row is a separate baseline. The other three share the LongContextVLA family.', '图 5g。每个条件有 30 次真机试验。首行是独立基线，后三行是 LongContextVLA 的不同版本。'))],
+      ],t('Figure 5g. Each condition has 30 physical trials. The first row is a separate baseline, SimpleMemVLA[@2609.05533]. The other three share the LongContextVLA family.', '图 5g。每个条件有 30 次真机试验。首行是独立基线 SimpleMemVLA[@2609.05533]，后三行是 LongContextVLA 的不同版本。') + ' [@2612.03534]')],
     ['insight', ['An archive can still be unreadable', '存得下，也得读得懂'],
       ['Here is a second way to play. Keep just one letter in mind and update it after every exchange. Throw away the previous letter. For this question a single location is a sufficient summary of the entire visible history. Now have a friend ask when the ball first reached the left side. Your summary has lost that answer. Whether a few bytes of memory suffice depends on which question arrives at the end. In a drawer task, the last place you saw an item and the number of times someone used it are two different questions.',
        '还可以换一种玩法。脑子里只记一个字母，每次交换后更新，旧字母立刻丢掉。如果只问最后在哪里，一个位置足以概括全部可见历史。现在请朋友追问一句，球第一次到左边是在什么时候？刚才的摘要已经丢掉了答案。几字节记忆够不够，取决于最后要回答的问题。在抽屉任务里，最后一次看到物品的位置和物品一共被用过几次，就是两道不同的题。'],

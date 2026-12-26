@@ -25,6 +25,7 @@ export function render(ctx, post, next) {
       <p>${t('An assistant updates a calendar and sends a short note to a customer. It does that job five times in a simulated office. On four runs, everything is correct. On one, it updates the calendar but forgets the note. What score should it receive?', '一名助手在模拟办公室里更新日历，顺便给客户发一条通知。任务重复五次，四次完全正确，有一次只更新了日历，忘记发通知。你会给它打几分？')}</p>
       <p>${t('For a person looking for a single usable draft, one good answer might be enough. The workflow passes a best-of-five test. A team paying for every execution sees an 80% success rate. A manager about to schedule this workflow without supervision sees one failure that escaped notice. Under an all-five rule, that task earns zero.', '只想挑一份可用草稿的人，拿到一个正确答案可能就够了，这项任务能通过“五次中至少成功一次”的测试。为每次执行付费的团队看到的成功率是 80%。准备把工作流交给系统无人值守运行的负责人，看到的却是一次漏发。在“五次全对”的规则下，这项任务得零分。')}</p>
       <p>${t('On December 7, 2026, <a href="https://zapier.com/blog/introducing-automationbench-1-5/">Zapier introduced AutomationBench 1.5</a>. It puts agents inside simulated businesses and checks the resulting state across applications. A message sent to the wrong customer can spoil the result. Its headline reliability measure is the fraction of tasks that pass all five attempts.', '2026 年 12 月 7 日，<a href="https://zapier.com/blog/introducing-automationbench-1-5/">Zapier 发布 AutomationBench 1.5</a>。它把智能体放进虚拟企业，检查跨应用操作之后的实际状态。即使内容正确，发错客户也可能让任务失败。核心可靠性指标统计的是五次都通过的任务占比。')}</p>
+      <p>${t('The distinction has a formal counterpart in τ-bench[@2406.12045]. Its pass^k metric asks how often all k attempts succeed. The five-run example below uses that idea. The published figures come from AutomationBench 1.5[@automationbench].', 'τ-bench 论文提出了类似的度量[@2406.12045]。它的 pass^k 关心连续 k 次都成功的概率。下面的五次试验借用这个思路，图表中的实测数字则来自 AutomationBench 1.5[@automationbench]。')}</p>
       <figure class="ag">
         <h3>${t('Gemini 4 Neon under two effort settings','Gemini 4 Neon 在两档推理强度下的表现')}</h3>
         <table>
@@ -34,7 +35,7 @@ export function render(ctx, post, next) {
             <tr><th scope="row">${t('Highest effort','最高推理强度')}</th>${cell(71)}${cell(26)}</tr>
           </tbody>
         </table>
-        <figcaption>${t('Zapier’s release comparison. Mastery also penalizes extra steps relative to a lean successful run. The task set changed from version 1.0.', '数据来自 Zapier 发布时的对照。Mastery 还会参照步骤精简的成功轨迹，对多余步骤扣分。任务集与 1.0 版本不同。')}</figcaption>
+        <figcaption>${t('Zapier’s release comparison. Mastery also penalizes extra steps relative to a lean successful run. The task set changed from version 1.0.', '数据来自 Zapier 发布时的对照。Mastery 还会参照步骤精简的成功轨迹，对多余步骤扣分。任务集与 1.0 版本不同。')} [@automationbench]</figcaption>
       </figure>
       <p>${t('Checking more often can catch mistakes and still hurt the efficiency score. Those two movements describe a trade-off in this particular model. They do not reveal which individual checks were useful. For that, we would need to replay a decision with and without a check.', '增加检查可能减少错误，也可能拖累效率得分。这两项变化反映的是这款模型在这批任务上的取舍。至于具体哪一次检查起了作用，还需要在同一个决策点分别保留和移除检查，做配对回放。')}</p>
     </section>

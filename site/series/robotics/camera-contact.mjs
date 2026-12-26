@@ -36,7 +36,7 @@ export function render(ctx, post, next) {
         [t('Reached positions alone','只学实到位置'),'6.7',true],
         [t('Command + correction','指令标签加修正'),'45.0',true],
         [t('Reached + correction','实到标签加修正'),'83.3']
-      ], t('π₀.₅ on plug, USB and button, 20 trials each. <a href="https://arxiv.org/html/2612.24864v1#S4.T3">Table 3</a>. The headline 40% to 85% in Table 1 includes a fourth task, unplugging.', 'π₀.₅ 在插头、USB 与按键上各测 20 次，见<a href="https://arxiv.org/html/2612.24864v1#S4.T3">表 3</a>。表 1 中从 40% 升到 85% 的结果还包括第四项拔插头任务。'))],
+      ], t('π₀.₅[@2504.16054] on plug, USB and button, 20 trials each. <a href="https://arxiv.org/html/2612.24864v1#S4.T3">Table 3</a>. The headline 40% to 85% in Table 1 includes a fourth task, unplugging.', 'π₀.₅[@2504.16054] 在插头、USB 与按键上各测 20 次，见<a href="https://arxiv.org/html/2612.24864v1#S4.T3">表 3</a>。表 1 中从 40% 升到 85% 的结果还包括第四项拔插头任务。'))],
     ['insight', ['A better label can look worse alone', '更好的分工，单看却更差'],
       ['The 6.7% result is the interesting one to us. Judging the motion model alone would favor discarding a division of labor that works very well after the correction is restored. Conversely, adding the correction to a command-trained base gives it a less clean job. Some of the desired contact behavior may already be encoded in the base prediction.',
        '我们最在意的是 6.7%。如果只考运动模型，很可能提前淘汰一个合起来表现优异的分工方案。反过来，直接给学指令的模型叠加修正，修正器要做的事也没那么清楚，因为原始预测里可能已经含有一部分接触意图。']],

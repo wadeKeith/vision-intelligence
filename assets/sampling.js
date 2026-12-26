@@ -15,19 +15,6 @@ el('swap-order').addEventListener('click', () => {
         '50%. The rival wins. A first miss rules out a second try.')
 })
 
-el('copy').addEventListener('click', async () => {
-  const label = el('copy').querySelector('span')
-  try {
-    await navigator.clipboard.writeText(el('bibtex').textContent)
-    label.textContent = zh ? '已复制' : 'Copied'
-  } catch {
-    document.querySelector('.citation').open = true
-    window.getSelection().selectAllChildren(el('bibtex'))
-    label.textContent = zh ? '已选中，请复制' : 'Selected for copying'
-  }
-  setTimeout(() => { label.textContent = zh ? '复制 BibTeX' : 'Copy BibTeX' }, 2400)
-})
-
 const {depth, points} = await fetch(new URL('./experiment/insertion.json', import.meta.url)).then(r => r.json())
 const slider = el('elapsed')
 const x = time => 36 + time * (486 / 192)
