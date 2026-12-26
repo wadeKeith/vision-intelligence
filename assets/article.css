@@ -13,6 +13,10 @@ main[id], main [id], main :focus-visible { scroll-margin-top: 96px; }
 .byline .pill, .actions .pill { font-size: 15px; padding: 11px 20px; }
 .article-cover { aspect-ratio: 2.32; max-width: 1320px; }
 .article-cover img { object-position: center 56%; }
+.article-cover[data-cover="persistent-worlds"] { aspect-ratio: 1.9; }
+.article-cover[data-cover="persistent-worlds"] img { object-position: center 19%; }
+.article-cover[data-cover="leaderboard"] img { object-position: center 27%; }
+.article-cover[data-cover="glm-loop"] img { object-position: center 41%; }
 .reading {
   display: grid;
   grid-template-columns: 1fr minmax(0, 728px) 1fr;

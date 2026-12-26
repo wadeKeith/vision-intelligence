@@ -5,6 +5,7 @@ export const meta = t => ({
   title: t('What does JEPA see behind a mask?', '遮住画面之后，JEPA 看见了什么？'),
   description: t('Play a missing-piece game against V-JEPA 2. Then see how far you can get by looking only at the seam.', '和 V-JEPA 2 玩一局拼图。再试试一个只看接缝的简单规则，看它能不能赢过你和模型。'),
   kind: t('Essay', '观点文章'),
+  group: 'vision',
   authors: 'VI-Lab',
   date: '2026-12-26',
   image: 'kingfisher',

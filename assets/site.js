@@ -34,7 +34,9 @@ if (filters) {
       for (const entry of entries.children) {
         entry.hidden = current !== 'all' && current !== entry.dataset.group
       }
-      entries.classList.toggle('single', entries.querySelectorAll('.entry:not([hidden])').length === 1)
+      const visible = entries.querySelectorAll('.entry:not([hidden])').length
+      entries.classList.toggle('single', visible === 1)
+      entries.classList.toggle('pair-list', visible === 2)
     })
   }
 }

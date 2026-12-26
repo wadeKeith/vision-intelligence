@@ -13,7 +13,7 @@ export function locale(zh, path) {
   return {t, zh, dir, root, path, home, alt, icon}
 }
 
-export function layout(ctx, {title, description, cover, script, content, date, pdf, citation}) {
+export function layout(ctx, {title, description, cover, script, style, content, date, pdf, citation}) {
   const {zh, t, dir, root, home, path, alt, icon} = ctx
   const lang = t('en', 'zh-CN')
   const brand = `<a class="brand" href="${home}" aria-label="${t('VI-Lab home', 'VI-Lab 首页')}"><img src="${root}assets/mark.svg" width="43" height="36" alt="">VI-Lab</a>`
@@ -48,6 +48,7 @@ export function layout(ctx, {title, description, cover, script, content, date, p
   <link rel="stylesheet" href="${root}assets/site.css">
   ${path ? `<link rel="stylesheet" href="${root}assets/article.css">` : ''}
   ${path.endsWith('jepa/') ? `<link rel="stylesheet" href="${root}assets/jepa.css">` : ''}
+  ${style ? `<link rel="stylesheet" href="${root}assets/${style}.css">` : ''}
   <script defer src="${root}assets/site.js"></script>
   ${script ? `<script type="module" src="${root}assets/${script}.js"></script>` : ''}
 </head>
@@ -101,7 +102,7 @@ export function article(ctx, post, sections, body, next) {
         ${post.topic ? `<a class="pill" href="${home + post.topic.path}">${post.topic.label} ${icon('arrow')}</a>` : ''}
       </div>
     </header>
-    <figure class="article-cover shell${post.masked ? ' masked-cover' : ''}">
+    <figure data-cover="${post.image}" class="article-cover shell${post.masked ? ' masked-cover' : ''}">
       <img src="${root}assets/${post.image}.webp" alt="${post.alt}" fetchpriority="high">
       ${post.masked ? `${maskTiles}
       <button id="reveal-cover" class="action" aria-pressed="false" hidden>${t('Reveal image','显示原图')}</button>` : ''}
@@ -116,7 +117,7 @@ export function article(ctx, post, sections, body, next) {
     </div>
     ${post === next ? '' : `<aside class="more shell">
       <a href="${home + next.path}">
-        <img loading="lazy" src="${root}assets/${next.image}.webp" alt="">
+        <img loading="lazy" src="${root}assets/thumbs/${next.image}.webp" alt="">
         <span><small>${t('Keep reading','继续阅读')}</small>${next.title}</span>
         ${icon('arrow')}
       </a>

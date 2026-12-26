@@ -6,6 +6,13 @@ Interactive essays and experiments on how machines see, learn, and act. Every st
 
 | 内容 | English | 中文 |
 | --- | --- | --- |
+| 机器人智能体 | [Why did OpenETA‑RL lose 11 points?](https://yincheng429.cn/vision-intelligence/blog/eta-rl/) | [OpenETA‑RL 为何相差 11 个百分点？](https://yincheng429.cn/vision-intelligence/zh/blog/eta-rl/) |
+| 智能体成本 | [When is Kimi Flash the expensive choice?](https://yincheng429.cn/vision-intelligence/blog/kimi-flash/) | [什么时候用 Kimi Flash 反而更贵？](https://yincheng429.cn/vision-intelligence/zh/blog/kimi-flash/) |
+| 模型架构 | [How does GLM-5.4 turn 78 layers into 106 steps?](https://yincheng429.cn/vision-intelligence/blog/glm-loop/) | [GLM-5.4 的 78 层怎样跑出 106 层？](https://yincheng429.cn/vision-intelligence/zh/blog/glm-loop/) |
+| 实时视频 | [Can a live AI catch a 120 ms splash?](https://yincheng429.cn/vision-intelligence/blog/live-video/) | [全双工 AI 会错过 120 毫秒的水花吗？](https://yincheng429.cn/vision-intelligence/zh/blog/live-video/) |
+| 模型评测 | [Why Claude and Gemini trade places](https://yincheng429.cn/vision-intelligence/blog/leaderboard/) | [Claude 和 Gemini 为什么会互换名次？](https://yincheng429.cn/vision-intelligence/zh/blog/leaderboard/) |
+| 世界模型 | [Martel, GPT-Ada and the world you come back to](https://yincheng429.cn/vision-intelligence/blog/persistent-worlds/) | [从 Martel 到 GPT-Ada，绕回来还是同一个世界吗？](https://yincheng429.cn/vision-intelligence/zh/blog/persistent-worlds/) |
+| 模型架构 | [What does Nested-MoE lose at half capacity?](https://yincheng429.cn/vision-intelligence/blog/nested-moe/) | [Nested-MoE 少存一半专家，丢掉多少能力？](https://yincheng429.cn/vision-intelligence/zh/blog/nested-moe/) |
 | 创刊研究 | [What happens after a robot misses?](https://yincheng429.cn/vision-intelligence/blog/balanced-sampling/) | [机器人失手之后，还能再试一次吗？](https://yincheng429.cn/vision-intelligence/zh/blog/balanced-sampling/) |
 | 互动文章 | [What does JEPA see behind a mask?](https://yincheng429.cn/vision-intelligence/blog/jepa/) | [遮住画面之后，JEPA 看见了什么？](https://yincheng429.cn/vision-intelligence/zh/blog/jepa/) |
 | 专题 | [Has JEPA been solved?](https://yincheng429.cn/vision-intelligence/topics/jepa/) | [JEPA 真的解决了吗？](https://yincheng429.cn/vision-intelligence/zh/topics/jepa/) |
@@ -25,8 +32,16 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ### 新增双语文章
 
 1. 参照 [观点文章](site/jepa.mjs) 或 [研究文章](site/balanced-sampling.mjs)，在 `site/` 新建模块。`meta(t)` 提供文章信息，`render(ctx, post, next)` 返回正文。各段用 `t(英文, 中文)` 并列编写。两版共用相同的章节 ID，切换语言可定位到对应章节。
-2. 路径采用 `blog/<slug>/`。封面、分享图、交互脚本和公开实验数据放在 `assets/`。用 `ctx.root` 引用资源，用 `ctx.home` 引用当前语言下的其他页面。研究文章可附 `pdf` 和 `citation`，观点文章可独立发布或关联 `topic`。
-3. 在 [build.mjs](build.mjs) 导入模块并加入 `posts` 数组。数组顺序即首页顺序。构建并执行检查后，分别预览桌面和手机页面。
+2. 路径采用 `blog/<slug>/`。封面、分享图、交互脚本和公开实验数据放在 `assets/`。专题样式由 `style` 指定，列表缩略图位于 `assets/thumbs/`。如有中文分享图，使用 `<cover>-zh.jpg`。用 `ctx.root` 引用资源，用 `ctx.home` 引用当前语言下的其他页面。研究文章可附 `pdf` 和 `citation`，观点文章可独立发布或关联 `topic`。
+3. 在 [build.mjs](build.mjs) 导入模块并加入 `posts` 数组。数组顺序即首页顺序。`group` 从 `models`、`agents`、`vision`、`robotics` 中选择。构建并执行检查后，分别预览桌面和手机页面。
+
+## 2026 年 12 月 27 日双语专栏
+
+本批文章以北京时间标注站内发布日，引用的外部资料和价格快照核对至 12 月 26 日。新文使用原始论文、技术文档、模型卡、榜单或代码库，文中标明原始证据与教学演示的区别。封面为 AI 生成的编辑插画。读者使用交互图时无需登录，也不会调用模型接口。
+
+- [OpenETA-RL 复算脚本](experiments/check-eta.mjs) 读取固定版本的模型卡和 Full-Bench 任务清单。运行 `node experiments/check-eta.mjs` 可复算六项基准的计数与两种均值，需联网，未重新运行机器人模型。
+- Kimi 的美元费率、Artificial Analysis v5.1.1 快照及假想订单分开标注。Claude 与 Gemini 的综合分是读者自选权重，工具榜的重算使用公开舍入输入。
+- GLM-5.4 以发布配置计算层访问次数。Nested-MoE 的八档结果来自论文附表。全双工视频和灯塔场景在浏览器内计算，不是对相关产品的在线测速或原模型渲染。
 
 ## 更新 JEPA 专题
 

@@ -1,0 +1,33 @@
+.sorting { background: linear-gradient(#e4eefa, #edf4fb); border-radius: 13px; overflow: hidden; }
+.sorting svg { width: 100%; }
+#block { transition: transform .5s cubic-bezier(.4,0,.2,1); }
+#tray:is([data-position="blue"],[data-position="ask"]) #block { transform: translate(-150px, 83px); }
+#tray[data-position="white"] #block { transform: translate(160px, 83px); }
+#tray[data-position="ask"] #block { transition: none; stroke: #a73a0f; stroke-width: 1.5px; }
+#tray .answer { min-height: 3.15em; margin: 16px 0; }
+.eta-row { display: grid; grid-template-columns: 1fr auto; margin: 18px 0; gap: 6px; }
+.eta-row > div, .weight-bar, .assignment > div > div { height: 13px; overflow: hidden; background: #dde6f2; border-radius: 4px; }
+.eta-row > div { grid-column: 1 / -1; height: 20px; }
+.eta-row i, .weight-bar i, .assignment i { display: block; background: var(--blue); height: 100%; transition: width .24s; }
+.eta-row:last-of-type i { background: #c3510d; }
+.eta-score { margin: 18px 0; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+#eta-total { font-size: clamp(38px, 4vw, 56px); color: var(--blue); letter-spacing: -.04em; line-height: 1.25; font-weight: 650; font-variant-numeric: tabular-nums; }
+#eta-detail { color: var(--muted); }
+.eta-items { margin-bottom: 16px; }
+.eta-items label { display: grid; grid-template-columns: 20px 128px 1fr 73px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.eta-items small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+.eta-items input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; }
+.eta-items b, .assignment b { font-variant-numeric: tabular-nums; text-align: right; }
+.eta-items label:has(input:not(:checked)) { color: var(--muted); }
+.assignment { margin-top: 25px; }
+.assignment > div { display: grid; grid-template-columns: 102px 1fr 36px; gap: 10px; align-items: center; margin: 10px 0; }
+.assignment i { background: #047d7b; }
+#roster .choices { gap: 5px; }
+#roster .choices button { padding: 8px 12px; }
+@media (max-width: 540px) {
+  .eta-items label { gap: 7px; grid-template-columns: 18px 100px 1fr 56px; font-size: 14px; }
+  .assignment > div { grid-template-columns: 86px 1fr 22px; }
+  .eta-score { gap: 8px; font-size: 14px; }
+  #tray .choices button { padding-inline: 11px; }
+  #tray .answer { min-height: 4.65em; }
+}

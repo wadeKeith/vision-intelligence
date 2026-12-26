@@ -1,17 +1,25 @@
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { base, layout, locale } from './site/layout.mjs'
 import { homepage } from './site/home.mjs'
 import * as sampling from './site/balanced-sampling.mjs'
 import * as jepa from './site/jepa.mjs'
 import { guide } from './site/jepa-topic.mjs'
+import * as eta from './site/eta-rl.mjs'
+import * as kimi from './site/kimi-flash.mjs'
+import * as loop from './site/glm-loop.mjs'
+import * as video from './site/live-video.mjs'
+import * as leaderboard from './site/leaderboard.mjs'
+import * as worlds from './site/persistent-worlds.mjs'
+import * as moe from './site/nested-moe.mjs'
 
-const posts = [sampling, jepa]
+const posts = [eta, kimi, loop, video, leaderboard, worlds, moe, sampling, jepa]
 const urls = []
 rmSync('dist', { recursive: true, force: true })
 for (const dir of ['assets', 'papers']) cpSync(dir, 'dist/' + dir, {recursive: true})
 
 function publish(ctx, page) {
   const destination = 'dist/' + ctx.dir
+  if (ctx.zh && existsSync('assets/' + page.cover + '-zh.jpg')) page.cover += '-zh'
   mkdirSync(destination, {recursive: true})
   writeFileSync(destination + 'index.html', layout(ctx, page))
   urls.push(base + ctx.dir)

@@ -2,10 +2,17 @@ import {dateLabel, maskTiles} from './layout.mjs'
 import {question} from './jepa-debate.mjs'
 
 export function homepage({t, zh, root, icon}, entries) {
-  const card = entry => `<article class="entry" data-group="${entry.pdf ? 'research' : 'essay'}">
+  const categories = [
+    ['all', t('All', '全部')],
+    ['models', t('Models', '架构')],
+    ['agents', t('Agents', '智能体')],
+    ['vision', t('Multimodal', '多模态')],
+    ['robotics', t('Robotics', '机器人')]
+  ]
+  const card = (entry, i) => `<article class="entry" data-group="${entry.group}">
         <a href="${entry.path}">
           <div class="cover${entry.masked ? ' masked-cover' : ''}">
-            <img src="${root}assets/${entry.image}.webp" alt="${entry.alt}">
+            <img src="${root}assets/thumbs/${entry.image}.webp" alt="${entry.alt}" loading="${i ? 'lazy' : 'eager'}" decoding="async">
             ${entry.masked ? maskTiles : ''}
           </div>
           <p class="meta">${entry.kind} <span></span> ${dateLabel(entry.date, zh)}</p>
@@ -17,7 +24,7 @@ export function homepage({t, zh, root, icon}, entries) {
 
   return {
     title: t('Vision Intelligence — VI-Lab', 'Vision Intelligence 视觉智能实验室 — VI-Lab'),
-    description: t('Interactive essays and experiments from Vision Intelligence on machine perception, world models, and robotics.', 'Vision Intelligence 的双语互动博客。通过可以亲手操作的实验，探索机器感知、世界模型与机器人研究。'),
+    description: t('Interactive essays on large language models, AI agents, vision, and robotics from Vision Intelligence.', 'Vision Intelligence 的双语互动博客。通过可以亲手操作的实验，探索大模型、智能体、多模态和机器人研究。'),
     cover: 'vision-intelligence',
     script: 'landscape',
     content: `    <section class="hero" aria-labelledby="name">
@@ -40,9 +47,7 @@ export function homepage({t, zh, root, icon}, entries) {
       <div class="section-heading">
         <h2 id="recent">${t('Latest posts','最新文章')}</h2>
         ${entries.length > 1 ? `<div class="filters" role="group" aria-label="${t('Filter posts','筛选文章')}" hidden>
-          <button data-filter="all" aria-pressed="true">${t('All','全部')}</button>
-          <button data-filter="research" aria-pressed="false">${t('Research','研究论文')}</button>
-          <button data-filter="essay" aria-pressed="false">${t('Essays','观点文章')}</button>
+          ${categories.map(([key, name]) => `<button data-filter="${key}" aria-pressed="${key === 'all'}">${name}</button>`).join('')}
         </div>` : ''}
       </div>
       <div class="entries">
