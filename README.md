@@ -4,6 +4,13 @@
 
 Interactive essays and experiments on how machines see, learn, and act. Every story is available in English and Chinese.
 
+## 2026 年 12 月 27 日新增文章
+
+| 研究 | English | 中文 | 试一试 |
+| --- | --- | --- | --- |
+| WebsiteBench | [Can an AI-built box office sell seat D6 twice?](https://yincheng429.cn/vision-intelligence/blog/websitebench/) | [AI 搭的售票网站，会把 D6 卖两次吗？](https://yincheng429.cn/vision-intelligence/zh/blog/websitebench/) | [检验同一笔订单](https://yincheng429.cn/vision-intelligence/zh/blog/websitebench/#box-office) |
+| AlienLab | [Three laws fit the pendulum. What would you test next?](https://yincheng429.cn/vision-intelligence/blog/alienlab/) | [三条定律都能解释这只摆，下一步测什么？](https://yincheng429.cn/vision-intelligence/zh/blog/alienlab/) | [选择能区分定律的测量](https://yincheng429.cn/vision-intelligence/zh/blog/alienlab/#separation) |
+
 ## 50 AI experiments to try · 50 个 AI 互动实验
 
 [English collection](https://yincheng429.cn/vision-intelligence/topics/ai-50/) / [中文专题目录](https://yincheng429.cn/vision-intelligence/zh/topics/ai-50/)

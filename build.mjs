@@ -14,8 +14,10 @@ import * as moe from './site/nested-moe.mjs'
 import { collection, edition } from './site/series/index.mjs'
 import { experiments } from './site/series/guide.mjs'
 import { libraryBibTeX } from './site/references.mjs'
+import * as websitebench from './site/websitebench.mjs'
+import * as alienlab from './site/alienlab.mjs'
 
-const posts = [...edition, eta, kimi, loop, video, leaderboard, worlds, moe, sampling, jepa]
+const posts = [websitebench, alienlab, ...edition, eta, kimi, loop, video, leaderboard, worlds, moe, sampling, jepa]
 const urls = []
 rmSync('dist', { recursive: true, force: true })
 for (const dir of ['assets', 'papers']) cpSync(dir, 'dist/' + dir, {recursive: true})

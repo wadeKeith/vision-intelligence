@@ -4763,5 +4763,113 @@
     "venue": "International Conference on Learning Representations (ICLR)",
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/d58e9f7de6fa20132692a15090f937aa-Abstract-Conference.html",
     "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/d58e9f7de6fa20132692a15090f937aa-Paper-Conference.pdf"
+  },
+  "arxiv261239766": {
+    "type": "preprint",
+    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+    "authors": [
+      "Zhang, Yuxuan",
+      "Xie, Yiwen",
+      "Cao, Haoxiang",
+      "Li, Shaoyong",
+      "Zhang, Hao",
+      "Song, Dingjie",
+      "Miao, Junwen",
+      "Qu, Tianlin",
+      "Bai, Xinyang",
+      "Wu, Yuxuan",
+      "Liang, Jiarong",
+      "Cai, Songcheng",
+      "Shang, Qiulin",
+      "Lin, Qiqi",
+      "Zhu, Rui-Jie",
+      "Wei, Cong",
+      "Ning, Ruoxi",
+      "Wu, Ziyang",
+      "Wang, Yubo",
+      "Luo, Cheng",
+      "Xue, Haowen",
+      "Chen, Yanfu",
+      "Qiu, Yulin",
+      "Zhu, Liya",
+      "Wu, Zonglin",
+      "Zhu, Yipeng",
+      "Qin, Xinrui",
+      "Chen, Xiangchao",
+      "Zhao, Zelin",
+      "Huang, Zining",
+      "Wang, Yueyang",
+      "Jin, Zehao",
+      "Deng, Wenlong",
+      "Zhang, Jingyuan",
+      "Gao, Mingyang",
+      "Ding, Jingzhe",
+      "Qu, Xingwei",
+      "Shi, Jiajun",
+      "Wu, Keming",
+      "Jiang, Ziyan",
+      "Gu, Weicheng",
+      "Wu, Xian",
+      "Ma, Xueguang",
+      "Ma, Wentao",
+      "Lu, Yi",
+      "Zhang, Yuyu",
+      "Lin, Jimmy",
+      "Duan, Haodong",
+      "Meng, Rui",
+      "Zhang, Ge",
+      "Jiang, Dongfu",
+      "Chen, Wenhu",
+      "Nie, Ping",
+      "Yan, Shen",
+      "Allen, Kelsey R."
+    ],
+    "date": "2026-12-23",
+    "arxiv": "2612.39766v1",
+    "url": "https://arxiv.org/abs/2612.39766v1",
+    "pdf": "https://arxiv.org/pdf/2612.39766v1"
+  },
+  "arxiv261237602": {
+    "type": "preprint",
+    "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+    "authors": [
+      "Feng, Wangyu",
+      "Chen, Ziyu",
+      "Yang, Zheyuan",
+      "Qu, Caiyu",
+      "Ou, Justice",
+      "Cohan, Arman",
+      "Zhao, Yilun"
+    ],
+    "date": "2026-12-22",
+    "arxiv": "2612.37602v1",
+    "url": "https://arxiv.org/abs/2612.37602v1",
+    "pdf": "https://arxiv.org/pdf/2612.37602v1"
+  },
+  "websitebenchScores": {
+    "type": "web",
+    "title": "WebsiteBench: Can AI agents rebuild websites through browser exploration?",
+    "authors": [
+      "{WebsiteBench Team}"
+    ],
+    "publisher": "WebsiteBench",
+    "date": "2026",
+    "url": "https://website-bench.com/",
+    "accessed": "2026-12-27"
+  },
+  "alienlabCode": {
+    "type": "software",
+    "title": "AlienLab: Evaluation code and scoring protocol",
+    "authors": [
+      "{AlienLab-Bench}"
+    ],
+    "publisher": "GitHub",
+    "date": "2026-12-23",
+    "version": "eb4685e03ac9",
+    "url": "https://github.com/AlienLab-Bench/AlienLab/tree/eb4685e03ac9582b8138f206e8e7af75096f26ac",
+    "aliases": [
+      "https://github.com/AlienLab-Bench/AlienLab"
+    ],
+    "accessed": "2026-12-27"
   }
 }

@@ -4,6 +4,8 @@ import {base, locale} from './site/layout.mjs'
 import {collection, edition} from './site/series/index.mjs'
 import {suites} from './site/eta-rl.mjs'
 import {readingMinutes} from './site/reading.mjs'
+import {meta as boxOffice, tiers} from './site/websitebench.mjs'
+import {meta as pendulum, observations} from './site/alienlab.mjs'
 
 assert.equal(readingMinutes('', '<p>Short article</p>'), 1)
 assert.equal(readingMinutes('', `<p>${'word '.repeat(200)}</p>`), 1)
@@ -97,6 +99,16 @@ for (const zh of [false, true]) {
   const stories = edition.map(item => item.meta(t))
   const guide = text(dir + collection + 'index.html')
   const home = text(dir + 'index.html')
+  for (const meta of [boxOffice, pendulum]) {
+    const post = meta(t)
+    const page = text(dir + post.path + 'index.html')
+    assert(home.includes(`href="${post.path}#${post.demo.id}"`), post.path)
+    assert(page.includes(`assets/${post.cover}${zh ? '-zh' : ''}.jpg`), post.path)
+    assert(page.includes(`assets/${post.script}.js`) && post.alt && post.idea, post.path)
+    assert(page.includes('id="insight"') && page.includes('id="takeaway"'), post.path)
+    const figures = page.match(/<figure\b[^>]*class="experiment\b.*?<\/figure>/gs) || []
+    assert(figures.length >= 2 && figures.every(fig => /<(button|input)\b/.test(fig)), post.path)
+  }
   assert.deepEqual(duration(home.split('class="topic-link" href="topics/jepa/"')[1]), duration(text(dir + 'topics/jepa/index.html')))
   assert.equal(guide.match(/<li class="digest"/g)?.length, stories.length)
   assert.equal(new Set(stories.map(p => p.title)).size, stories.length, 'Duplicate title')
@@ -121,6 +133,13 @@ for (const zh of [false, true]) {
     assert(page.includes(`assets/${post.cover}${zh ? '-zh' : ''}.jpg`), `Missing localized preview on ${path}`)
   }
 }
+
+// Recompute WebsiteBench v1 from rounded tier rates. AlienLab v1 Table 2 uses distinct metrics.
+const tests = tiers.reduce((sum,r) => sum + r.count, 0)
+assert.equal(tests, 46916)
+assert.equal((tiers.reduce((sum,r) => sum + r.count*r.rate,0)/tests).toFixed(1), '26.1')
+assert.equal((tiers.reduce((sum,r) => sum + r.rate,0)/tiers.length).toFixed(1), '42.9')
+assert.deepEqual(observations.slice(0,2), [['GPT-6.3-Astra',97.5,90.1,80.2],['GPT-6.2-Astra',97.6,88.1,76.4]])
 
 const hits = suites.reduce((sum, row) => sum + row[1], 0)
 const episodes = suites.reduce((sum, row) => sum + row[2], 0)
